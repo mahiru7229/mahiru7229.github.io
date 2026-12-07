@@ -1,11 +1,11 @@
 {
   "name": "Mahiru Wiki",
   "basePath": "./wiki",
-  "generatedAt": "2026-10-23",
+  "generatedAt": "2026-12-08",
   "categories": [
     {
       "id": "01-gioi-thieu",
-      "name": "01. Giới thiệu",
+      "name": "Giới thiệu",
       "icon": "fa-solid fa-compass",
       "items": [
         {
@@ -22,25 +22,25 @@
           "title": "Về tác giả Huỳnh Ngọc Hoàng Tùng",
           "path": "01-gioi-thieu/ve-tac-gia.md",
           "order": 2,
-          "readTime": 2,
-          "wordCount": 307,
-          "description": "Thông tin giới thiệu về Huỳnh Ngọc Hoàng Tùng (@mahiru7229) — sinh viên, lập trình viên và người sáng tạo MCW Launcher."
+          "readTime": 3,
+          "wordCount": 422,
+          "description": "Thông tin giới thiệu về Huỳnh Ngọc Hoàng Tùng (@mahiru7229) — sinh viên kỹ thuật, lập trình viên Rust, Python, Java và tác giả MCW Launcher."
         }
       ]
     },
     {
       "id": "02-du-an",
-      "name": "02. Dự án & Phần mềm",
+      "name": "Dự án & Phần mềm",
       "icon": "fa-solid fa-cubes",
       "items": [
         {
           "id": "02-du-an/mcw-launcher.md",
-          "title": "MCW Launcher — Trình khởi chạy Minecraft hiện đại",
+          "title": "MCW Launcher: Rust Edition (v1.3.3)",
           "path": "02-du-an/mcw-launcher.md",
           "order": 1,
-          "readTime": 2,
-          "wordCount": 277,
-          "description": "Tổng quan về MCW Launcher, tính năng quản lý modpack và quy trình khởi chạy game."
+          "readTime": 3,
+          "wordCount": 560,
+          "description": "Tổng quan về MCW Launcher: Rust Edition, kiến trúc multi-crate, 5 nguồn modpack, trình xem Skin/Cape 3D và hạ tầng cập nhật Cloudflare Edge CDN."
         },
         {
           "id": "02-du-an/mcw-core-architecture.md",
@@ -59,12 +59,30 @@
           "readTime": 2,
           "wordCount": 285,
           "description": "Quá trình xây dựng tựa game đầu tay lấy cảm hứng từ Terraria với C++ và cơ chế vật lý 2D."
+        },
+        {
+          "id": "02-du-an/track21.md",
+          "title": "Track21 — Tiện ích xử lý đa luồng âm thanh gameplay",
+          "path": "02-du-an/track21.md",
+          "order": 4,
+          "readTime": 3,
+          "wordCount": 406,
+          "description": "Giới thiệu Track21 — công cụ desktop viết bằng Rust để tách, trộn và đóng gói lại nhiều luồng âm thanh từ bản ghi gameplay OBS."
+        },
+        {
+          "id": "02-du-an/beyond-the-horizon.md",
+          "title": "Beyond the Horizon — Máy chủ sự kiện & Plugin PaperMC",
+          "path": "02-du-an/beyond-the-horizon.md",
+          "order": 5,
+          "readTime": 3,
+          "wordCount": 413,
+          "description": "Tổng quan dự án Beyond the Horizon — máy chủ sự kiện sinh tồn phiêu lưu trên PaperMC kết hợp plugin BeyondHorizon, 6 vai trò và datapacks."
         }
       ]
     },
     {
       "id": "03-lap-trinh-ky-thuat",
-      "name": "03. Lập trình & Kỹ thuật",
+      "name": "Lập trình & Kỹ thuật",
       "icon": "fa-solid fa-code",
       "items": [
         {
@@ -98,7 +116,7 @@
     },
     {
       "id": "04-minecraft-modding",
-      "name": "04. Minecraft Modding",
+      "name": "Minecraft Modding",
       "icon": "fa-solid fa-cube",
       "items": [
         {
@@ -123,7 +141,7 @@
     },
     {
       "id": "05-pbl-on-tap",
-      "name": "05. PBL Ôn tập",
+      "name": "PBL Ôn tập",
       "icon": "fa-solid fa-graduation-cap",
       "items": [
         {

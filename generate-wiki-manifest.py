@@ -4,7 +4,7 @@ Giúp người dùng khi thêm thư mục hoặc file .md mới, chỉ cần ch�
 Có thể gắn vào lệnh build của Cloudflare Pages: `python generate-wiki-manifest.py`
 """
 
-import os
+from datetime import date
 import json
 import re
 from pathlib import Path
@@ -13,11 +13,11 @@ WIKI_DIR = Path(__file__).resolve().parent / "wiki"
 MANIFEST_FILE = WIKI_DIR / "manifest.json"
 
 CATEGORY_TITLES = {
-    "01-gioi-thieu": "01. Giới thiệu",
-    "02-du-an": "02. Dự án & Phần mềm",
-    "03-lap-trinh-ky-thuat": "03. Lập trình & Kỹ thuật",
-    "04-minecraft-modding": "04. Minecraft Modding",
-    "05-pbl-on-tap": "05. PBL Ôn tập"
+    "01-gioi-thieu": "Giới thiệu",
+    "02-du-an": "Dự án & Phần mềm",
+    "03-lap-trinh-ky-thuat": "Lập trình & Kỹ thuật",
+    "04-minecraft-modding": "Minecraft Modding",
+    "05-pbl-on-tap": "PBL Ôn tập",
 }
 
 CATEGORY_ICONS = {
@@ -81,12 +81,9 @@ def build_manifest():
         dir_name = d.name
         pretty_name = CATEGORY_TITLES.get(dir_name)
         if not pretty_name:
-            pretty_name = dir_name.replace("-", " ").replace("_", " ")
-            parts = pretty_name.split(" ", 1)
-            if len(parts) == 2 and parts[0].isdigit():
-                pretty_name = f"{parts[0]}. {parts[1].capitalize()}"
-            else:
-                pretty_name = pretty_name.capitalize()
+            stripped = re.sub(r"^\d+[-_\s]+", "", dir_name)
+            pretty_name = (stripped or dir_name).replace("-", " ").replace("_", " ").strip()
+            pretty_name = pretty_name.capitalize()
 
         md_files = [f for f in d.glob("*.md") if f.is_file()]
         if not md_files:
@@ -118,7 +115,7 @@ def build_manifest():
     manifest = {
         "name": "Mahiru Wiki",
         "basePath": "./wiki",
-        "generatedAt": "2026-10-23",
+        "generatedAt": date.today().isoformat(),
         "categories": categories
     }
 
