@@ -49,7 +49,8 @@ class McwMccWiki {
             { id: '01-tong-quan/gioi-thieu.md', title: "The MCW '26: MC Championship", path: '01-tong-quan/gioi-thieu.md', readTime: 2 },
             { id: '01-tong-quan/doi-thi-dau.md', title: '10 Đội thi đấu & Vai trò', path: '01-tong-quan/doi-thi-dau.md', readTime: 2 },
             { id: '01-tong-quan/decision-dome.md', title: 'Decision Dome & Power-ups', path: '01-tong-quan/decision-dome.md', readTime: 2 },
-            { id: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', title: 'Hệ số xu, Luật công bằng & Reconnect', path: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', readTime: 2 }
+            { id: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', title: 'Hệ số xu, Luật công bằng & Reconnect', path: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', readTime: 2 },
+            { id: '01-tong-quan/ban-quyen-va-ghi-nhan.md', title: 'Bản quyền & Ghi nhận nguồn', path: '01-tong-quan/ban-quyen-va-ghi-nhan.md', readTime: 2 }
           ]
         },
         {
@@ -133,9 +134,13 @@ class McwMccWiki {
   }
 
   toggleTheme() {
-    const current = document.documentElement.getAttribute('data-color-scheme') || 'dark';
+    const root = document.documentElement;
+    const current = root.getAttribute('data-color-scheme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
+    root.classList.add('theme-switching');
     this.syncThemeUI(next);
+    void root.offsetWidth;
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
     try { localStorage.setItem(this.schemeKey, next); } catch (e) {}
     this.refreshMermaidTheme();
   }
@@ -939,6 +944,11 @@ class McwMccWiki {
         });
         this.renderHome();
       }
+    });
+
+    document.getElementById('mcc-global-footer')?.addEventListener('click', e => {
+      const openBtn = e.target.closest('[data-open-doc]');
+      if (openBtn) this.loadDoc(openBtn.dataset.openDoc, true);
     });
 
     document.getElementById('mcc-home-search')?.addEventListener('input', e => {

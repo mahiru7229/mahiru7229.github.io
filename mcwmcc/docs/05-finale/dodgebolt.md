@@ -16,7 +16,7 @@ Trận **Chung kết (Finale)** quyết định **Nhà Vô Địch The MCW '26**
 | **Thể thức** | Mặc định **BO5** (thắng 3 vòng); tùy chỉnh **BO1 / BO3 / BO5 / BO7** |
 | **Nhánh đấu** | Mặc định **Top 2** vào thẳng Chung kết; tùy chỉnh **Top 4** (Bán kết) hoặc **Top 8** (Tứ kết) |
 | **Thời lượng** | Không giới hạn giờ mỗi vòng (sàn thu hẹp sau 25s bế tắc) |
-| **Bản đồ** | **Dodgebolt** (Custom) |
+| **Bản đồ** | **Dodgebolt** (tác giả: [Vitruv](https://www.planetminecraft.com/member/vitruv/), Planet Minecraft) |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ |
 | **Khi mất kết nối** | Loại vòng hiện tại (chờ vòng kế tiếp) |
 
@@ -56,3 +56,5 @@ Hai đội đứng ở hai phía đối diện, bị ngăn cách bởi vạch gi
 - **Tránh di chuyển đều nhịp:** Không chạy qua lại theo chu kỳ cố định (trái rồi phải liên tục) vì xạ thủ đối phương dễ đoán điểm đón tên.
 - **Chuyền lượt cho tay bắn chủ lực:** Khi đồng đội có góc bắn thoáng hoặc đang giữ phong độ cao, hãy bắn **Arrow** cắm thẳng xuống mặt sân ngay trước mặt họ để chuyền an toàn thay vì cố bắn ở góc hẹp.
 - **Chủ động đọc nhịp thu sàn:** Sau mốc **25s**, không gian né tên hẹp dần nhanh chóng; giữ vị trí cách mép sàn đủ an toàn để không rơi xuống lava khi lùi tránh tên.
+
+*(Xem đầy đủ thông tin ghi nhận nguồn bản đồ và tài nguyên tại [Bản quyền & Ghi nhận nguồn](../01-tong-quan/ban-quyen-va-ghi-nhan.md).)*

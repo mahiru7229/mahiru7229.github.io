@@ -14,7 +14,7 @@
           "path": "01-tong-quan/gioi-thieu.md",
           "order": 1,
           "readTime": 3,
-          "wordCount": 537,
+          "wordCount": 568,
           "description": "Tổng quan giải đấu The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tra cứu nhanh 13 minigame."
         },
         {
@@ -43,6 +43,15 @@
           "readTime": 3,
           "wordCount": 520,
           "description": "Bảng Coin Multiplier cho 8 ván đấu, quy tắc công bằng (ẩn nametag/HP, Visibility Boots) và 3 chính sách Reconnect."
+        },
+        {
+          "id": "01-tong-quan/ban-quyen-va-ghi-nhan.md",
+          "title": "Bản quyền & Ghi nhận nguồn",
+          "path": "01-tong-quan/ban-quyen-va-ghi-nhan.md",
+          "order": 5,
+          "readTime": 3,
+          "wordCount": 501,
+          "description": "Tuyên bố phi thương mại (fan-made), ghi nhận bản quyền Noxcrew/MCC, Mojang Studios/Microsoft và nguồn tài nguyên cộng đồng."
         }
       ]
     },
@@ -124,8 +133,8 @@
           "title": "Ace Race",
           "path": "04-movement/ace-race.md",
           "order": 1,
-          "readTime": 2,
-          "wordCount": 396,
+          "readTime": 3,
+          "wordCount": 430,
           "description": "Luật đua 3 Laps trên map Clouds, cơ chế Guided Ballistic Jump Pads, Timing Tower và bảng tính điểm Ace Race."
         },
         {
@@ -186,7 +195,7 @@
           "path": "05-finale/dodgebolt.md",
           "order": 1,
           "readTime": 3,
-          "wordCount": 549,
+          "wordCount": 583,
           "description": "Luật trận Chung kết Dodgebolt 1-hit KO, thể thức nhánh đấu Top 2/4/8, luật khóa cung 2s, chuyền mũi tên và thu hẹp sàn."
         }
       ]

@@ -8,6 +8,8 @@ description: Tổng quan giải đấu The MCW '26: MC Championship, luồng thi
 
 # The MCW '26: MC Championship
 
+*Sự kiện cộng đồng phi thương mại (Fan-made) lấy cảm hứng từ MC Championship (MCC) của Noxcrew & Smajor1995.*
+
 Cẩm nang luật chơi, trang bị, cách tính điểm và chiến thuật cho **13 minigame** thuộc giải đấu **The MCW '26: MC Championship**. Tài liệu được biên soạn theo cấu trúc bách khoa gameplay để Player, Spectator và Observer tra cứu nhanh trước và trong khi thi đấu.
 
 > [!NOTE]
@@ -59,3 +61,4 @@ flowchart TD
 - [10 Đội thi đấu & Vai trò](doi-thi-dau.md)
 - [Decision Dome & Power-ups](decision-dome.md)
 - [Hệ số xu, Luật công bằng & Reconnect](he-so-xu-va-luat-thi-dau.md)
+- [Bản quyền & Ghi nhận nguồn](ban-quyen-va-ghi-nhan.md)

@@ -15,7 +15,7 @@ Minigame đua tốc độ cá nhân (Time Trial / Obstacle Race) diễn ra trên
 | **Thể loại** | Đua tốc độ cá nhân |
 | **Thể thức** | 3 Laps |
 | **Thời lượng** | 420s (7 phút) |
-| **Bản đồ** | **Clouds** (Custom) |
+| **Bản đồ** | **Clouds** (tác giả: [Agnor](https://www.planetminecraft.com/member/agnor/), Planet Minecraft) |
 | **Hiển thị đối thủ** | Có **Visibility Boots** ẩn người chơi đội khác |
 | **Khi mất kết nối** | Tiếp tục ngay vòng và checkpoint hiện tại |
 
@@ -52,3 +52,5 @@ Tất cả tay đua xuất phát đồng thời trên bản đồ **Clouds** và
 
 - Khi dẫm lên **Jump Pad**, giữ tầm nhìn thẳng về phía bệ tiếp theo trong khoảng **±65°** để nhận quỹ đạo đẩy tối ưu, tránh quay ngang đột ngột giữa không trung.
 - Quan sát trạng thái Sector (**PURPLE** / **GREEN**) sau mỗi đoạn để điều chỉnh nhịp lấy đà qua từng vòng.
+
+*(Xem đầy đủ thông tin ghi nhận nguồn bản đồ và tài nguyên tại [Bản quyền & Ghi nhận nguồn](../01-tong-quan/ban-quyen-va-ghi-nhan.md).)*
