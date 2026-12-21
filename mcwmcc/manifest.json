@@ -1,0 +1,195 @@
+{
+  "name": "The MCW '26 Wiki",
+  "basePath": "./docs",
+  "generatedAt": "2026-12-21",
+  "categories": [
+    {
+      "id": "01-tong-quan",
+      "name": "Tổng quan",
+      "group": "overview",
+      "items": [
+        {
+          "id": "01-tong-quan/gioi-thieu.md",
+          "title": "The MCW '26: MC Championship",
+          "path": "01-tong-quan/gioi-thieu.md",
+          "order": 1,
+          "readTime": 3,
+          "wordCount": 537,
+          "description": "Tổng quan giải đấu The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tra cứu nhanh 13 minigame."
+        },
+        {
+          "id": "01-tong-quan/doi-thi-dau.md",
+          "title": "10 Đội thi đấu & Vai trò",
+          "path": "01-tong-quan/doi-thi-dau.md",
+          "order": 2,
+          "readTime": 2,
+          "wordCount": 316,
+          "description": "Danh sách 10 đội thi đấu chính thức của The MCW '26 cùng mô tả ba vai trò Player, Spectator và Observer."
+        },
+        {
+          "id": "01-tong-quan/decision-dome.md",
+          "title": "Decision Dome & Power-ups",
+          "path": "01-tong-quan/decision-dome.md",
+          "order": 3,
+          "readTime": 2,
+          "wordCount": 387,
+          "description": "Cơ chế bỏ phiếu Decision Dome 30 giây và tác dụng chi tiết của 5 Power-up có thể xuất hiện từ Game 2 trở đi."
+        },
+        {
+          "id": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
+          "title": "Hệ số xu, Luật công bằng & Reconnect",
+          "path": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
+          "order": 4,
+          "readTime": 3,
+          "wordCount": 520,
+          "description": "Bảng Coin Multiplier cho 8 ván đấu, quy tắc công bằng (ẩn nametag/HP, Visibility Boots) và 3 chính sách Reconnect."
+        }
+      ]
+    },
+    {
+      "id": "02-pvp",
+      "name": "PvP",
+      "group": "pvp",
+      "items": [
+        {
+          "id": "02-pvp/battle-box.md",
+          "title": "Battle Box",
+          "path": "02-pvp/battle-box.md",
+          "order": 1,
+          "readTime": 3,
+          "wordCount": 567,
+          "description": "Luật chơi, 3 theme arena, 4 Kit duy nhất, cách tính điểm và chiến thuật cho Battle Box."
+        },
+        {
+          "id": "02-pvp/sky-battle.md",
+          "title": "Sky Battle",
+          "path": "02-pvp/sky-battle.md",
+          "order": 2,
+          "readTime": 3,
+          "wordCount": 479,
+          "description": "Luật chơi, bản đồ đảo nổi, cơ chế vòng bo kép và bảng tính điểm cho Sky Battle."
+        },
+        {
+          "id": "02-pvp/survival-games.md",
+          "title": "Survival Games",
+          "path": "02-pvp/survival-games.md",
+          "order": 3,
+          "readTime": 3,
+          "wordCount": 481,
+          "description": "Luật chơi Battle Royale, Grace Period 30 giây, cơ chế Airdrop mỗi 75 giây và bảng tính điểm Survival Games."
+        },
+        {
+          "id": "02-pvp/meltdown.md",
+          "title": "Meltdown",
+          "path": "02-pvp/meltdown.md",
+          "order": 4,
+          "readTime": 3,
+          "wordCount": 455,
+          "description": "Luật bắn cung đóng băng, cơ chế Heater rã đông, điều kiện loại kép và bảng tính điểm Meltdown."
+        }
+      ]
+    },
+    {
+      "id": "03-team",
+      "name": "Team",
+      "group": "team",
+      "items": [
+        {
+          "id": "03-team/sands-of-time.md",
+          "title": "Sands of Time",
+          "path": "03-team/sands-of-time.md",
+          "order": 1,
+          "readTime": 4,
+          "wordCount": 629,
+          "description": "Hướng dẫn vai trò Sand Keeper & Runner, 3 điểm mốc tại Hub, 4 Vault, cơ chế giải cứu và luật mất xu ở Sands of Time."
+        },
+        {
+          "id": "03-team/grid-runners.md",
+          "title": "Grid Runners",
+          "path": "03-team/grid-runners.md",
+          "order": 2,
+          "readTime": 3,
+          "wordCount": 473,
+          "description": "Trang bị Unbreakable, nhiệm vụ chi tiết 6 phòng thử thách và bảng tính điểm Grid Runners."
+        }
+      ]
+    },
+    {
+      "id": "04-movement",
+      "name": "Movement",
+      "group": "movement",
+      "items": [
+        {
+          "id": "04-movement/ace-race.md",
+          "title": "Ace Race",
+          "path": "04-movement/ace-race.md",
+          "order": 1,
+          "readTime": 2,
+          "wordCount": 396,
+          "description": "Luật đua 3 Laps trên map Clouds, cơ chế Guided Ballistic Jump Pads, Timing Tower và bảng tính điểm Ace Race."
+        },
+        {
+          "id": "04-movement/tgttosawaf.md",
+          "title": "TGTTOSAWAF",
+          "path": "04-movement/tgttosawaf.md",
+          "order": 2,
+          "readTime": 3,
+          "wordCount": 534,
+          "description": "Luật đua 6 chặng, trang bị Concrete vô hạn, cơ chế bảo vệ xuất phát 3 giây và bảng tính điểm TGTTOSAWAF."
+        },
+        {
+          "id": "04-movement/hole-in-the-wall.md",
+          "title": "Hole in the Wall",
+          "path": "04-movement/hole-in-the-wall.md",
+          "order": 3,
+          "readTime": 3,
+          "wordCount": 478,
+          "description": "Luật né 24 mẫu tường trượt, tư thế bò bằng phím Shift, Fake Wall, 3 mốc thu sàn và bảng tính điểm Hole in the Wall."
+        },
+        {
+          "id": "04-movement/parkour-tag.md",
+          "title": "Parkour Tag",
+          "path": "04-movement/parkour-tag.md",
+          "order": 4,
+          "readTime": 3,
+          "wordCount": 456,
+          "description": "Luật rượt đuổi Hunter vs Runners, giới hạn 4 lượt săn, 2 kỹ năng của Hunter và bảng tính điểm Parkour Tag."
+        },
+        {
+          "id": "04-movement/parkour-warrior.md",
+          "title": "Parkour Warrior",
+          "path": "04-movement/parkour-warrior.md",
+          "order": 5,
+          "readTime": 2,
+          "wordCount": 393,
+          "description": "Lộ trình 15 chặng chính, 3 Bonus Medals, hệ số 3 nhánh kết thúc Easy/Medium/Hard và bảng tính điểm Parkour Warrior."
+        },
+        {
+          "id": "04-movement/rocket-spleef-rush.md",
+          "title": "Rocket Spleef Rush",
+          "path": "04-movement/rocket-spleef-rush.md",
+          "order": 6,
+          "readTime": 3,
+          "wordCount": 405,
+          "description": "Luật không chiến Elytra, Rocket Launcher, cơ chế sạc Updraft 2 Charges và bảng tính điểm Rocket Spleef Rush."
+        }
+      ]
+    },
+    {
+      "id": "05-finale",
+      "name": "Finale",
+      "group": "finale",
+      "items": [
+        {
+          "id": "05-finale/dodgebolt.md",
+          "title": "Dodgebolt",
+          "path": "05-finale/dodgebolt.md",
+          "order": 1,
+          "readTime": 3,
+          "wordCount": 549,
+          "description": "Luật trận Chung kết Dodgebolt 1-hit KO, thể thức nhánh đấu Top 2/4/8, luật khóa cung 2s, chuyền mũi tên và thu hẹp sàn."
+        }
+      ]
+    }
+  ]
+}

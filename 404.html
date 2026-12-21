@@ -9,6 +9,8 @@
       var path = window.location.pathname;
       if (path.indexOf("/mcw-launcher") !== -1) {
         window.location.replace("https://mcwlauncher.pages.dev/");
+      } else if (path.indexOf("/mcwmcc") !== -1) {
+        window.location.replace("/mcwmcc/" + (window.location.search || '') + (window.location.hash || ''));
       } else if (path.indexOf("/wiki") !== -1) {
         window.location.replace("/#wiki" + (window.location.search || ''));
       } else {

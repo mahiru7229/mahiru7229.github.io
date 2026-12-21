@@ -125,3 +125,11 @@ def build_manifest():
 
 if __name__ == "__main__":
     build_manifest()
+    mcwmcc_script = Path(__file__).resolve().parent / "mcwmcc" / "generate-manifest.py"
+    if mcwmcc_script.exists():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("mcwmcc_manifest", mcwmcc_script)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.build_manifest()
