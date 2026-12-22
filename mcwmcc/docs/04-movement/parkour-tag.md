@@ -3,7 +3,7 @@ title: Parkour Tag
 category: Movement
 group: movement
 order: 4
-description: Luật rượt đuổi Hunter vs Runners, lịch Multi-Cycle Round-Robin, 2 kỹ năng của Hunter và bảng tính điểm Parkour Tag.
+description: Luật rượt đuổi Hunter vs Runners, lịch Multi-Cycle Round-Robin, tầm đánh Reach 2.3 block của Hunter, kỹ năng Tăng Tốc Runner và bảng tính điểm Parkour Tag.
 ---
 
 # Parkour Tag
@@ -39,15 +39,20 @@ Mỗi lượt, hai đội đấu chéo nhau đồng thời ở hai sân đấu: 
 
 ---
 
-## Vai trò & Kỹ năng đặc thù
+## Vai trò & Kỹ năng Hunter / Runner
 
 - **Đăng ký Hunter (10s):** Trong pha chọn vai trò, Player cầm **Iron Sword** để đăng ký làm **Hunter**. Giới hạn số lượt săn mỗi người được tính động theo sĩ số đội và số trận (tối đa **4 lần/người**).
+- **Tự động xoay vòng công bằng:** Nếu đội không đăng ký Hunter thủ công, hệ thống chọn ngẫu nhiên theo số lượt săn thấp nhất trong trận, tránh lặp lại Hunter của vòng liền trước và ưu tiên người có tổng lịch sử làm Hunter thấp nhất xuyên suốt các ván **Parkour Tag** khác nhau *(ở chế độ 1 đấu trường đơn lẻ, đội săn mở màn cũng luân phiên giữa các ván)*.
 - **Hunter:**
   - Luôn mang hiệu ứng **Glowing** vĩnh viễn để Runners nhận diện vị trí; **không** có hiệu ứng **Speed I**.
+  - **Tầm đánh (Reach) 2.3 block** (có bù độ trễ nhẹ phía server; tự khôi phục về mặc định 3.0 block sau trận).
   - Cả 2 kỹ năng đều có **5s hồi chiêu khởi đầu** ngay khi vào vòng:
     - **Runner Vision** (`Clock`, hồi **10s**): Làm toàn bộ **Runners** còn sống phát sáng trong **3s**.
     - **Hunter Leap** (`Feather`, hồi **8s**): Phóng vọt lên cao theo hướng nhìn để rút ngắn khoảng cách lên các tầng trên.
-- **Runners:** Di chuyển linh hoạt trên địa hình nhiều tầng, tận dụng bệ **Slime** để câu giờ đủ **60s**.
+- **Runners:**
+  - Nhận sẵn **Speed I trong 4s** đầu mỗi vòng để tạo khoảng cách an toàn.
+  - Sở hữu vật phẩm **Tăng Tốc Runner** (`Sugar`, đặt ở ô đầu tiên trên hotbar, hồi chiêu **25s**, có **5s hồi chiêu khởi đầu**): nhấn chuột phải kích hoạt **Speed I trong 3s** kèm âm thanh và hiệu ứng hạt.
+  - Di chuyển linh hoạt trên địa hình nhiều tầng, tận dụng bệ **Slime** để câu giờ đủ **60s**.
 
 ---
 
@@ -66,5 +71,5 @@ Mỗi lượt, hai đội đấu chéo nhau đồng thời ở hai sân đấu: 
 ## Chiến thuật & Lưu ý
 
 - **Với Hunter:** Do không có sẵn **Speed I**, hãy tận dụng **Hunter Leap** (hồi 8s) để cắt góc thay vì đuổi theo đúng đường chân của Runner, và bật **Runner Vision** ngay sau mốc 5s đầu khi mất dấu sau góc khuất.
-- **Với Runners:** Theo dõi viền sáng **Glowing** của Hunter để giữ khoảng cách tối thiểu nửa đấu trường và tránh đứng yên trên các bệ cao.
-- Hunter tự động chuyển sang **Spectator** ngay khi lượt rượt đuổi kết thúc.
+- **Với Runners:** Tận dụng **4s Speed I** đầu vòng để chọn tuyến chạy tách hướng khỏi Hunter, theo dõi viền sáng **Glowing** của Hunter để giữ khoảng cách tối thiểu nửa đấu trường và giữ kỹ năng **Tăng Tốc Runner** (`Sugar`) cho các pha thoát góc hẹp hoặc khi Hunter vừa dùng **Hunter Leap**.
+- Hunter tự động chuyển sang **Spectator** ngay khi lượt rượt đuổi kết thúc; hồi chiêu kỹ năng của cả Hunter lẫn Runner đều được làm sạch đầu mỗi vòng.

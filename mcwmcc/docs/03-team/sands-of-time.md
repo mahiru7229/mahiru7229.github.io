@@ -3,7 +3,7 @@ title: Sands of Time
 category: Team
 group: team
 order: 1
-description: Hầm ngục riêng từng đội theo sơ đồ MCC 31, đồng hồ độc lập (trần 180s, tối đa 600s), 99 Sand, 24 Rusty Keys và Spawner gỡ bằng Torch.
+description: Hầm ngục riêng từng đội theo sơ đồ MCC 31, đồng hồ độc lập (trần 180s, tối đa 600s), 99 Sand, 24 Rusty Keys, Spawner gỡ bằng Torch và Combat Room Lockdown.
 ---
 
 # Sands of Time
@@ -67,8 +67,9 @@ Toàn bộ hầm ngục chứa đúng **99 Sand** và **24 Rusty Keys** trải t
 | **Gold Path** | 14 | 0 |
 | **South Path** | 16 | 3 |
 
-- **Hệ thống cổng & câu đố:** Hỗ trợ đầy đủ **Rusty Key / Rusty Door**, **Sand Sacrifice** (1 Sand), **Red Key Target Puzzle**, **Lever Gate**, **Piston Parkour / Puzzle**, **Water Tower**, **Door Maze**, **Trapdoor**, **Cracked Wall** và quái rơi từ trần.
-- **Spawner gỡ bằng Torch:** Quái xuất hiện khi Player tiến vào phòng; riêng tại các hố quái nhánh Đỏ, nhánh Nam và phòng tối nhánh Vàng, **Spawner** sinh thêm tối đa **2 đợt mỗi 12s**. Đặt **Torch** trong bán kính **2 block** sẽ vô hiệu hóa **Spawner**.
+- **Hệ thống cổng & câu đố:** Hỗ trợ đầy đủ **Rusty Key / Rusty Door**, **Sand Sacrifice** (1 Sand), **Red Key Target Puzzle**, **Lever Gate**, **cầu thang Piston 2 tầng**, **kho vàng 2 công tắc**, **kho báu bí mật mở bằng công tắc**, **Piston Parkour**, **Water Tower**, **Door Maze**, **Trapdoor**, **Cracked Wall**, cầu thang xoắn và quái rơi từ trần. Tất cả công tắc đều có Hologram chỉ dẫn và tự động bật trạng thái khi kích hoạt.
+- **Spawner gỡ bằng Torch:** Quái xuất hiện khi Player tiến vào phòng; riêng tại các hố quái nhánh Đỏ, nhánh Nam và phòng tối nhánh Vàng, **Spawner** sinh thêm tối đa **2 đợt mỗi 12s** (chỉ kích hoạt khi có Player đang hoạt động ở trong chính phòng đó). Đặt **Torch** trong bán kính **2 block** sẽ vô hiệu hóa **Spawner**.
+- **Khóa cổng phòng quái (Combat Room Lockdown):** Khi quái xuất hiện trong phòng (từ lượt vào phòng, bẫy **Tripwire** hoặc đợt **Spawner**) và có ít nhất 1 Player đang đứng rõ bên trong phòng (vào sâu qua ngưỡng cửa), toàn bộ cổng nối của phòng đó bị khóa kín bằng kính đỏ không thể phá hay mở tương tác cho đến khi tiêu diệt sạch toàn bộ quái trong phòng (hoặc **Creeper** tự nổ chết; **Magma Cube** không tách nhỏ). Khi dọn sạch phòng, các cổng được khôi phục nguyên trạng trước khi khóa (kể cả **Rusty Door**, **Cracked Wall** và **Trapdoor** chưa mở).
 - **Bảo toàn chìa khóa & Túi xu rơi:** Khi Player tử nạn, bị giam hoặc mất kết nối, **Vault Key**, **Rusty Key** và **Sand** được đặt lại tại **sàn khô an toàn**. Tử nạn bị phạt **20%** số xu đang mang và rơi lại **Túi xu rơi (80%)** — chỉ đồng đội cùng phe mới nhặt được.
 - **Chia đều xu đội:** Toàn bộ xu nộp tại **Sphinx Altar** hoặc mang qua **Exit Portal** được chia đều vào điểm cá nhân của cả đội (bao gồm cả **Sand Keeper**).
 
@@ -91,3 +92,5 @@ Toàn bộ hầm ngục chứa đúng **99 Sand** và **24 Rusty Keys** trải t
 - Thống nhất quy ước gọi quay về từ **Sand Keeper** khi đồng hồ còn khoảng **45s–60s** để mọi **Runner** kịp đứng đủ **2.5s** tại **Exit Portal**.
 - Đặt **Torch** ngay gần **Spawner** ở các hố quái để chặn 2 đợt quái tiếp viện thay vì tốn thời gian giao tranh kéo dài.
 - **Night Vision** bật suốt trận (bao gồm sau khi được giải cứu khỏi lồng, khi reconnect và ở chế độ Spectator) và tự gỡ khi kết thúc trận. Quái vật không rơi vật phẩm rác hay XP.
+- Nếu toàn bộ Player trong phòng bị giam hoặc mất kết nối, khóa cổng chiến đấu tự động mở để tránh kẹt bản đồ (và khóa lại nếu có người khác bước vào khi quái vẫn còn sống).
+- Trong phòng **Vault**, quái chỉ sinh ra ở tiền sảnh phía cửa vào, không sinh ra phía sau cửa **Vault** đang khóa.
