@@ -3,7 +3,7 @@ title: Hệ số xu, Luật công bằng & Reconnect
 category: Tổng quan
 group: overview
 order: 4
-description: Bảng Coin Multiplier cho 8 ván đấu, quy tắc công bằng (ẩn nametag/HP, Visibility Boots) và 3 chính sách Reconnect.
+description: Bảng Coin Multiplier cho 8 ván đấu, chuẩn vòng bo toàn giải (Global Border Standard), quy tắc công bằng và 3 chính sách Reconnect.
 ---
 
 # Hệ số xu, Luật công bằng & Reconnect
@@ -22,14 +22,35 @@ Chế độ mặc định của giải đấu là **Progressive**, trong đó h�
 
 *(Admin cũng có thể chuyển sang chế độ **Flat** cố định `1.0x` cho mọi ván đấu.)*
 
+Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế độ **Random**, màn hình hiển thị Title chỉ gồm tên game kèm đếm ngược **3s** trước khi dịch chuyển vào sân đấu (riêng nhánh đấu **Dodgebolt** giữ phụ đề `Đội A vs Đội B`).
+
+---
+
+## Chuẩn vòng bo toàn giải (Global Border Standard)
+
+Áp dụng thống nhất trên **4 minigame**: **Sky Battle**, **Survival Games**, **Meltdown (Phòng Trung Tâm)** và **Rocket Spleef Rush**.
+
+- **Thu tuyến tính về 0m:** Bán kính vòng bo thu dần và đạt đúng **0m** tại mốc **92%** thời lượng ván đấu.
+- **Cơ chế No-Flinch (không giật hình):** Sát thương bo trừ trực tiếp vào **Absorption** trước rồi đến máu, không gây animation rung màn hình và không kích hoạt thời gian miễn thương làm mất đòn PvP. Player vẫn nghe âm thanh nhận sát thương; Client Mod `mcc_hud` đồng thời hiển thị cảnh báo ngoài bo và viền màn hình.
+
+| Giai đoạn | Mốc thời gian / Bán kính | Sát thương (**True Damage**, bỏ qua giáp) |
+| :--- | :--- | :---: |
+| **Phase 1** | 0% – 35% thời lượng | 1.2 HP/s |
+| **Phase 2** | 35% – 65% thời lượng | 2.2 HP/s |
+| **Phase 3** | 65% – 92% thời lượng | 3.5 HP/s |
+| **Endgame 0m** | ≥ 92% thời lượng hoặc bán kính ≤ 0.5m | 5.0 HP/s |
+
 ---
 
 ## Quy tắc công bằng trên sân đấu
 
-- **Khóa di chuyển trước giờ xuất phát:** Toàn bộ Player bị giữ cố định vị trí trong suốt thời gian đếm ngược chuẩn bị; khi đồng hồ kết thúc mới bắt đầu thi đấu.
-- **Vị trí xuất phát đối xứng:** Khi số đội tham gia ít hơn sức chứa bản đồ (ví dụ trận 2 đội hoặc 4 đội), các đội được xếp cách xa và đối xứng nhau quanh tâm đấu trường.
+- **Khóa thao tác trước giờ xuất phát:** Trong suốt pha giới thiệu và đếm ngược đầu trận, toàn bộ Player chỉ xoay được góc nhìn; mọi thao tác di chuyển, nhảy, mở rương, đặt/phá block và sử dụng vật phẩm đều bị khóa.
+- **Vị trí xuất phát đối xứng:** Khi số đội tham gia ít hơn sức chứa bản đồ (ví dụ trận 2 đội hoặc 4 đội), các đội được xếp giãn đều và đối xứng nhau quanh tâm đấu trường.
 - **Ẩn Nametag & HP đối thủ:** Áp dụng tại **8 minigame** mang tính đối kháng hoặc ẩn thông tin chiến thuật: **Battle Box**, **Sky Battle**, **Survival Games**, **Meltdown**, **Sands of Time**, **Parkour Tag**, **Rocket Spleef Rush** và **Dodgebolt**. Player chỉ thấy nametag và HP của đồng đội; **Observer** thấy tất cả.
-- **Visibility Boots:** Trang bị riêng tại **3 minigame** kỹ năng cá nhân (**Ace Race**, **Hole in the Wall**, **Parkour Warrior**). Khi kích hoạt, toàn bộ Player đội khác được ẩn khỏi màn hình của bạn (chỉ giữ lại thành viên cùng đội) để đảm bảo tầm nhìn thông thoáng.
+- **Visibility Boots:** Trang bị riêng tại **3 minigame** kỹ năng cá nhân (**Ace Race**, **Hole in the Wall**, **Parkour Warrior**). Mặc định ở chế độ `TEAM_ONLY` (chỉ hiện đồng đội); nhấn chuột phải để xoay vòng `TEAM_ONLY` → `HIDE_ALL` → `SHOW_ALL`.
+- **Night Vision cố định:** Hiệu ứng **Night Vision** vô hạn (không hạt) được bật xuyên suốt trận đấu cho cả Player và Spectator tại **Meltdown** và **Sands of Time**, sau đó tự động gỡ bỏ khi kết thúc.
+- **Quái vật không rơi vật phẩm & XP:** Toàn bộ mob không phải Player khi bị tiêu diệt trên toàn server đều không rơi vật phẩm rác hay kinh nghiệm.
+- **Độ đói & bảo vệ túi đồ:** Thanh đói chỉ tiêu hao trong **Sky Battle**, **Survival Games** và **Sands of Time**; các game còn lại khóa độ đói tối đa và khóa tháo ô giáp. Trong Hub, Lobby, Decision Dome, Results và Ceremony, mọi thao tác đặt/phá block hoặc dùng xô nước/lava đều bị khóa đối với người chơi thường.
 
 ---
 
@@ -40,7 +61,7 @@ Tùy theo tính chất từng thể loại, Player thoát đột ngột và đă
 | Chính sách | Hành vi khi vào lại trận | Minigame áp dụng |
 | :--- | :--- | :--- |
 | **Tiếp tục ngay** | Giữ nguyên tiến độ hiện tại (vòng đua, chặng parkour, phòng hoặc làn đua) để tiếp tục thi đấu ngay. | Ace Race, Grid Runners, TGTTOSAWAF, Parkour Warrior |
-| **Loại vòng hiện tại** | Bị tính loại trong vòng đang diễn ra và chuyển sang Spectator; tự động quay lại thi đấu từ vòng tiếp theo. | Battle Box, Sky Battle, Meltdown, Hole in the Wall, Parkour Tag, Rocket Spleef Rush, Dodgebolt |
+| **Loại vòng hiện tại** | Bị tính loại trong vòng đang diễn ra (kể cả khi mất kết nối trong lúc đếm ngược đầu vòng) và chuyển sang Spectator; tự động quay lại thi đấu từ vòng tiếp theo. | Battle Box, Sky Battle, Meltdown, Hole in the Wall, Parkour Tag, Rocket Spleef Rush, Dodgebolt |
 | **Loại khỏi trận** | Bị đánh dấu đã rời trận và ngồi xem cho tới khi minigame kết thúc hoàn toàn. | Survival Games, Sands of Time |
 
 > [!IMPORTANT]

@@ -35,9 +35,16 @@ Mỗi đội mang một màu sắc đồng phục riêng (Leather Armor, Wool, C
 
 | Vai trò | Quyền hạn & Trải nghiệm |
 | :--- | :--- |
-| **Player** | Thành viên chính thức của một trong 10 đội. Thi đấu, ghi xu cá nhân và xu đội, nhìn thấy nametag và HP của đồng đội ở các game có luật ẩn đối thủ. Ở Ace Race, Timing Tower hiển thị **Top 4**. |
-| **Spectator** | Người chơi đã bị loại trong vòng/trận hoặc khán giả thông thường. Có thể bay quan sát xung quanh đấu trường mà không tác động tới trận đấu. |
-| **Observer** | Vai trò đạo diễn quay phát và bình luận. Luôn nhìn thấy đầy đủ nametag và HP của tất cả các đội (kể cả trong các game có luật ẩn địch), theo dõi **Top 10** trên Timing Tower ở Ace Race, góc nhìn toàn cảnh từ trên cao ở Decision Dome và bảng thông số toàn giải. |
+| **Player** | Thành viên chính thức của một trong 10 đội. Thi đấu, ghi xu cá nhân và xu đội, nhìn thấy nametag và HP của đồng đội ở các game có luật ẩn đối thủ. Tại Ace Race, Timing Tower hiển thị **Top 4**. |
+| **Spectator** | Khán giả của các phòng chơi lẻ hoặc Player đã bị loại trong vòng/trận. Bật/tắt bằng lệnh `/mcc spectate` (tự động bị khóa khi Tournament Lobby đang mở). Có thể bay quan sát đấu trường mà không tác động tới trận đấu; trạng thái Spectator tự xóa khi thoát server. |
+| **Observer** | Vai trò đạo diễn, quay phát và bình luận giải đấu (hỗ trợ **nhiều Observer cùng lúc** qua GUI giải đấu hoặc lệnh `/mcc observer add/remove/list`). Observer được miễn chia đội, miễn bỏ phiếu Decision Dome, giữ quyền bay tại Hub, tự dịch chuyển theo từng minigame và giữ trạng thái bền vững qua các lần mất kết nối. |
+
+---
+
+## Tiện ích dành riêng cho Observer
+
+- **Menu Camera Observer (`Spyglass`):** Vật phẩm trên thanh hotbar cho phép lọc hiển thị tất cả các đội hoặc chỉ theo dõi riêng 1 đội bất kỳ.
+- **Hiển thị đầy đủ trên HUD:** Observer luôn nhìn thấy nametag và thanh HP của mọi đội (kể cả trong 8 minigame có luật ẩn đối thủ), theo dõi **Top 10** tay đua tại Ace Race, xem đồng hồ cát riêng của từng đội tại Sands of Time và nhận biết chính xác người đang giữ mũi tên ở Dodgebolt.
 
 > [!TIP]
-> Trong các minigame chia nhiều sân song song như Battle Box hoặc Parkour Tag, Observer có thể chuyển góc nhìn theo đội để bám sát diễn biến từng cặp đấu.
+> Trong các minigame chia nhiều sân song song như Battle Box hoặc Parkour Tag, Observer có thể dùng **Menu Camera Observer** để chuyển góc nhìn theo đội và bám sát diễn biến từng cặp đấu.

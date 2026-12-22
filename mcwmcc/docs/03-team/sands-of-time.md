@@ -3,60 +3,74 @@ title: Sands of Time
 category: Team
 group: team
 order: 1
-description: Hướng dẫn vai trò Sand Keeper & Runner, 3 điểm mốc tại Hub, 4 Vault, cơ chế giải cứu và luật mất xu ở Sands of Time.
+description: Hầm ngục riêng từng đội theo sơ đồ MCC 31, đồng hồ độc lập (trần 180s, tối đa 600s), 99 Sand, 24 Rusty Keys và Spawner gỡ bằng Torch.
 ---
 
 # Sands of Time
 
-Minigame thám hiểm hầm ngục phối hợp đồng đội (PvE kết hợp quản lý thời gian), nơi cả đội vừa săn xu, tìm chìa khóa mở **Vault**, vừa phải duy trì đồng hồ cát để thoát ra trước khi hết giờ.
+Minigame thám hiểm hầm ngục phối hợp đồng đội (PvE kết hợp quản lý thời gian), nơi mỗi đội sở hữu một **hầm ngục và đồng hồ cát hoàn toàn độc lập** dựng theo sơ đồ **MCC 31**.
 
 | Thông số | Chi tiết |
 | :--- | :--- |
 | **Thể loại** | Phối hợp đội (PvE / Quản lý thời gian) |
-| **Thể thức** | 1 trận duy nhất |
-| **Thời lượng** | 120s khởi đầu, tối đa 360s (+10s mỗi Sand) |
-| **Bản đồ** | Hub trung tâm kèm 4 nhánh hầm ngục, tầng sâu và 4 Vault |
-| **Hiển thị đối thủ** | Ẩn Nametag & HP đội khác (giữ nguyên hiển thị đồng đội) |
+| **Thể thức** | 1 trận duy nhất (tắt PvP, bật độ đói) |
+| **Thời lượng** | Khởi đầu **120s** (đội ≤ 2 người: **150s**); **+10s/Sand** (đội ≤ 2 người: **+13s**); trần đồng hồ **180s**; tối đa trận **600s (10 phút)** |
+| **Bản đồ** | Hầm ngục riêng biệt từng đội theo sơ đồ **MCC 31** (Hub 35×35 và 4 nhánh) |
+| **Hiển thị đối thủ** | Ẩn Nametag & HP đội khác; bật **Night Vision** vĩnh viễn |
 | **Khi mất kết nối** | Loại khỏi trận |
 
 ---
 
 ## Mục tiêu & Vai trò đội hình
 
-Đội thường phân chia 2 vai trò chính:
+Các thành viên thu thập xu, cát và chìa khóa từ 4 nhánh hầm ngục, sau đó nộp xu tại **Sphinx Altar** hoặc thoát qua **Exit Portal** trước khi đồng hồ cát của đội chạm 0s (hoặc đạt giới hạn tối đa **600s**). Lượt chơi riêng của một đội tự động kết thúc khi toàn bộ thành viên đã thoát, bị giam hoặc bị loại.
 
-- **Sand Keeper:** Canh giữ đồng hồ cát tại Hub trung tâm, thu gom cát gần cổng, báo mốc thời gian (`60s`, `30s`) cho cả đội và hỗ trợ giải cứu đồng đội khi cần.
+- **Sand Keeper:** Canh giữ đồng hồ cát tại Hub trung tâm, thu gom cát quanh Hub, báo mốc thời gian cho đồng đội và hỗ trợ giải cứu khi cần.
 - **Runners:** Tiến sâu vào 4 nhánh hầm để thu thập đống xu, cát, chìa khóa (**Blue**, **Red**, **Green**, **Gold**) và mở các phòng **Vault**.
 
 > [!IMPORTANT]
-> **Rủi ro mất trắng xu:** Mọi Player vẫn còn kẹt trong hầm khi đồng hồ cát chạm 0s sẽ bị giam lại và **mất toàn bộ số xu chưa gửi ở Sphinx Altar hoặc chưa mang qua Exit Portal**.
+> **Rủi ro mất trắng xu:** Mọi Player vẫn còn kẹt trong hầm khi đồng hồ cát chạm 0s sẽ bị nhốt lại và **mất toàn bộ số xu chưa gửi ở Sphinx Altar hoặc chưa mang qua Exit Portal**.
 
 ---
 
 ## Trang bị khởi đầu
 
-- **Iron Chestplate** kèm đồng phục màu đội
+- **Iron Chestplate** kèm đồng phục da màu đội
 - **Iron Sword**, **Iron Pickaxe**, **Bow** và 16 **Arrow**
 - 16 **Cooked Beef**, 32 **Torch**
 
 ---
 
-## 3 điểm mốc tại Hub trung tâm
+## Bố cục Hub (35×35) & Điểm mốc chính
 
-| Vị trí | Điểm mốc | Chức năng |
-| :--- | :--- | :--- |
-| Góc Đông Nam | **Sphinx Altar** | Nộp sớm số xu đang mang để bảo toàn chắc chắn, chịu phí **20%** nhưng không bị mất nếu tử nạn hoặc hết giờ về sau. |
-| Góc Tây Bắc | **Exit Portal** | Thoát khỏi hầm trước khi cát chảy hết để giữ trọn **100%** số xu đang mang theo. |
-| Góc Tây Nam | **Glass Cage & Emerald Pedestal** | Nơi giam đồng đội đã tử nạn. Dùng **1 Sand** tại **Emerald Pedestal** để giải cứu đưa đồng đội quay lại trận. |
+Hub trung tâm có hào nước tròn, 4 cầu chéo và các Hologram hướng dẫn trực tiếp:
+
+| Điểm mốc | Chức năng |
+| :--- | :--- |
+| **Đồng hồ cát (giữa Hub)** | Cầm **Sand** nhấn **chuột phải** để bỏ từng viên một (không tự hút khi đi ngang). Nạp lại được liên tục mỗi khi còn dưới trần **180s**. |
+| **Sphinx Altar** | Nộp sớm số xu đang mang để bảo toàn chắc chắn, chịu phí **20%**. |
+| **Exit Portal** | **Đứng giữ 2.5s** để xác nhận thoát an toàn và giữ trọn **100%** số xu đang mang (hiển thị thanh tiến trình và cảnh báo riêng nếu đang cầm chìa khóa). |
+| **Glass Cage & Emerald Pedestal** | Nơi giam đồng đội bị hạ gục. Dùng **1 Sand** tại bệ **Emerald** để giải cứu đưa đồng đội quay lại trận. |
 
 ---
 
-## Cơ chế đặc thù trong hầm ngục
+## Phân bổ tài nguyên & Cơ chế hầm ngục
 
-- **4 nhánh hầm & tầng sâu:** Các nhánh có cửa khóa và cổng dẫn xuống tầng sâu (tốn **1 Sand** để mở cổng tầng sâu).
-- **Khai thác & quái vật:** Chỉ được đào các block tài nguyên (cát, quặng vàng...). Mật độ và độ khó quái tự động điều chỉnh theo số thành viên thực tế của đội.
-- **Hồ dung nham an toàn:** Phía dưới các hồ lava có nền đá kín giúp tránh rơi xuống void.
-- **Tử nạn & giải cứu:** Player bị hạ gục bị phạt **20%** số xu đang mang và bị giam trong lồng kính góc Tây Nam. Hệ thống thông báo vị trí để đồng đội mang **1 Sand** tới giải cứu tại **Emerald Pedestal**.
+Toàn bộ hầm ngục chứa đúng **99 Sand** và **24 Rusty Keys** trải trên 6 khu vực theo chuẩn **MCC 31**:
+
+| Khu vực | Số lượng **Sand** | Số lượng **Rusty Key** |
+| :--- | :---: | :---: |
+| **Hub** | 20 | 17 |
+| **Hub Side** | 8 | 0 |
+| **Red Path** | 14 | 1 |
+| **Blue Path** | 27 | 3 |
+| **Gold Path** | 14 | 0 |
+| **South Path** | 16 | 3 |
+
+- **Hệ thống cổng & câu đố:** Hỗ trợ đầy đủ **Rusty Key / Rusty Door**, **Sand Sacrifice** (1 Sand), **Red Key Target Puzzle**, **Lever Gate**, **Piston Parkour / Puzzle**, **Water Tower**, **Door Maze**, **Trapdoor**, **Cracked Wall** và quái rơi từ trần.
+- **Spawner gỡ bằng Torch:** Quái xuất hiện khi Player tiến vào phòng; riêng tại các hố quái nhánh Đỏ, nhánh Nam và phòng tối nhánh Vàng, **Spawner** sinh thêm tối đa **2 đợt mỗi 12s**. Đặt **Torch** trong bán kính **2 block** sẽ vô hiệu hóa **Spawner**.
+- **Bảo toàn chìa khóa & Túi xu rơi:** Khi Player tử nạn, bị giam hoặc mất kết nối, **Vault Key**, **Rusty Key** và **Sand** được đặt lại tại **sàn khô an toàn**. Tử nạn bị phạt **20%** số xu đang mang và rơi lại **Túi xu rơi (80%)** — chỉ đồng đội cùng phe mới nhặt được.
+- **Chia đều xu đội:** Toàn bộ xu nộp tại **Sphinx Altar** hoặc mang qua **Exit Portal** được chia đều vào điểm cá nhân của cả đội (bao gồm cả **Sand Keeper**).
 
 ---
 
@@ -65,8 +79,8 @@ Minigame thám hiểm hầm ngục phối hợp đồng đội (PvE kết hợp 
 | Thành tích | Xu cơ bản | Áp dụng |
 | :--- | :---: | :--- |
 | Đống xu nền (Coin Pile) | +15 | Cá nhân |
-| Mở Vault thường (**Blue** / **Red** / **Green**) | +180 | Cá nhân / Đội |
-| Mở **Gold Vault** | +350 | Cá nhân / Đội |
+| Mở **Blue / Red / Green Vault** | +180 | Đội (chia đều khi thoát/nộp) |
+| Mở **Gold Vault** | +350 | Đội (chia đều khi thoát/nộp) |
 | Phí nộp sớm tại **Sphinx Altar** | -20% số xu nộp | Cá nhân |
 | Phạt tử nạn trong hầm | -20% số xu đang mang | Cá nhân |
 
@@ -74,5 +88,6 @@ Minigame thám hiểm hầm ngục phối hợp đồng đội (PvE kết hợp 
 
 ## Chiến thuật & Lưu ý
 
-- Cả đội thống nhất quy ước gọi quay về từ **Sand Keeper** khi đồng hồ còn khoảng **45s–60s** để mọi **Runner** kịp chạy về **Exit Portal**.
-- Khi đang giữ lượng xu rất lớn nhưng đồng hồ còn ít cát, nộp tại **Sphinx Altar** (mất phí 20%) là lựa chọn an toàn hơn nhiều so với mạo hiểm mất trắng 100%.
+- Thống nhất quy ước gọi quay về từ **Sand Keeper** khi đồng hồ còn khoảng **45s–60s** để mọi **Runner** kịp đứng đủ **2.5s** tại **Exit Portal**.
+- Đặt **Torch** ngay gần **Spawner** ở các hố quái để chặn 2 đợt quái tiếp viện thay vì tốn thời gian giao tranh kéo dài.
+- **Night Vision** bật suốt trận (bao gồm sau khi được giải cứu khỏi lồng, khi reconnect và ở chế độ Spectator) và tự gỡ khi kết thúc trận. Quái vật không rơi vật phẩm rác hay XP.
