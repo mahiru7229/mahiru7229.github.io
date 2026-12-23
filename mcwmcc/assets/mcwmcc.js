@@ -23,13 +23,13 @@ class McwMccWiki {
 
     this.gameFormats = {
       '02-pvp/battle-box.md': '3–9 vòng',
-      '02-pvp/sky-battle.md': '3 vòng, 210s',
+      '02-pvp/sky-battle.md': '3 vòng, 120–210s',
       '02-pvp/survival-games.md': '1 trận, 360s',
       '02-pvp/meltdown.md': '3 vòng, 180s',
       '03-team/sands-of-time.md': '1 trận, tối đa 600s',
       '03-team/grid-runners.md': '6 phòng, 300s',
       '04-movement/ace-race.md': '3 Laps, 300s',
-      '04-movement/tgttosawaf.md': '6 chặng, 90s',
+      '04-movement/tgttosawaf.md': '6 chặng, 9 map',
       '04-movement/hole-in-the-wall.md': '3 vòng, 160s',
       '04-movement/parkour-tag.md': 'Tối đa 9 vòng',
       '04-movement/parkour-warrior.md': '15 chặng + 3 Bonus',

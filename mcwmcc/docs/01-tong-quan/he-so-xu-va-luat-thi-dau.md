@@ -22,7 +22,7 @@ Chế độ mặc định của giải đấu là **Progressive**, trong đó h�
 
 *(Admin cũng có thể chuyển sang chế độ **Flat** cố định `1.0x` cho mọi ván đấu.)*
 
-Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế độ **Random**, màn hình hiển thị Title chỉ gồm tên game kèm đếm ngược **3s** trước khi dịch chuyển vào sân đấu (riêng nhánh đấu **Dodgebolt** giữ phụ đề `Đội A vs Đội B`).
+Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế độ **Random**, màn hình hiển thị Title tên game kèm đếm ngược **3s** trước khi dịch chuyển vào sân đấu. Toàn bộ Title hiển thị trong giải đấu (kể cả chọn game, thắng vòng **Dodgebolt** và lễ đăng quang) chỉ gồm dòng Title chính, không kèm phụ đề mô tả — tên đội và tỉ số hiển thị trực tiếp trên dòng tiêu đề chính.
 
 ---
 

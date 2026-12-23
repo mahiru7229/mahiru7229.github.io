@@ -3,43 +3,64 @@ title: Sky Battle
 category: PvP
 group: pvp
 order: 2
-description: Luật chơi, rương 3 tầng, Auto-Smelt, Creeper Spawn Egg, vòng bo kép 0m (Global Border Standard) và bảng tính điểm Sky Battle.
+description: 3 bản đồ (Medieval, Candy Land, Mesa), chế độ Solo vs Team, rương 4 tầng, Creeper bom di động, TNT Jump và vòng bo kép 0m.
 ---
 
 # Sky Battle
 
-Minigame PvP sinh tồn trên cụm đảo nổi trên không, nơi các đội thu thập tài nguyên từ rương 3 tầng, dùng block bắc cầu và **Creeper Spawn Egg** để chiếm đảo trung tâm trước khi vòng bo kép khép lại.
+Minigame PvP sinh tồn trên cụm đảo nổi trên không xoay vòng qua **3 bản đồ**, nơi các đội thu thập tài nguyên từ rương 4 tầng, tận dụng **TNT Jump** và **Creeper Spawn Egg** để chiếm đảo trung tâm trước khi vòng bo kép khép lại.
 
 | Thông số | Chi tiết |
 | :--- | :--- |
 | **Thể loại** | PvP sinh tồn trên không |
 | **Thể thức** | 3 vòng |
-| **Thời lượng** | 210s/vòng (**150s** khi ≤ 4 đội), 8s nghỉ giữa vòng và 5s đếm ngược |
-| **Bản đồ** | Cụm đảo nổi gồm 10 đảo xuất phát, 4 đảo Hub và đảo trung tâm 2 tầng |
+| **Thời lượng** | **120s/vòng** (Solo — 1 người/đội); **150s** (đội ≤ 4 đội); **210s** (≥ 5 đội), + 8s nghỉ và 5s đếm ngược |
+| **Bản đồ** | Xoay vòng không lặp 3 bản đồ: **Medieval** (lâu đài 2 tầng), **Candy Land** (bánh doughnut + thang máy nước **Soul Sand**), **Mesa** (hẻm núi đỏ nhiều tầng) |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ; bật độ đói và hồi máu tự nhiên |
 | **Khi mất kết nối** | Loại vòng hiện tại |
+
+*(Mỗi bản đồ gồm 10 đảo đội, 10 đảo giữa, 4 đảo Hub có **Diamond Ore** và trung tâm có **2× Diamond Ore**.)*
 
 ---
 
 ## Mục tiêu & Luật thắng vòng
 
-Các đội xuất phát tại những đảo rìa đối xứng quanh tâm đấu trường, thu thập trang bị từ rương rồi tiến vào đảo trung tâm 2 tầng.
+Các đội xuất phát tại những đảo rìa đối xứng quanh tâm đấu trường, thu thập trang bị từ rương rồi tiến vào đảo trung tâm.
 
 - Thứ hạng vòng ưu tiên theo **thứ tự bị loại**: đội có thành viên bị loại sau cùng giành hạng 1 (kể cả khi thành viên đó cũng tử nạn sau đó trong giai đoạn cuối).
 - Khi hết giờ mà vẫn còn nhiều đội sống sót, hệ thống phân hạng dựa trên số thành viên còn sống và tổng HP (không trao đồng hạng 1).
 
 ---
 
-## Cơ chế đặc thù
+## Trang bị khởi đầu (Unbreakable)
 
-- **Khóa rương đảo trống:** Chỉ rương trên đảo xuất phát có đội thi đấu mới được nạp vật phẩm và cho mở; rương tại đảo không có đội bị khóa hoàn toàn.
-- **Hệ thống rương 3 tầng:**
-  - **Starter Chest (đảo đội):** Vật phẩm cơ bản, gỗ, Stick và **Iron Ore**.
-  - **Hub Chest (4 rương, tầng trung gian):** Vật phẩm chuyển tiếp trước khi tiến vào trung tâm.
-  - **Center Chest (4 rương, trung tâm):** Trang bị mạnh nhất cùng **Creeper Spawn Egg** (giới hạn **1 quả/rương**, thời gian ngòi nổ khoảng **1.9s**).
-- **Crafting & Auto-Smelt:** Bản đồ có sẵn **Crafting Table**; khi đào **Iron Ore**, quặng tự động nung thành **Iron Ingot**.
-- **Vòng bo kép:** Áp dụng **Global Border Standard** thu ngang tuyến tính về **0m** (True Damage tăng 4 giai đoạn, cơ chế **No-Flinch** không giật hình) kèm **bo dọc** có cảnh báo trước **15s** trên HUD và hiệu ứng hạt ở cả trần lẫn sàn.
-- **Block & Kill Credit:** Khối **Concrete** màu đội được tự động cấp lại theo luật chơi; cửa sổ ghi nhận hạ gục kéo dài **10s**, bao gồm đẩy rơi void và sát thương bo.
+- Áo & mũ da màu đội, **Stone Sword**, **Iron Pickaxe (Efficiency II)**, **Bow** kèm 3 **Arrow**, 8× **Cooked Beef**.
+- **64 Concrete màu đội vô hạn** (tự bổ sung đầy 64 ở tay chính hoặc tay phụ và không thể vứt bỏ).
+
+---
+
+## Hệ thống rương 4 tầng (Solo vs Team)
+
+- Chỉ rương trên đảo xuất phát có đội thi đấu mới được nạp vật phẩm và cho mở; rương tại đảo trống bị khóa hoàn toàn.
+- Chế độ **Sky Battle Solo** chỉ kích hoạt khi mọi đội đều có 1 người (120s/vòng, Starter cá nhân và dùng **Spark of Regeneration** ở Hub). Từ 2 người/đội trở lên luôn áp dụng **Sky Battle Team** (Starter đầy đủ cho đồng đội và **Orb of Regeneration** diện rộng ở Hub).
+
+| Tầng rương | Vị trí | Vật phẩm đặc trưng |
+| :--- | :--- | :--- |
+| **Tier 0 — Starter** | Đảo đội | Giáp nhẹ, **Iron Ingot** (1 ở Solo / 2 ở Team), gỗ/Stick, **Arrow** (4 ở Solo / 8 ở Team), **Golden Apple**, 1× **TNT** *(Team có thêm **Chainmail Chestplate**)*. |
+| **Tier 1 — Mid Island** | 10 đảo giữa | Giáp sắt ngẫu nhiên, **Iron Sword** hoặc **Crossbow (Quick Charge I)**, tên, **TNT**, **Cobweb**, **Splash Healing I**, **Spark of Speed / Levitation**, và 50% **Fishing Rod** *(câu trúng địch ghi Kill Credit 10s)*. |
+| **Tier 2 — Hub** | 4 đảo Hub | Giáp sắt, **Crossbow (Quick Charge I)** hoặc **Bow (Power I)**, **Ender Pearl**, **Golden Apple**, **TNT**, **Spark of Regeneration** *(Solo)* hoặc **Orb of Regeneration** *(Team)* / **Orb of Harming** / **Spark of Levitation**. |
+| **Tier 3 — Center** | 4 rương Trung tâm (`★ CENTER LOOT ★`) | **Iron Chestplate (Prot I)**, **Iron Sword (Sharp I)**, mảnh giáp **Diamond**, 2× **Ender Pearl**, **Creeper Spawn Egg ×1**, 2× **TNT**, **Orb of Harming / Levitation / Splash Harming**. |
+
+---
+
+## Cơ chế chiến đấu đặc thù
+
+- **Rơi đồ chọn lọc:** Khi bị hạ gục **trên đảo** (không phải rơi void), Player rơi ra các vật phẩm giá trị đang mang (lọc bỏ Concrete màu đội vô hạn, giáp da và đồ khởi đầu Unbreakable).
+- **Creeper bom di động:** Sinh ra lập tức châm ngòi (bán kính nổ 3, ngòi khoảng **1.9s**) và không bị tiêu diệt sớm bởi đòn đánh hay sát thương môi trường. Player có thể đánh hoặc bắn để đẩy văng làm bom di động (lực đẩy mạnh hơn khi chạy nước rút); quyền ghi công hạ gục tính theo người đánh cuối.
+- **TNT Jump tăng cường:** **TNT** đặt ra tự châm ngòi tức thì (**2.0s**). Khi nổ trong bán kính **5 block** quanh chính chủ đặt, Player nhận lực đẩy mạnh theo hướng thoát/hướng nhìn, sát thương tự gây từ TNT bị giới hạn tối đa **4.0 HP gốc** và sát thương rơi tiếp đất trong **4.5s** giảm còn 40% (tối đa **2.0 HP**).
+- **Cobweb tự tan & Ender Pearl:** **Cobweb** tự biến mất sau **12s**; dịch chuyển bằng **Ender Pearl** không gây sát thương va chạm lẫn sát thương rơi.
+- **Crafting & Auto-Smelt:** Bản đồ có sẵn **Crafting Table**; **Iron Ore** đào rơi thẳng **Iron Ingot**, **Diamond Ore** tại đảo Hub và Trung tâm rơi thẳng **Diamond**.
+- **Vòng bo kép:** Áp dụng **Global Border Standard** thu ngang về **0m** (True Damage tăng 4 giai đoạn, cơ chế **No-Flinch** không giật hình) kèm **bo dọc** có cảnh báo trước **15s** trên HUD và hiệu ứng hạt ở cả trần lẫn sàn. Cửa sổ ghi nhận hạ gục kéo dài **10s** (gồm đẩy rơi void và sát thương bo).
 
 ---
 
@@ -63,8 +84,8 @@ Các đội xuất phát tại những đảo rìa đối xứng quanh tâm đ�
 ## Chiến thuật & Lưu ý
 
 > [!TIP]
-> Giá trị mỗi mạng hạ gục (+40 xu) lớn gần bằng thưởng sống sót cuối vòng (+50 xu). Giữ cao độ ở đảo trung tâm để đẩy rơi đối thủ thường mang lại tổng điểm cao hơn so với lùi ra rìa map.
+> Giá trị mỗi mạng hạ gục (+40 xu) lớn gần bằng thưởng sống sót cuối vòng (+50 xu). Tận dụng **TNT Jump** hoặc **Ender Pearl** để chiếm cao độ ở đảo trung tâm và đẩy rơi đối thủ thường mang lại tổng điểm cao hơn so với lùi ra rìa map.
 
-- Khai thác **Iron Ore** ngay trên đảo xuất phát nhờ cơ chế **Auto-Smelt** để nhanh chóng chế tạo giáp sắt trước khi tiến vào Hub.
-- Khi dùng **Creeper Spawn Egg**, tránh đặt gần đường rút duy nhất của đồng đội.
+- Khai thác **Diamond Ore** trên đảo Hub / Trung tâm nhờ **Auto-Smelt** để nhanh chóng nâng cấp trang bị trước giao tranh bo cuối.
+- Có thể đánh văng **Creeper** đang châm ngòi sang cầu địch để mở đột biến; nhớ tính thời gian ngòi nổ **1.9s**.
 - Thoát mạng trong pha đếm ngược đầu vòng bị loại ngay khỏi vòng đó.

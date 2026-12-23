@@ -3,50 +3,75 @@ title: TGTTOSAWAF
 category: Movement
 group: movement
 order: 2
-description: Luật đua 6 chặng ngẫu nhiên (90s/chặng), 4 chặng cho xây / 2 chặng cấm xây, khiên chống đấm 3 giây và bảng tính điểm Scale-Aware.
+description: 6 chặng bốc từ 9 bản đồ, 8 Modifiers (60%), Time Skip 45s/30s/20s, hệ thống Karma và bảng tính điểm Scale-Aware.
 ---
 
 # TGTTOSAWAF
 
-*(To Get To The Other Side And Whack A Fan)*
+*(To Get To The Other Side And Whack A Fan / Chicken)*
 
-Minigame chạy đua vượt chướng ngại và bắc cầu qua **6 chặng** được xáo thứ tự ngẫu nhiên mỗi trận; mỗi chặng kết thúc khi tay đua **đấm trúng 1 NPC `MCC Fan`** ở phía bên kia bản đồ.
+Minigame chạy đua vượt chướng ngại và bắc cầu qua **6 chặng** được bốc ngẫu nhiên không trùng từ **9 bản đồ**; mỗi chặng kết thúc khi tay đua **đấm trúng 1 con Gà (`Chicken`)** trong chuồng đích ở phía bên kia bản đồ.
 
 | Thông số | Chi tiết |
 | :--- | :--- |
 | **Thể loại** | Chạy đua vượt chướng ngại & Bắc cầu |
-| **Thể thức** | 6 chặng ngẫu nhiên |
-| **Thời lượng** | 90s/chặng, 6s nghỉ giữa chặng và 5s đếm ngược |
-| **Bản đồ** | 6 bản đồ (**4 chặng cho xây** / **2 chặng cấm xây**) |
-| **Hiển thị đối thủ** | Bình thường (cho phép đấm gây knockback, 0 sát thương) |
+| **Thể thức** | 6 chặng ngẫu nhiên không trùng |
+| **Thời lượng** | **90s/chặng** (45s với **Double Time**, 120s với **Red Light, Green Light**), + 6s nghỉ và 5s đếm ngược |
+| **Bản đồ** | **9 bản đồ** (6 chặng cho phép xây / 3 chặng cấm xây), chuồng gà đích có hàng rào |
+| **Hiển thị đối thủ** | Bình thường (đấm gây knockback 0 sát thương, có hệ thống **Karma**) |
 | **Khi mất kết nối** | Tiếp tục ngay chặng hiện tại và giữ **Mid-Checkpoint** |
 
 ---
 
-## Mục tiêu & Diễn biến
+## Mục tiêu & Time Skip
 
-Người chơi xuất phát đồng loạt, chọn lộ trình chạy, nhảy, bắc cầu hoặc đào tường băng qua chướng ngại vật để tới khu vực đích và **đấm trúng 1 NPC `MCC Fan`** (được bố trí giãn cách trên lưới 2D để tránh chồng lấp).
+Người chơi xuất phát đồng loạt, vượt địa hình sang bờ đối diện và **đấm trúng 1 con Gà (`Chicken`)** đứng yên trong chuồng đích để ghi nhận hoàn thành (thời gian đo chuẩn tới **mili-giây**, ví dụ `14.32s`).
 
-- **Grace Timer rút ngắn giờ:** Khi hạng 1 về đích, đồng hồ rút xuống **45s**; khi từ **50%** số người chơi online trở lên đã về đích, đồng hồ rút xuống **30s**. Chặng đấu kết thúc ngay khi mọi người chơi online đều hoàn thành.
-
-### Danh sách 6 chặng đấu
-
-| Bản đồ | Quyền xây | Đặc trưng địa hình |
-| :--- | :---: | :--- |
-| **Skybridge Chaos** | Có | 3 nhánh đường hội tụ về đảo trung tâm dễ xảy ra tranh chấp. |
-| **Split Pillars & Ice Drift** | Không | 2 tuyến rìa rộng an toàn và 1 tuyến giữa hẹp; mọi khe nhảy tối đa 3 block. |
-| **Twin Walls & Climb** | Không | 3 cầu thang song song kèm các cầu bắc ngang giữa chừng. |
-| **Slime & Bridge Gamble** | Có | Lựa chọn giữa bắc cầu thấp ổn định hoặc chuỗi nhảy **Slime** trên cao. |
-| **Siege Walls** | Có | 2 bức tường **Concrete** dày 3 block cần đào xuyên; 2 biên hông khóa bằng tường chắn vô hình. |
-| **Skydive Gauntlet** | Có | Rơi tự do từ trên cao xuống bệ **Slime** trung tâm hoặc bệ ngoài rộng an toàn. |
+- **Time Skip (rút gọn thời gian):**
+  - Hạng 1 về đích: rút còn tối đa **45s**.
+  - ≥ 50% người chơi online về đích: rút còn tối đa **30s**.
+  - ≥ 80% người chơi online về đích: rút còn tối đa **20s**.
+  - Chặng kết thúc ngay khi mọi người chơi online đã hoàn thành (hoặc bị **DNF** trong **One Life**).
 
 ---
 
-## Trang bị & Cơ chế đặc thù
+## Danh sách 9 bản đồ
 
-- **Trang bị xây dựng (chỉ cấp ở 4 chặng cho phép xây):** **64 Concrete màu đội vô hạn** (tự hồi đủ sau khi đặt) và **Pickaxe (Efficiency III)**.
+| Bản đồ | Quyền xây | Đặc trưng địa hình |
+| :--- | :---: | :--- |
+| **Skybridge Chaos** | Có | 3 nhánh đường thạch anh/vàng hội tụ về pháo đài đá trung tâm. |
+| **Split Pillars & Ice Drift** | Không | 2 tuyến rìa băng/thạch anh rộng (khe ≤ 2 block) và 1 tuyến giữa hẹp (khe ≤ 3 block). |
+| **Twin Walls & Climb** | Không | 3 cầu thang song song leo cao +22 block kèm cầu băng bắc ngang. |
+| **Slime & Bridge Gamble** | Có | Tuyến bắc cầu thấp ổn định hoặc chuỗi bệ **Slime** viền ngọc lục bảo trên cao. |
+| **Siege Walls** | Có | Hành lang đá thành có 2 bức tường **Concrete** dày 3 block cần đào xuyên; 2 biên khóa bằng tường chắn vô hình. |
+| **Skydive Gauntlet** | Có | Bệ nhảy cao có vòng dẫn hướng rơi xuống bệ **Slime** trung tâm hoặc rìa *(tắt **TNT Time** & **RLGL**)*. |
+| **Cliff** | Có | Vách núi bậc thang leo dốc +20 block có gờ đá hẹp *(tắt **RLGL**)*. |
+| **Shallow Lava** | Có | Hồ dung nham phía dưới đá bazan/gạch Nether; chạm dung nham hồi sinh ngay (0 sát thương lửa). |
+| **Treetop** | Không | Parkour trên chuỗi tán lá rừng bền vững (không rụng) gồm tuyến chính 15 bệ, 3 nhánh phụ và nhà cây **Mid-Checkpoint**. |
+
+---
+
+## Hệ thống 8 Modifiers (60%/chặng)
+
+Mỗi chặng có xác suất **60%** kích hoạt **1 Modifier** không lặp lại với chặng liền kề và tự lọc theo đặc tính bản đồ:
+
+- **Crack Shot:** Cấp cung **Punch III** + 2 **Arrow** (tự hồi +1 tên mỗi 5s, tối đa 2; 0 sát thương máu).
+- **Crumbling Blocks** *(chỉ map cho xây)*: Block người chơi đặt đổi sang màu đỏ sau **2s** và vỡ sau **3s**.
+- **Double Time:** Toàn bộ người chơi nhận **Speed III**, thời lượng chặng rút còn **45s**.
+- **Early Birds:** Xuất hiện thêm **2–3 Gà vàng phát sáng** sớm dọc đường đua.
+- **One Life:** Mỗi người chơi chỉ có **1 mạng** — rơi vực hoặc dung nham tính **DNF** ngay.
+- **Red Light, Green Light** *(tắt trên **Skydive Gauntlet** & **Cliff**)*: Thời gian mở rộng **120s**. Đèn Xanh chạy tự do → Đèn Vàng cảnh báo → Đèn Đỏ cấm di chuyển *(đấm và đặt/phá block vẫn hợp lệ; vi phạm bị nổ hất về vạch xuất phát và xóa checkpoint)*.
+- **Slap Stick:** Cấp gậy **Knockback III** (0 sát thương máu).
+- **TNT Time** *(tắt trên **Skydive Gauntlet**)*: Mưa 3 **TNT** đã châm ngòi mỗi **3s** dọc đường đua (bảo vệ vùng xuất phát và chuồng gà đích; 0 sát thương máu, khôi phục toàn bộ block sau chặng).
+
+---
+
+## Trang bị, Khiên & Hệ thống Karma
+
+- **Trang bị xây dựng (6/9 chặng cho phép xây):** **64 Concrete màu đội vô hạn** (tự hồi đủ sau khi đặt) và **Pickaxe (Efficiency III)**.
 - **Khiên chống đấm 3s đầu chặng:** Miễn toàn bộ lực đấm trong **3s** đầu sau xuất phát. Sau 3s, mọi đòn tay chỉ đẩy lùi **đối thủ** (0 sát thương, chặn đấm đồng đội).
-- **Mid-Checkpoint & biên xây dựng:** Hỗ trợ hồi sinh tại checkpoint giữa đường và giới hạn vùng đặt block trong khu vực thi đấu.
+- **Karma (chống spam đấm):** Duy trì xuyên suốt 6 chặng của một trận và tự hồi dần về `0` mỗi giây. Đấm người khác liên tục khiến nhận thêm tối đa **+35%** knockback khi bị đấm lại; bị đấm liên tục nhận giảm tạm thời tối đa **-35%** knockback.
+- **Mid-Checkpoint & biên xây dựng:** Hồi sinh tại checkpoint giữa chặng (trừ **One Life**) và giới hạn vùng đặt block trong khu vực thi đấu.
 
 ---
 
@@ -74,7 +99,8 @@ Người chơi xuất phát đồng loạt, chọn lộ trình chạy, nhảy, b
 ## Chiến thuật & Lưu ý
 
 > [!TIP]
-> Ưu tiên cả đội về đích đủ người để giành **Team Completion Bonus** — phần thưởng tập thể này thường lớn hơn việc mạo hiểm dừng lại đấm người dẫn đầu.
+> Ưu tiên cả đội về đích đủ người để giành **Team Completion Bonus** — phần thưởng tập thể này thường lớn hơn việc mạo hiểm dừng lại đấm người dẫn đầu và bị tích lũy **Karma** xấu.
 
-- Ở chặng **Siege Walls**, đi theo lối hầm người phía trước vừa đào sẽ nhanh hơn tự mở đường mới, nhưng cần chú ý góc bị đấm bật lại.
-- Player đã hoàn thành chặng chuyển sang **Spectator** và không còn nhận thêm block **Concrete**.
+- Trong **Red Light, Green Light**, vẫn được phép đặt/phá block khi Đèn Đỏ để chuẩn bị lối chạy ngay khi chuyển sang Đèn Xanh.
+- Trong **One Life**, chọn tuyến rìa rộng ở **Split Pillars & Ice Drift** và hạn chế giao tranh trên không để tránh **DNF**.
+- Player đã hoàn thành chặng (hoặc **DNF**) chuyển sang **Spectator** và không còn nhận thêm block **Concrete**.

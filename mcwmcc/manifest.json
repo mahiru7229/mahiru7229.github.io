@@ -13,8 +13,8 @@
           "title": "The MCW '26: MC Championship",
           "path": "01-tong-quan/gioi-thieu.md",
           "order": 1,
-          "readTime": 4,
-          "wordCount": 749,
+          "readTime": 5,
+          "wordCount": 850,
           "description": "Tổng quan giải đấu The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tra cứu nhanh 13 minigame."
         },
         {
@@ -23,7 +23,7 @@
           "path": "01-tong-quan/doi-thi-dau.md",
           "order": 2,
           "readTime": 3,
-          "wordCount": 441,
+          "wordCount": 499,
           "description": "Danh sách 10 đội thi đấu chính thức của The MCW '26 cùng mô tả ba vai trò Player, Spectator và Observer."
         },
         {
@@ -41,7 +41,7 @@
           "path": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
           "order": 4,
           "readTime": 5,
-          "wordCount": 888,
+          "wordCount": 918,
           "description": "Bảng Coin Multiplier cho 8 ván đấu, chuẩn vòng bo toàn giải (Global Border Standard), quy tắc công bằng và 3 chính sách Reconnect."
         },
         {
@@ -65,18 +65,18 @@
           "title": "Battle Box",
           "path": "02-pvp/battle-box.md",
           "order": 1,
-          "readTime": 5,
-          "wordCount": 935,
-          "description": "Luật thắng 9/9 len, 3 theme arena, 4 Kit duy nhất, Split-Pedestal Mid Pads, tắt hồi máu tự nhiên và tính điểm chuẩn hóa cho Battle Box."
+          "readTime": 7,
+          "wordCount": 1267,
+          "description": "Luật thắng 9/9 len, 12s chọn Bonus Kit ẩn bản đồ, hệ thống Sparks/Orbs biến đổi theo 3 map, Wool Clutch và Split-Pedestal Mid Pads."
         },
         {
           "id": "02-pvp/sky-battle.md",
           "title": "Sky Battle",
           "path": "02-pvp/sky-battle.md",
           "order": 2,
-          "readTime": 4,
-          "wordCount": 654,
-          "description": "Luật chơi, rương 3 tầng, Auto-Smelt, Creeper Spawn Egg, vòng bo kép 0m (Global Border Standard) và bảng tính điểm Sky Battle."
+          "readTime": 6,
+          "wordCount": 1133,
+          "description": "3 bản đồ (Medieval, Candy Land, Mesa), chế độ Solo vs Team, rương 4 tầng, Creeper bom di động, TNT Jump và vòng bo kép 0m."
         },
         {
           "id": "02-pvp/survival-games.md",
@@ -142,18 +142,18 @@
           "title": "TGTTOSAWAF",
           "path": "04-movement/tgttosawaf.md",
           "order": 2,
-          "readTime": 4,
-          "wordCount": 686,
-          "description": "Luật đua 6 chặng ngẫu nhiên (90s/chặng), 4 chặng cho xây / 2 chặng cấm xây, khiên chống đấm 3 giây và bảng tính điểm Scale-Aware."
+          "readTime": 6,
+          "wordCount": 1109,
+          "description": "6 chặng bốc từ 9 bản đồ, 8 Modifiers (60%), Time Skip 45s/30s/20s, hệ thống Karma và bảng tính điểm Scale-Aware."
         },
         {
           "id": "04-movement/hole-in-the-wall.md",
           "title": "Hole in the Wall",
           "path": "04-movement/hole-in-the-wall.md",
           "order": 3,
-          "readTime": 3,
-          "wordCount": 560,
-          "description": "Luật né tường trên sàn 13×13 thu nhỏ dần, tối đa 2 tường đồng thời, tư thế bò bằng phím Shift, Fake Wall và bảng tính điểm Scale-Aware."
+          "readTime": 6,
+          "wordCount": 1039,
+          "description": "3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl và điểm Scale-Aware."
         },
         {
           "id": "04-movement/parkour-tag.md",
@@ -178,9 +178,9 @@
           "title": "Rocket Spleef Rush",
           "path": "04-movement/rocket-spleef-rush.md",
           "order": 6,
-          "readTime": 3,
-          "wordCount": 563,
-          "description": "Luật không chiến Elytra trên 10 đảo vành + 1 đảo giữa, Rocket Launcher, Updraft (hồi 10s), Global Border Standard 0m và điểm Scale-Aware."
+          "readTime": 5,
+          "wordCount": 854,
+          "description": "3 bản đồ đảo động (Classic, Journey, Temple), Elytra Stamina, Rocket Launcher 0.95s (Direct Hit +25%), Final Rush 30s cuối và xếp hạng độ cao Y."
         }
       ]
     },
@@ -195,8 +195,8 @@
           "path": "05-finale/dodgebolt.md",
           "order": 1,
           "readTime": 4,
-          "wordCount": 783,
-          "description": "Luật Chung kết Dodgebolt 1-hit KO, phát mũi tên xoay vòng, Shot Clock 20 giây, thu sàn nhanh 15s/10s, Double-KO và 0 xu thưởng."
+          "wordCount": 723,
+          "description": "Luật Chung kết Dodgebolt 1-hit KO, phát mũi tên xoay vòng, không giới hạn thời gian giữ tên, thu sàn 30s/23s, Double-KO và 0 xu thưởng."
         }
       ]
     }

@@ -45,6 +45,7 @@ Mỗi đội mang một màu sắc đồng phục riêng (Leather Armor, Wool, C
 
 - **Menu Camera Observer (`Spyglass`):** Vật phẩm trên thanh hotbar cho phép lọc hiển thị tất cả các đội hoặc chỉ theo dõi riêng 1 đội bất kỳ.
 - **Hiển thị đầy đủ trên HUD:** Observer luôn nhìn thấy nametag và thanh HP của mọi đội (kể cả trong 8 minigame có luật ẩn đối thủ), theo dõi **Top 10** tay đua tại Ace Race, xem đồng hồ cát riêng của từng đội tại Sands of Time và nhận biết chính xác người đang giữ mũi tên ở Dodgebolt.
+- **Observer HUD đa tầng (`mcc_hud v2.0.1`):** Cung cấp 5 chế độ hiển thị (`OVERVIEW`, `TEAM_FOCUS`, `PLAYER_FOCUS`, `CASTER`, `COMPACT`) với phím tắt nhanh `H`, `M`, `O`, `[`, `]`, kèm telemetry trực tiếp (HP, giáp, Absorption, tọa độ `X/Y/Z`, ping, xu, trạng thái) và nhật ký sự kiện thời gian thực.
 
 > [!TIP]
 > Trong các minigame chia nhiều sân song song như Battle Box hoặc Parkour Tag, Observer có thể dùng **Menu Camera Observer** để chuyển góc nhìn theo đội và bám sát diễn biến từng cặp đấu.

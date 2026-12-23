@@ -13,7 +13,9 @@ description: Tổng quan giải đấu The MCW '26: MC Championship, luồng thi
 Cẩm nang luật chơi, trang bị, cách tính điểm và chiến thuật cho **13 minigame** thuộc giải đấu **The MCW '26: MC Championship**. Tài liệu được biên soạn theo cấu trúc bách khoa gameplay để Player, Spectator và Observer tra cứu nhanh trước và trong khi thi đấu.
 
 > [!NOTE]
-> Người chơi **Vanilla `26.4.1`** có thể tham gia đầy đủ mọi minigame qua BossBar, Scoreboard (tối đa 15 dòng) và ActionBar mặc định. Cài thêm Fabric Client Mod `mcc_hud v1.0.1` (phím bật/tắt nhanh `H`) sẽ mở khóa thêm Kill Feed, Kill Banner, Custom Bars (máu, giáp, đói), Top Banner, cảnh báo ngoài vòng bo, Timing Tower của Ace Race, banner đôi cánh ở Dodgebolt và đồng hồ cát riêng từng đội tại Sands of Time.
+> Người chơi **Vanilla `26.4.1`** có thể tham gia đầy đủ mọi minigame qua BossBar, Scoreboard (tối đa 15 dòng) và ActionBar mặc định. Cài thêm Fabric Client Mod `mcc_hud v2.0.1` sẽ mở khóa giao diện chống che khuất:
+> - **Player:** 2 chế độ (`DEFAULT` / `COMPACT`), Team Pill góc trên trái, Bottom Ability Strip, Kill Feed tối đa 3 thẻ, Kill Banner 1 dòng, Custom Bars (máu, giáp, đói), Top Banner, cảnh báo ngoài vòng bo, Timing Tower của Ace Race và banner đôi cánh ở Dodgebolt.
+> - **Observer:** Observer HUD đa tầng với phím tắt nhanh `H`, `M`, `O`, `[`, `]`, telemetry trực tiếp và nhật ký sự kiện thời gian thực.
 
 ---
 
@@ -33,7 +35,7 @@ flowchart TD
     Finale --> Ceremony["Ceremony (20s)"]
 ```
 
-Sau khi Decision Dome (hoặc chế độ Random) chọn xong minigame tiếp theo, màn hình hiển thị Title chỉ gồm tên game kèm đếm ngược **3s** trước khi dịch chuyển người chơi vào đấu trường. Riêng các trận trong nhánh đấu Dodgebolt giữ thêm phụ đề `Đội A vs Đội B`.
+Sau khi Decision Dome (hoặc chế độ Random) chọn xong minigame tiếp theo, màn hình hiển thị Title tên game kèm đếm ngược **3s** trước khi dịch chuyển người chơi vào đấu trường. Toàn bộ Title hiển thị trong giải đấu (chọn game, thắng vòng **Dodgebolt** và lễ đăng quang) chỉ gồm dòng tiêu đề chính, không kèm phụ đề mô tả — tên đội và tỉ số được hiển thị trực tiếp trên dòng Title chính.
 
 *(Admin có thể điều chỉnh số minigame mỗi giải từ 1 đến tối đa số game đang bật trong pool — tối đa 12 game chọn qua Decision Dome cùng trận chung kết Dodgebolt — hoặc chuyển cách chọn game sang Random.)*
 
@@ -43,19 +45,19 @@ Sau khi Decision Dome (hoặc chế độ Random) chọn xong minigame tiếp th
 
 | # | Minigame | Nhóm | Thể thức | Thời lượng | Bản đồ | Reconnect | Hiển thị đối thủ / Đặc thù |
 | :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Battle Box](../02-pvp/battle-box.md) | PvP | 3–9 vòng (6 vòng khi 3–4 đội) | 10s chọn Kit + 60s/vòng | 3 theme (5 sân tách biệt) | Loại vòng hiện tại | Ẩn Nametag & HP; tắt hồi máu tự nhiên |
-| 2 | [Sky Battle](../02-pvp/sky-battle.md) | PvP | 3 vòng | 210s/vòng (150s khi ≤ 4 đội) | Cụm đảo nổi 3 tầng rương | Loại vòng hiện tại | Ẩn Nametag & HP; Bo 0m + Bo dọc |
+| 1 | [Battle Box](../02-pvp/battle-box.md) | PvP | 3–9 vòng (6 vòng khi 3–4 đội) | 12s chọn Bonus Kit (ẩn map) + 60s/vòng | 3 map (5 sân), kit theo map | Loại vòng hiện tại | Ẩn Nametag & HP; tắt hồi máu tự nhiên |
+| 2 | [Sky Battle](../02-pvp/sky-battle.md) | PvP | 3 vòng | 120s (Solo) / 150s (≤ 4 đội) / 210s (≥ 5 đội) | 3 map (Medieval, Candy Land, Mesa), rương 4 tầng | Loại vòng hiện tại | Ẩn Nametag & HP; Bo 0m + Bo dọc |
 | 3 | [Survival Games](../02-pvp/survival-games.md) | PvP | 1 trận | 360s (225s khi ≤ 4 đội; 12s Grace) | 4 quần xã + Airdrop | Loại khỏi trận | Ẩn Nametag & HP; Bo 0m |
 | 4 | [Meltdown](../02-pvp/meltdown.md) | PvP | 3 vòng | 180s/vòng (130s khi ≤ 4 đội) | Lưới 3×3 phòng kín | Loại vòng hiện tại | Ẩn Nametag & HP; Night Vision; Bo 0m tâm |
 | 5 | [Sands of Time](../03-team/sands-of-time.md) | Team | 1 trận | 120s gốc (150s Duo), trần 180s / tối đa 600s | Hầm ngục MCC 31 riêng từng đội | Loại khỏi trận | Ẩn Nametag & HP; Night Vision |
 | 6 | [Grid Runners](../03-team/grid-runners.md) | Team | 6 phòng liên tiếp | 300s | Làn đua riêng từng đội | Tiếp tục ngay | Bình thường |
 | 7 | [Ace Race](../04-movement/ace-race.md) | Movement | 3 Laps | 300s (+60s Grace) | **Clouds** (Custom, 12 CP) | Tiếp tục ngay | Visibility Boots (`TEAM_ONLY`) |
-| 8 | [TGTTOSAWAF](../04-movement/tgttosawaf.md) | Movement | 6 chặng ngẫu nhiên | 90s/chặng (có Grace) | 6 bản đồ (4 cho xây / 2 cấm xây) | Tiếp tục ngay | Bình thường |
-| 9 | [Hole in the Wall](../04-movement/hole-in-the-wall.md) | Movement | 3 vòng | 160s/vòng | Sàn 13×13 thu nhỏ dần | Loại vòng hiện tại | Visibility Boots (`TEAM_ONLY`) |
+| 8 | [TGTTOSAWAF](../04-movement/tgttosawaf.md) | Movement | 6 chặng ngẫu nhiên | 90s/chặng (45s Double Time / 120s RLGL) | 9 map (6 cho xây / 3 cấm xây), 8 Modifiers & Karma | Tiếp tục ngay | Bình thường |
+| 9 | [Hole in the Wall](../04-movement/hole-in-the-wall.md) | Movement | 3 vòng | 160s/vòng | 3 map (Classic, Beach, Medieval), 15 loại tường & 15 Traps | Loại vòng hiện tại | Visibility Boots (`TEAM_ONLY`); Magenta Sike |
 | 10 | [Parkour Tag](../04-movement/parkour-tag.md) | Movement | Tối đa 9 vòng | 10s chọn + 60s/vòng | Đấu trường rượt đuổi nhiều tầng | Loại vòng hiện tại | Ẩn Nametag & HP; Hunter Glowing |
 | 11 | [Parkour Warrior](../04-movement/parkour-warrior.md) | Movement | 15 chặng + 3 Bonus | 420s (+60s Grace) | Đường đua phân nhánh 3 tháp | Tiếp tục ngay | Visibility Boots (`TEAM_ONLY`) |
-| 12 | [Rocket Spleef Rush](../04-movement/rocket-spleef-rush.md) | Movement | 3 vòng | 150s/vòng | 10 đảo vành + 1 đảo giữa | Loại vòng hiện tại | Ẩn Nametag & HP; Bo 0m + trần bay |
-| 13 | [Dodgebolt](../05-finale/dodgebolt.md) | Finale | BO5 (hoặc BO1/3/7) | Thu sàn 15s/10s; Shot Clock 20s | **Dodgebolt** (Custom) | Loại vòng hiện tại | Ẩn Nametag & HP; ẩn vị trí mũi tên với địch |
+| 12 | [Rocket Spleef Rush](../04-movement/rocket-spleef-rush.md) | Movement | 3 vòng | 150s/vòng | 3 map (Classic, Journey, Temple) + đảo động | Loại vòng hiện tại | Ẩn Nametag & HP; Elytra Stamina & Final Rush; Bo 0m |
+| 13 | [Dodgebolt](../05-finale/dodgebolt.md) | Finale | BO5 (hoặc BO1/3/7) | Thu sàn 30s/23s; không Shot Clock | **Dodgebolt** (Custom) | Loại vòng hiện tại | Ẩn Nametag & HP; ẩn vị trí mũi tên với địch |
 
 ---
 
