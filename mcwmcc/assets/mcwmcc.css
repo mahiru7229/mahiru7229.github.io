@@ -1453,6 +1453,15 @@ html[data-color-scheme="light"] .team-swatch {
 /* ==========================================================================
    MEDIA SUPPORT (IMAGES, LIGHTBOX, HTML5 VIDEO, YOUTUBE, GALLERIES)
    ========================================================================== */
+.article-body img.wiki-item-icon {
+  display: inline-block;
+  vertical-align: -6px;
+  margin-right: 5px;
+  image-rendering: pixelated;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
 .wiki-figure {
   margin: 22px 0;
   padding: 8px;

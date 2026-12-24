@@ -65,7 +65,7 @@ Kích hoạt từ mốc **12s** đến trước **8s** cuối vòng; mọi Trap 
 - **Movement:** **Low Gravity** (Slow Falling II, 7s), **Springy Shoes** (Jump Boost IV, 7s — hết hạn về lại Jump Boost II), **Super Speed** (Speed III, 7s), **Leg Day** (Slowness II, 6s).
 - **Projectile:** **Matrix** (4 cầu lửa bay chậm, đấm bật lại được), **Arrow Storm** (10 mũi tên chia 3 đợt), **Sandfall** (6 khối cát rơi tồn tại 6s).
 - **Mob:** **Revenge** (3 Slime húc nhẹ, 10s), **Chicken Storm** (8 gà, 8s), **Jack Frost** (2 Snow Golem ném tuyết, 10s).
-- **Item** *(tạm hiện toàn bộ người chơi 9–10s, không ghi đè **Visibility Boots**)*: **Hot Potato** (chuyền trong 7s trước khi nổ đẩy lùi), **Blast-Off** (nỏ pháo hoa 1 phát), **Fishing Rod** (2 lượt kéo), **Snowball Fight** (16 cầu tuyết). *(Ba Trap **Hot Potato**, **Fishing Rod** và **Snowball Fight** chỉ bật khi còn ≥ 2 Player sống sót.)*
+- **Item** *(tạm hiện toàn bộ người chơi 9–10s, không ghi đè **Visibility Boots**)*: <img class="wiki-item-icon" src="./media/items/hot_potato.png" width="24" height="24" alt="Hot Potato"> **Hot Potato** (chuyền trong 7s trước khi nổ đẩy lùi), **Blast-Off** (nỏ pháo hoa 1 phát), **Fishing Rod** (2 lượt kéo), **Snowball Fight** (16 cầu tuyết). *(Ba Trap **Hot Potato**, **Fishing Rod** và **Snowball Fight** chỉ bật khi còn ≥ 2 Player sống sót.)*
 - **Map-Specific:** **Sticky Shoes** (phủ **Cobweb** tạm 5s ở vòng trong, chỉ kích hoạt trên bản đồ **Classic**).
 
 ---

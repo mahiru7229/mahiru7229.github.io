@@ -61,14 +61,14 @@ Mỗi chặng có xác suất **60%** kích hoạt **1 Modifier** không lặp l
 - **Early Birds:** Xuất hiện thêm **2–3 Gà vàng phát sáng** sớm dọc đường đua.
 - **One Life:** Mỗi người chơi chỉ có **1 mạng** — rơi vực hoặc dung nham tính **DNF** ngay.
 - **Red Light, Green Light** *(tắt trên **Skydive Gauntlet** & **Cliff**)*: Thời gian mở rộng **120s**. Đèn Xanh chạy tự do → Đèn Vàng cảnh báo → Đèn Đỏ cấm di chuyển *(đấm và đặt/phá block vẫn hợp lệ; vi phạm bị nổ hất về vạch xuất phát và xóa checkpoint)*.
-- **Slap Stick:** Cấp gậy **Knockback III** (0 sát thương máu).
+- <img class="wiki-item-icon" src="./media/items/slap_stick.png" width="24" height="24" alt="Slap Stick"> **Slap Stick:** Cấp gậy **Knockback III** (0 sát thương máu).
 - **TNT Time** *(tắt trên **Skydive Gauntlet**)*: Mưa 3 **TNT** đã châm ngòi mỗi **3s** dọc đường đua (bảo vệ vùng xuất phát và chuồng gà đích; 0 sát thương máu, khôi phục toàn bộ block sau chặng).
 
 ---
 
 ## Trang bị, Khiên & Hệ thống Karma
 
-- **Trang bị xây dựng (6/9 chặng cho phép xây):** **64 Concrete màu đội vô hạn** (tự hồi đủ sau khi đặt) và **Pickaxe (Efficiency III)**.
+- **Trang bị xây dựng (6/9 chặng cho phép xây):** **Pickaxe (Efficiency III)** đặt ở ô đầu và **64 Concrete màu đội vô hạn** mặc định đặt ở **tay phụ** (tự do bấm `F` hoặc kéo thả sang ô bất kỳ; khi hồi sinh rơi vực, hệ thống nạp đầy đúng stack hiện có mà không nhân đôi).
 - **Khiên chống đấm 3s đầu chặng:** Miễn toàn bộ lực đấm trong **3s** đầu sau xuất phát. Sau 3s, mọi đòn tay chỉ đẩy lùi **đối thủ** (0 sát thương, chặn đấm đồng đội).
 - **Karma (chống spam đấm):** Duy trì xuyên suốt 6 chặng của một trận và tự hồi dần về `0` mỗi giây. Đấm người khác liên tục khiến nhận thêm tối đa **+35%** knockback khi bị đấm lại; bị đấm liên tục nhận giảm tạm thời tối đa **-35%** knockback.
 - **Mid-Checkpoint & biên xây dựng:** Hồi sinh tại checkpoint giữa chặng (trừ **One Life**) và giới hạn vùng đặt block trong khu vực thi đấu.

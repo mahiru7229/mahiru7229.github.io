@@ -47,11 +47,11 @@ Mỗi lượt, hai đội đấu chéo nhau đồng thời ở hai sân đấu: 
   - Luôn mang hiệu ứng **Glowing** vĩnh viễn để Runners nhận diện vị trí; **không** có hiệu ứng **Speed I**.
   - **Tầm đánh (Reach) 2.3 block** (có bù độ trễ nhẹ phía server; tự khôi phục về mặc định 3.0 block sau trận).
   - Cả 2 kỹ năng đều có **5s hồi chiêu khởi đầu** ngay khi vào vòng:
-    - **Runner Vision** (`Clock`, hồi **10s**): Làm toàn bộ **Runners** còn sống phát sáng trong **3s**.
-    - **Hunter Leap** (`Feather`, hồi **8s**): Phóng vọt lên cao theo hướng nhìn để rút ngắn khoảng cách lên các tầng trên.
+    - <img class="wiki-item-icon" src="./media/items/pkt_runner_vision.png" width="24" height="24" alt="Runner Vision"> **Runner Vision** (`Clock`, hồi **10s**): Làm toàn bộ **Runners** còn sống phát sáng trong **3s**.
+    - <img class="wiki-item-icon" src="./media/items/pkt_hunter_leap.png" width="24" height="24" alt="Hunter Leap"> **Hunter Leap** (`Feather`, hồi **8s**): Phóng vọt lên cao theo hướng nhìn để rút ngắn khoảng cách lên các tầng trên.
 - **Runners:**
   - Nhận sẵn **Speed I trong 4s** đầu mỗi vòng để tạo khoảng cách an toàn.
-  - Sở hữu vật phẩm **Tăng Tốc Runner** (`Sugar`, đặt ở ô đầu tiên trên hotbar, hồi chiêu **25s**, có **5s hồi chiêu khởi đầu**): nhấn chuột phải kích hoạt **Speed I trong 3s** kèm âm thanh và hiệu ứng hạt.
+  - <img class="wiki-item-icon" src="./media/items/pkt_runner_boost.png" width="24" height="24" alt="Tăng Tốc Runner"> Sở hữu vật phẩm **Tăng Tốc Runner** (`Sugar`, đặt ở ô đầu tiên trên hotbar, hồi chiêu **25s**, có **5s hồi chiêu khởi đầu**): nhấn chuột phải kích hoạt **Speed I trong 3s** kèm âm thanh và hiệu ứng hạt.
   - Di chuyển linh hoạt trên địa hình nhiều tầng, tận dụng bệ **Slime** để câu giờ đủ **60s**.
 
 ---

@@ -41,7 +41,7 @@ Mỗi lượt, các đội được ghép cặp đấu chéo song song trong nh�
 
 Mỗi khi một thành viên chọn hoặc đổi Kit trong phòng chờ, hotbar cả đội tự động cập nhật trực tiếp chủ sở hữu từng Kit.
 
-- **Base Kit chung (Unbreakable):** Full **Leather Armor** (màu đội), **Stone Sword**, **Bow** kèm 6 **Arrow**, **Shears (Efficiency V)** và **64 Wool màu đội vô hạn** (tự bổ sung đầy 64 sau khi đặt vào hố 3×3).
+- **Base Kit chung (Unbreakable):** Full **Leather Armor** (màu đội), **Stone Sword**, **Bow** kèm 6 **Arrow**, **Shears (Efficiency V)** và **64 Wool màu đội vô hạn** mặc định đặt ở **tay phụ** (tự do bấm `F` hoặc kéo thả sang hotbar; tự bổ sung đầy 64 sau khi đặt vào hố 3×3 dù ở tay chính hay tay phụ).
 - **4 Bonus Kit duy nhất/đội** *(nếu chưa chọn khi hết giờ, hệ thống tự gán lần lượt `Xạ Thủ → Công Phá → Hỗ Trợ → Cơ Động`; thành viên dư khi đội có hơn 4 người mặc định **Xạ Thủ**; bộ kỹ năng tự đổi theo bản đồ vừa mở)*:
 
 | Bonus Kit | Canal Bridges | Sunken Fortress | Twin Towers |
@@ -58,13 +58,13 @@ Mỗi khi một thành viên chọn hoặc đổi Kit trong phòng chờ, hotbar
 ## Cơ chế đặc thù
 
 - **Sparks (kích hoạt tức thì):**
-  - **Spark of Speed:** Chuột phải nhận **Speed II (6s)**.
-  - **Spark of Regeneration:** Chuột phải hồi **+1.5 HP/s trong 4s (+6 HP)** trực tiếp (bỏ qua luật tắt hồi máu tự nhiên).
-  - **Spark of Levitation:** Chuột phải tự bay (**Levitation III, 2.0s**); đánh chuột trái trúng địch hất bay địch (**Levitation II, 2.5s**).
+  - <img class="wiki-item-icon" src="./media/items/spark_speed.png" width="24" height="24" alt="Spark of Speed"> **Spark of Speed:** Chuột phải nhận **Speed II (6s)**.
+  - <img class="wiki-item-icon" src="./media/items/spark_regen.png" width="24" height="24" alt="Spark of Regeneration"> **Spark of Regeneration:** Chuột phải hồi **+1.5 HP/s trong 4s (+6 HP)** trực tiếp (bỏ qua luật tắt hồi máu tự nhiên).
+  - <img class="wiki-item-icon" src="./media/items/spark_levitation.png" width="24" height="24" alt="Spark of Levitation"> **Spark of Levitation:** Chuột phải tự bay (**Levitation III, 2.0s**); đánh chuột trái trúng địch hất bay địch (**Levitation II, 2.5s**).
 - **Orbs (ném diện rộng bán kính 3.5 block):**
-  - **Orb of Regeneration:** Tạo vùng hạt hồi **+1.5 HP/s trong 5s** chỉ cho **đồng đội**.
-  - **Orb of Harming:** Cảnh báo **0.5s** rồi gây **5.0 HP** sát thương chỉ lên **địch**.
-  - **Orb of Levitation:** Áp **Levitation II (3s)** chỉ lên **địch**.
+  - <img class="wiki-item-icon" src="./media/items/orb_regen.png" width="24" height="24" alt="Orb of Regeneration"> **Orb of Regeneration:** Tạo vùng hạt hồi **+1.5 HP/s trong 5s** chỉ cho **đồng đội**.
+  - <img class="wiki-item-icon" src="./media/items/orb_harming.png" width="24" height="24" alt="Orb of Harming"> **Orb of Harming:** Cảnh báo **0.5s** rồi gây **5.0 HP** sát thương chỉ lên **địch**.
+  - <img class="wiki-item-icon" src="./media/items/orb_levitation.png" width="24" height="24" alt="Orb of Levitation"> **Orb of Levitation:** Áp **Levitation II (3s)** chỉ lên **địch**.
 - **Timed Cobweb:** Chỉ đặt được trong khu vực giao tranh ngoài hố len 3×3 và ngoài phòng xuất phát; tự biến mất sau **6s** (phá không rơi đồ).
 - **Wool Clutch:** **Shears (Efficiency V)** cùng len màu đội vô hạn khi đặt vào 3×3; mỗi ô len mới phát âm thanh cao dần theo `1/9 → 8/9`, và phát cảnh báo âm thanh kèm ActionBar cho đội địch khi đạt **6/9, 7/9, 8/9**.
 - **Tắt hồi máu tự nhiên:** Không có hồi máu từ độ no suốt vòng đấu; Player chỉ hồi máu từ bình hồi máu hoặc **Spark / Orb of Regeneration**.

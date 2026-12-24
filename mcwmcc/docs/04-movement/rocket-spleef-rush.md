@@ -43,8 +43,8 @@ Các đội xuất phát trên 10 đảo vành *(đảo trung tâm là khu vực
   - Trúng tên lửa đối thủ khóa hồi Stamina trong **2s**.
   - Khi Stamina cạn về 0% lúc đang lượn, **Elytra** tự gập **1.5s** *(chạm đất hoặc dùng **Updraft** để hủy trạng thái gập và hồi ngay **+25%** Stamina theo trần hiện tại)*.
   - Trần Stamina tối đa giảm dần theo tiến độ vòng: **100%** (0–45%) → **85%** (45–78%) → **70%** (78–100%).
-- **Rocket Launcher:** Hồi chiêu **0.95s**, tên lửa không trọng lực phá block bán kính **2.2** và đẩy lùi bán kính **4.4m** (hỗ trợ **Rocket Jumping**, tắt sát thương đồng đội). Trúng trực diện hoặc trong bán kính **1.8m** (**Direct Hit**) tăng **+25%** lực hất ngang.
-- **Updraft & Final Rush:**
+- <img class="wiki-item-icon" src="./media/items/rsr_rocket_launcher.png" width="32" height="32" alt="Rocket Launcher"> **Rocket Launcher (Model 3D):** Hồi chiêu **0.95s**, tên lửa không trọng lực phá block bán kính **2.2** và đẩy lùi bán kính **4.4m** (hỗ trợ **Rocket Jumping**, tắt sát thương đồng đội). Trúng trực diện hoặc trong bán kính **1.8m** (**Direct Hit**) tăng **+25%** lực hất ngang.
+- <img class="wiki-item-icon" src="./media/items/rsr_updraft.png" width="24" height="24" alt="Updraft"> <img class="wiki-item-icon" src="./media/items/rsr_updraft_empty.png" width="24" height="24" alt="Updraft hết sạc"> **Updraft & Final Rush:**
   - Khởi đầu **2 Charges**, tự động hồi **+1 Charge mỗi 10s** ngay cả khi đang bay, và hồi ngay **+1 Charge** khi hạ gục đối thủ *(chỉ cộng nếu người bắn còn sống)*.
   - **Final Rush (30s cuối vòng):** Giới hạn tối đa còn **1 Charge** và ngừng hồi tự động theo thời gian *(vẫn nhận +1 Charge khi hạ gục, tối đa 1)*.
 - **Kill Credit 15s:** Người bắn vẫn nhận đủ xu hạ gục dù rơi trước nạn nhân.

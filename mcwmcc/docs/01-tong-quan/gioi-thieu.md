@@ -13,7 +13,7 @@ description: Tổng quan giải đấu The MCW '26: MC Championship, luồng thi
 Cẩm nang luật chơi, trang bị, cách tính điểm và chiến thuật cho **13 minigame** thuộc giải đấu **The MCW '26: MC Championship**. Tài liệu được biên soạn theo cấu trúc bách khoa gameplay để Player, Spectator và Observer tra cứu nhanh trước và trong khi thi đấu.
 
 > [!NOTE]
-> Người chơi **Vanilla `26.4.1`** có thể tham gia đầy đủ mọi minigame qua BossBar, Scoreboard (tối đa 15 dòng) và ActionBar mặc định. Cài thêm Fabric Client Mod `mcc_hud v2.0.1` sẽ mở khóa giao diện chống che khuất:
+> Người chơi **Vanilla `26.4.1`** có thể tham gia đầy đủ mọi minigame qua BossBar, Scoreboard (tối đa 15 dòng) và ActionBar mặc định, đồng thời tự động nhận **Server Resource Pack** (13 sprite HUD, 62 hiệu ứng âm thanh tùy chỉnh và 29 Custom Item Models Đợt 1). Cài thêm Fabric Client Mod `mcc_hud v2.0.2` sẽ mở khóa giao diện chống che khuất:
 > - **Player:** 2 chế độ (`DEFAULT` / `COMPACT`), Team Pill góc trên trái, Bottom Ability Strip, Kill Feed tối đa 3 thẻ, Kill Banner 1 dòng, Custom Bars (máu, giáp, đói), Top Banner, cảnh báo ngoài vòng bo, Timing Tower của Ace Race và banner đôi cánh ở Dodgebolt.
 > - **Observer:** Observer HUD đa tầng với phím tắt nhanh `H`, `M`, `O`, `[`, `]`, telemetry trực tiếp và nhật ký sự kiện thời gian thực.
 

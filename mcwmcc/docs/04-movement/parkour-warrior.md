@@ -25,7 +25,7 @@ description: Lộ trình 15 chặng chính (+10 xu/chặng), 3 Bonus Medals (+30
 
 Trong **7 phút**, Player lần lượt vượt qua tối đa **15 chặng chính**, tùy chọn chinh phục thêm **3 Bonus Medals** ở các nhánh phụ rồi hoàn thành **1 trong 3 tháp kết thúc** (**Easy**, **Medium** hoặc **Hard**).
 
-- **Chuyển chặng mượt:** Sau khi nhặt xong **Bonus Medal**, hệ thống tự động dịch chuyển Player quay lại checkpoint chính. Mỗi Player có sẵn vật phẩm **Quay lại Checkpoint** ở ô số 9 (hồi chiêu **1s**, chỉ hoạt động trong lúc thi đấu).
+- **Chuyển chặng mượt:** Sau khi nhặt xong **Bonus Medal**, hệ thống tự động dịch chuyển Player quay lại checkpoint chính. <img class="wiki-item-icon" src="./media/items/checkpoint_return.png" width="24" height="24" alt="Quay lại Checkpoint"> Mỗi Player có sẵn vật phẩm **Quay lại Checkpoint** ở ô số 9 (dùng chung biểu tượng với **Ace Race**, hồi chiêu **1s**, chỉ hoạt động trong lúc thi đấu).
 - **Rơi tại tháp Ending:** Khi trượt chân từ các tháp kết thúc, Player hồi sinh ngay tại **Ending Hub**.
 - **Kết thúc sớm:** Khi từ **75%** số người chơi online trở lên đã về đích, **Grace Timer** rút đồng hồ xuống **60s**; trận kết thúc ngay khi mọi người chơi online đều hoàn thành.
 

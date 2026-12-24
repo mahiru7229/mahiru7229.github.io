@@ -35,7 +35,7 @@ Các đội xuất phát tại những đảo rìa đối xứng quanh tâm đ�
 ## Trang bị khởi đầu (Unbreakable)
 
 - Áo & mũ da màu đội, **Stone Sword**, **Iron Pickaxe (Efficiency II)**, **Bow** kèm 3 **Arrow**, 8× **Cooked Beef**.
-- **64 Concrete màu đội vô hạn** (tự bổ sung đầy 64 ở tay chính hoặc tay phụ và không thể vứt bỏ).
+- **64 Concrete màu đội vô hạn** mặc định đặt ở **tay phụ** (tự do bấm `F` hoặc kéo thả đổi vị trí; tự bổ sung đầy đúng stack hiện có mà không nhân đôi stack và không thể vứt bỏ).
 
 ---
 
@@ -47,9 +47,9 @@ Các đội xuất phát tại những đảo rìa đối xứng quanh tâm đ�
 | Tầng rương | Vị trí | Vật phẩm đặc trưng |
 | :--- | :--- | :--- |
 | **Tier 0 — Starter** | Đảo đội | Giáp nhẹ, **Iron Ingot** (1 ở Solo / 2 ở Team), gỗ/Stick, **Arrow** (4 ở Solo / 8 ở Team), **Golden Apple**, 1× **TNT** *(Team có thêm **Chainmail Chestplate**)*. |
-| **Tier 1 — Mid Island** | 10 đảo giữa | Giáp sắt ngẫu nhiên, **Iron Sword** hoặc **Crossbow (Quick Charge I)**, tên, **TNT**, **Cobweb**, **Splash Healing I**, **Spark of Speed / Levitation**, và 50% **Fishing Rod** *(câu trúng địch ghi Kill Credit 10s)*. |
-| **Tier 2 — Hub** | 4 đảo Hub | Giáp sắt, **Crossbow (Quick Charge I)** hoặc **Bow (Power I)**, **Ender Pearl**, **Golden Apple**, **TNT**, **Spark of Regeneration** *(Solo)* hoặc **Orb of Regeneration** *(Team)* / **Orb of Harming** / **Spark of Levitation**. |
-| **Tier 3 — Center** | 4 rương Trung tâm (`★ CENTER LOOT ★`) | **Iron Chestplate (Prot I)**, **Iron Sword (Sharp I)**, mảnh giáp **Diamond**, 2× **Ender Pearl**, **Creeper Spawn Egg ×1**, 2× **TNT**, **Orb of Harming / Levitation / Splash Harming**. |
+| **Tier 1 — Mid Island** | 10 đảo giữa | Giáp sắt ngẫu nhiên, **Iron Sword** hoặc **Crossbow (Quick Charge I)**, tên, **TNT**, **Cobweb**, **Splash Healing I**, <img class="wiki-item-icon" src="./media/items/spark_speed.png" width="24" height="24" alt="Spark of Speed"> **Spark of Speed** / <img class="wiki-item-icon" src="./media/items/spark_levitation.png" width="24" height="24" alt="Spark of Levitation"> **Spark of Levitation**, và 50% **Fishing Rod** *(câu trúng địch ghi Kill Credit 10s)*. |
+| **Tier 2 — Hub** | 4 đảo Hub | Giáp sắt, **Crossbow (Quick Charge I)** hoặc **Bow (Power I)**, **Ender Pearl**, **Golden Apple**, **TNT**, <img class="wiki-item-icon" src="./media/items/spark_regen.png" width="24" height="24" alt="Spark of Regeneration"> **Spark of Regeneration** *(Solo)* hoặc <img class="wiki-item-icon" src="./media/items/orb_regen.png" width="24" height="24" alt="Orb of Regeneration"> **Orb of Regeneration** *(Team)* / <img class="wiki-item-icon" src="./media/items/orb_harming.png" width="24" height="24" alt="Orb of Harming"> **Orb of Harming** / <img class="wiki-item-icon" src="./media/items/spark_levitation.png" width="24" height="24" alt="Spark of Levitation"> **Spark of Levitation**. |
+| **Tier 3 — Center** | 4 rương Trung tâm (`★ CENTER LOOT ★`) | **Iron Chestplate (Prot I)**, **Iron Sword (Sharp I)**, mảnh giáp **Diamond**, 2× **Ender Pearl**, <img class="wiki-item-icon" src="./media/items/creeper_bomb.png" width="24" height="24" alt="Creeper Bomb"> **Creeper Spawn Egg ×1**, 2× **TNT**, <img class="wiki-item-icon" src="./media/items/orb_harming.png" width="24" height="24" alt="Orb of Harming"> **Orb of Harming** / <img class="wiki-item-icon" src="./media/items/orb_levitation.png" width="24" height="24" alt="Orb of Levitation"> **Orb of Levitation** / **Splash Harming**. |
 
 ---
 

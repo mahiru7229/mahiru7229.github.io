@@ -54,6 +54,19 @@ Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế đ
 
 ---
 
+## Hệ thống âm thanh & Custom Item Textures (Server Resource Pack)
+
+Gói tài nguyên máy chủ (**Server Resource Pack**) tích hợp **13 sprite HUD**, **62 hiệu ứng âm thanh tùy chỉnh (Custom SFX)** và **29 Custom Item Models Đợt 1**, đồng bộ trực tiếp cho cả **Vanilla `26.4.1`** lẫn `mcc_hud v2.0.2`. Nếu không tải gói, trò chơi vẫn hoạt động bình thường với âm thanh và biểu tượng vật phẩm vanilla mặc định.
+
+- **62 Custom SFX:** Phân tách 4 phạm vi nghe (cá nhân, đội hoặc trận đấu có lọc đúng đội cho **Observer**, âm thanh 3D định hướng và toàn giải), kèm cơ chế làm mượt âm thanh xu liên tiếp và tránh chồng âm trong giao tranh.
+- **29 Custom Item Models Đợt 1:** Gồm **3 Model 3D** (**Rocket Launcher**, **Heater**, **MCC Champion Crown**) và **4 trạng thái kéo dây** cho **Meltdown Bow**.
+
+![Toàn bộ Custom Item Textures Đợt 1 (Trang 1/2)](./media/preview_p1_sheet_1.png)
+
+![Toàn bộ Custom Item Textures Đợt 1 (Trang 2/2)](./media/preview_p1_sheet_2.png)
+
+---
+
 ## Chính sách mất kết nối (Reconnect)
 
 Tùy theo tính chất từng thể loại, Player thoát đột ngột và đăng nhập lại giữa trận sẽ được xử lý theo một trong ba chính sách:

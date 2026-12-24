@@ -34,9 +34,9 @@ Các phòng vòng ngoài lần lượt tan chảy theo sóng đối xứng (cả
 Mỗi Player bắt đầu vòng đấu với:
 
 - Đồng phục giáp da màu đội
-- **Bow (Infinity)** và 1 **Arrow** *(hỗ trợ bắn tap tầm gần, không bắt buộc kéo căng)*
+- <img class="wiki-item-icon" src="./media/items/meltdown_bow.png" width="24" height="24" alt="Meltdown Bow"> **Meltdown Bow (Infinity)** và 1 **Arrow** (4 trạng thái kéo dây: <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_0.png" width="24" height="24" alt="Pulling 0"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_1.png" width="24" height="24" alt="Pulling 1"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_2.png" width="24" height="24" alt="Pulling 2"> — *hỗ trợ bắn tap tầm gần, không bắt buộc kéo căng*)
 - **Iron Pickaxe** để đào **Coin Crate** nhỏ (+15 xu), lớn (+35 xu) và phá **Heater** của đối thủ
-- **1× Heater** *(tối đa giữ 1 Heater trong túi đồ mỗi lần; chỉ đặt được lên mặt sàn)*
+- <img class="wiki-item-icon" src="./media/items/meltdown_heater.png" width="32" height="32" alt="Heater"> **1× Heater (Model 3D)** *(tối đa giữ 1 Heater trong túi đồ mỗi lần; chỉ đặt được lên mặt sàn)*
 
 ### Quy tắc hoạt động của Heater
 

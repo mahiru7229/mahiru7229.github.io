@@ -24,7 +24,7 @@ Trận **Chung kết (Finale)** quyết định **Nhà Vô Địch The MCW '26**
 
 ## Mục tiêu & Diễn biến vòng đấu
 
-Hai đội đứng ở hai phía đối diện, bị ngăn cách bởi vạch giới hạn giữa sân (không được bước sang phần sân đội bạn). Đội bắn hạ toàn bộ thành viên đối phương giành chiến thắng vòng. Đội đạt đủ số vòng thắng quy định trước sẽ đăng quang vô địch giải đấu. *(Trận **Dodgebolt** không cộng thêm xu thưởng.)*
+Hai đội đứng ở hai phía đối diện, bị ngăn cách bởi vạch giới hạn giữa sân (không được bước sang phần sân đội bạn). Đội bắn hạ toàn bộ thành viên đối phương giành chiến thắng vòng. Đội đạt đủ số vòng thắng quy định trước sẽ đăng quang vô địch giải đấu và nhận <img class="wiki-item-icon" src="./media/items/champion_crown.png" width="32" height="32" alt="MCC Champion Crown"> **MCC Champion Crown (Model 3D)** trong lễ trao giải. *(Trận **Dodgebolt** không cộng thêm xu thưởng.)*
 
 ---
 

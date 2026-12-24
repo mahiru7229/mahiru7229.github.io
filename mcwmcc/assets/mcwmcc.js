@@ -642,6 +642,13 @@ class McwMccWiki {
         return;
       }
 
+      // Inline pixel item icon (no figure wrapper or Lightbox)
+      if (img.classList.contains('wiki-item-icon')) {
+        img.src = resolvedSrc;
+        img.loading = 'lazy';
+        return;
+      }
+
       // Standard image wrapped in figure with Lightbox click
       img.src = resolvedSrc;
       img.loading = 'lazy';
