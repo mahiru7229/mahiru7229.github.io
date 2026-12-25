@@ -22,7 +22,7 @@ Chế độ mặc định của giải đấu là **Progressive**, trong đó h�
 
 *(Admin cũng có thể chuyển sang chế độ **Flat** cố định `1.0x` cho mọi ván đấu.)*
 
-Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế độ **Random**, màn hình hiển thị Title tên game kèm đếm ngược **3s** trước khi dịch chuyển vào sân đấu. Toàn bộ Title hiển thị trong giải đấu (kể cả chọn game, thắng vòng **Dodgebolt** và lễ đăng quang) chỉ gồm dòng Title chính, không kèm phụ đề mô tả — tên đội và tỉ số hiển thị trực tiếp trên dòng tiêu đề chính.
+Sau mỗi vòng hoặc trận đấu kết thúc, hệ thống giữ pha **Round Over / nghỉ giữa vòng (6s)** để người chơi xem tổng kết thành tích trước khi sang vòng kế tiếp hoặc bảng xếp hạng. Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế độ **Random**, màn hình hiển thị Title tên game kèm đếm ngược **3s** trước khi dịch chuyển vào sân đấu. Toàn bộ Title hiển thị trong giải đấu (kể cả chọn game, thắng vòng **Dodgebolt** và lễ đăng quang) chỉ gồm dòng Title chính, không kèm phụ đề mô tả — tên đội và tỉ số hiển thị trực tiếp trên dòng tiêu đề chính.
 
 ---
 
@@ -54,16 +54,29 @@ Sau khi xác định minigame tiếp theo từ **Decision Dome** hoặc chế đ
 
 ---
 
+## Lobby Giáng Sinh & Nhạc nền đồng bộ
+
+- **Tuyết rơi tại Hub:** Hiệu ứng hạt tuyết phủ nhẹ quanh Hub (Admin bật/tắt bằng `/mcc christmas snow`).
+- **2 bài nhạc nền đồng bộ toàn server:** Đóng gói sẵn trong Server Resource Pack (Stereo, tự phát lại sau khi client tải xong pack và bám theo người chơi không suy giảm âm lượng theo khoảng cách):
+  1. ***Last Christmas* — WHAM!** (`04:38` / `278s`).
+  2. ***Em Trang Trí* — Ngọt** (`03:28` / `208s`).
+- **Điều khiển & Vote chuyển bài:** Chuột phải đĩa nhạc ở **slot 7** tại Hub hoặc gõ `/mcc music` (mở GUI, bấm ô **Jukebox** ở giữa để phát lại/đồng bộ). Cần tối thiểu `⌈n/2⌉` phiếu đồng ý để chuyển bài; hỗ trợ các lệnh `/mcc music skip`, `/mcc music vote <last_christmas|em_trang_tri>`, `/mcc music mute` (tắt cá nhân) và `/mcc music resync`.
+
+---
+
 ## Hệ thống âm thanh & Custom Item Textures (Server Resource Pack)
 
-Gói tài nguyên máy chủ (**Server Resource Pack**) tích hợp **13 sprite HUD**, **62 hiệu ứng âm thanh tùy chỉnh (Custom SFX)** và **29 Custom Item Models Đợt 1**, đồng bộ trực tiếp cho cả **Vanilla `26.4.1`** lẫn `mcc_hud v2.0.2`. Nếu không tải gói, trò chơi vẫn hoạt động bình thường với âm thanh và biểu tượng vật phẩm vanilla mặc định.
+Gói tài nguyên máy chủ (**Server Resource Pack**, **202 entries**) tích hợp **13 sprite HUD**, **62 hiệu ứng âm thanh tùy chỉnh (Custom SFX)**, **2 bài nhạc nền Giáng Sinh**, **32 Custom Item Models** và **4 World/Placed Block Textures**, đồng bộ trực tiếp cho cả **Vanilla `26.4.1`** lẫn `mcc_hud v2.1.4`. Nếu không tải gói, trò chơi vẫn hoạt động bình thường với âm thanh và biểu tượng vật phẩm vanilla mặc định.
 
-- **62 Custom SFX:** Phân tách 4 phạm vi nghe (cá nhân, đội hoặc trận đấu có lọc đúng đội cho **Observer**, âm thanh 3D định hướng và toàn giải), kèm cơ chế làm mượt âm thanh xu liên tiếp và tránh chồng âm trong giao tranh.
-- **29 Custom Item Models Đợt 1:** Gồm **3 Model 3D** (**Rocket Launcher**, **Heater**, **MCC Champion Crown**) và **4 trạng thái kéo dây** cho **Meltdown Bow**.
+- **62 Custom SFX & 2 Nhạc nền:** Phân tách 4 phạm vi nghe (cá nhân, đội hoặc trận đấu có lọc đúng đội cho **Observer**, âm thanh 3D định hướng và toàn giải), kèm cơ chế làm mượt âm thanh xu liên tiếp và tránh chồng âm trong giao tranh.
+- **32 Custom Item Models:** Gồm **3 Model 3D** (**Rocket Launcher**, **Heater**, **MCC Champion Crown**), **4 trạng thái kéo dây** cho **Meltdown Bow**, cùng **3 texture mới**: **Túi Xu Rơi** (Sands of Time), **Lướt Parkour** và **Bom Khói** (Parkour Tag).
+- **4 World/Placed Block Textures:** **Meltdown Heater 3D** (`copper_bulb`), **Gold Ore**, **Deepslate Gold Ore** và **Raw Gold Block** hiển thị đúng texture MCC cả khi rơi thành vật phẩm lẫn khi đặt trực tiếp trong thế giới.
 
-![Toàn bộ Custom Item Textures Đợt 1 (Trang 1/2)](./media/preview_p1_sheet_1.png)
+![Toàn bộ Custom Item Textures (Trang 1/2)](./media/preview_p1_sheet_1.png)
 
-![Toàn bộ Custom Item Textures Đợt 1 (Trang 2/2)](./media/preview_p1_sheet_2.png)
+![Toàn bộ Custom Item Textures (Trang 2/2)](./media/preview_p1_sheet_2.png)
+
+![World / Placed Block Textures (Meltdown Heater 3D & 3 Khối Vàng MCC)](./media/preview_world_blocks.png)
 
 ---
 

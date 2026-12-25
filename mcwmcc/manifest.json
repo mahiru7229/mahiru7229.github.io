@@ -1,7 +1,7 @@
 {
   "name": "The MCW '26 Wiki",
   "basePath": "./docs",
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "categories": [
     {
       "id": "01-tong-quan",
@@ -13,8 +13,8 @@
           "title": "The MCW '26: MC Championship",
           "path": "01-tong-quan/gioi-thieu.md",
           "order": 1,
-          "readTime": 5,
-          "wordCount": 876,
+          "readTime": 6,
+          "wordCount": 1005,
           "description": "Tổng quan giải đấu The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tra cứu nhanh 13 minigame."
         },
         {
@@ -22,8 +22,8 @@
           "title": "10 Đội thi đấu & Vai trò",
           "path": "01-tong-quan/doi-thi-dau.md",
           "order": 2,
-          "readTime": 3,
-          "wordCount": 499,
+          "readTime": 4,
+          "wordCount": 685,
           "description": "Danh sách 10 đội thi đấu chính thức của The MCW '26 cùng mô tả ba vai trò Player, Spectator và Observer."
         },
         {
@@ -40,8 +40,8 @@
           "title": "Hệ số xu, Luật công bằng & Reconnect",
           "path": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
           "order": 4,
-          "readTime": 6,
-          "wordCount": 1092,
+          "readTime": 7,
+          "wordCount": 1362,
           "description": "Bảng Coin Multiplier cho 8 ván đấu, chuẩn vòng bo toàn giải (Global Border Standard), quy tắc công bằng và 3 chính sách Reconnect."
         },
         {
@@ -66,7 +66,7 @@
           "path": "02-pvp/battle-box.md",
           "order": 1,
           "readTime": 7,
-          "wordCount": 1289,
+          "wordCount": 1291,
           "description": "Luật thắng 9/9 len, 12s chọn Bonus Kit ẩn bản đồ, hệ thống Sparks/Orbs biến đổi theo 3 map, Wool Clutch và Split-Pedestal Mid Pads."
         },
         {
@@ -75,7 +75,7 @@
           "path": "02-pvp/sky-battle.md",
           "order": 2,
           "readTime": 6,
-          "wordCount": 1155,
+          "wordCount": 1157,
           "description": "3 bản đồ (Medieval, Candy Land, Mesa), chế độ Solo vs Team, rương 4 tầng, Creeper bom di động, TNT Jump và vòng bo kép 0m."
         },
         {
@@ -93,7 +93,7 @@
           "path": "02-pvp/meltdown.md",
           "order": 4,
           "readTime": 4,
-          "wordCount": 772,
+          "wordCount": 786,
           "description": "Luật bắn cung đóng băng 30 giây trên lưới 3×3 phòng kín, cơ chế Heater (hồi chiêu 20s), điều kiện loại kép và bo 0m tại Phòng Trung Tâm."
         }
       ]
@@ -108,8 +108,8 @@
           "title": "Sands of Time",
           "path": "03-team/sands-of-time.md",
           "order": 1,
-          "readTime": 6,
-          "wordCount": 1164,
+          "readTime": 7,
+          "wordCount": 1303,
           "description": "Hầm ngục riêng từng đội theo sơ đồ MCC 31, đồng hồ độc lập (trần 180s, tối đa 600s), 99 Sand, 24 Rusty Keys, Spawner gỡ bằng Torch và Combat Room Lockdown."
         },
         {
@@ -152,17 +152,17 @@
           "path": "04-movement/hole-in-the-wall.md",
           "order": 3,
           "readTime": 6,
-          "wordCount": 1039,
-          "description": "3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl và điểm Scale-Aware."
+          "wordCount": 1128,
+          "description": "3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl, Shift + Space nhảy thấp 1 block và điểm Scale-Aware."
         },
         {
           "id": "04-movement/parkour-tag.md",
           "title": "Parkour Tag",
           "path": "04-movement/parkour-tag.md",
           "order": 4,
-          "readTime": 5,
-          "wordCount": 803,
-          "description": "Luật rượt đuổi Hunter vs Runners, lịch Multi-Cycle Round-Robin, tầm đánh Reach 2.3 block của Hunter, kỹ năng Tăng Tốc Runner và bảng tính điểm Parkour Tag."
+          "readTime": 6,
+          "wordCount": 1020,
+          "description": "Luật rượt đuổi Hunter vs Runners, lịch Multi-Cycle Round-Robin, tầm đánh Reach 1.75 block, bộ 3 kỹ năng Runner (Boost/Dash/Smoke), luân phiên 1v1 chuẩn và bảng tính điểm Parkour Tag."
         },
         {
           "id": "04-movement/parkour-warrior.md",
@@ -179,7 +179,7 @@
           "path": "04-movement/rocket-spleef-rush.md",
           "order": 6,
           "readTime": 5,
-          "wordCount": 857,
+          "wordCount": 859,
           "description": "3 bản đồ đảo động (Classic, Journey, Temple), Elytra Stamina, Rocket Launcher 0.95s (Direct Hit +25%), Final Rush 30s cuối và xếp hạng độ cao Y."
         }
       ]
@@ -195,7 +195,7 @@
           "path": "05-finale/dodgebolt.md",
           "order": 1,
           "readTime": 4,
-          "wordCount": 734,
+          "wordCount": 742,
           "description": "Luật Chung kết Dodgebolt 1-hit KO, phát mũi tên xoay vòng, không giới hạn thời gian giữ tên, thu sàn 30s/23s, Double-KO và 0 xu thưởng."
         }
       ]

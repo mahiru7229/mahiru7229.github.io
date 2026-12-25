@@ -46,7 +46,7 @@ Toàn bộ vũ khí và giáp đều có độ bền vô hạn:
 | 2 | **Bắn Bia Phối Hợp** | Bắn trúng **8 bia mục tiêu** dưới áp lực từ **2 Snipers**. Có 2 bia trên cao bọc kính đỏ 5 mặt, bắt buộc phối hợp **đĩa áp lực** (mở trong 1.5s / 8s) để bắn trúng. Bia đã trúng chuyển sang màu xanh. |
 | 3 | **Mê Cung Công Tắc** | Tìm và gạt **5 cần gạt ẩn** (vị trí ngẫu nhiên theo chung 1 seed cho mọi làn mỗi trận; cần gạt khóa lại sau khi bật) rồi kích hoạt **Master Lever** dưới sự truy cản của **2 Patrollers**. |
 | 4 | **Parkour Đồng Đội** | Vượt parkour dung nham so le có **cầu hỗ trợ tồn tại 5s** (hồi chiêu **10s**). Yêu cầu **100% thành viên đang online** chạm bệ đích. |
-| 5 | **Khai Mỏ Áp Lực** | Khai thác đủ số block quặng mục tiêu *(tự điều chỉnh theo sĩ số đội)* trong khi chống trả **Guardians** và đợt tiếp viện. |
+| 5 | **Khai Mỏ Áp Lực** | Khai thác đủ số block quặng mục tiêu (<img class="wiki-item-icon" src="./media/blocks/gold_ore.png" width="20" height="20" alt="Gold Ore"> <img class="wiki-item-icon" src="./media/blocks/deepslate_gold_ore.png" width="20" height="20" alt="Deepslate Gold Ore"> <img class="wiki-item-icon" src="./media/blocks/raw_gold_block.png" width="20" height="20" alt="Raw Gold Block">) *(tự điều chỉnh theo sĩ số đội)* trong khi chống trả **Guardians** và đợt tiếp viện. |
 | 6 | **Vượt Chướng Ngại** | Chạy nước rút qua bệ **Slime**, hố dung nham và **2 Gatekeepers** để về đích. Yêu cầu **100% thành viên đang online** chạm vùng đích. |
 
 ---

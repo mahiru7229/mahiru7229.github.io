@@ -15,7 +15,7 @@ Trận **Chung kết (Finale)** quyết định **Nhà Vô Địch The MCW '26**
 | **Thể loại** | Chung kết đấu cung (`1-hit KO`) — **0 xu thưởng** |
 | **Thể thức** | Mặc định **BO5** (thắng 3 vòng); tùy chỉnh **BO1 / BO3 / BO5 / BO7** |
 | **Nhánh đấu** | Mặc định **Top 2** vào thẳng Chung kết; tùy chỉnh **Top 4** (Bán kết), **Top 8** (Tứ kết) hoặc tắt Finale |
-| **Thời lượng** | 5s intro đầu vòng, 4s nghỉ cuối vòng, thu sàn **30s / 23s**, không có Shot Clock |
+| **Thời lượng** | 5s intro đầu vòng, 6s nghỉ cuối vòng (Round Over, giữ thêm 3s match point), thu sàn **30s / 23s**, không có Shot Clock |
 | **Bản đồ** | **Dodgebolt** (tác giả: [Vitruv](https://www.planetminecraft.com/member/vitruv/), Planet Minecraft) |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP; biểu tượng giữ mũi tên trên `mcc_hud` **chỉ hiện cho đồng đội và Observer** |
 | **Khi mất kết nối** | Loại vòng hiện tại (chờ vòng kế tiếp) |

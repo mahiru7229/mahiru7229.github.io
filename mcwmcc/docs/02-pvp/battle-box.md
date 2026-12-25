@@ -14,7 +14,7 @@ Minigame PvP đối kháng theo thể thức vòng tròn (Round-Robin), nơi hai
 | :--- | :--- |
 | **Thể loại** | PvP đối kháng đồng đội (Round-Robin) |
 | **Thể thức** | 3–4 đội: Double Round-Robin (**6 vòng**); 5–10 đội: Single Round-Robin (**5–9 vòng**; giới hạn 3–9 vòng) |
-| **Thời lượng** | 12s chọn Bonus Kit (ẩn bản đồ), 60s chiến đấu và 5s nghỉ mỗi vòng |
+| **Thời lượng** | 12s chọn Bonus Kit (ẩn bản đồ), 60s chiến đấu và 6s nghỉ (Round Over) mỗi vòng |
 | **Bản đồ** | Luân phiên ngẫu nhiên (ẩn trước trận) 3 theme trên **5 sân đấu tách biệt**: **Canal Bridges**, **Sunken Fortress**, **Twin Towers** |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ; tắt hồi máu tự nhiên |
 | **Khi mất kết nối** | Loại vòng hiện tại |

@@ -14,7 +14,7 @@ Minigame PvP bắn cung đóng băng chiến thuật trong lưới **3×3 phòng
 | :--- | :--- |
 | **Thể loại** | PvP bắn cung chiến thuật |
 | **Thể thức** | 3 vòng |
-| **Thời lượng** | 180s/vòng (**130s** khi ≤ 4 đội) và 8s nghỉ giữa vòng |
+| **Thời lượng** | 180s/vòng (**130s** khi ≤ 4 đội) và 6s nghỉ giữa vòng (Round Over) |
 | **Bản đồ** | Lưới **3×3 phòng kín** (8 phòng ngoài + **Phòng Trung Tâm**) chứa Coin Crate nhỏ và lớn |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ; bật **Night Vision** vĩnh viễn suốt 3 vòng |
 | **Khi mất kết nối** | Loại vòng hiện tại |
@@ -35,8 +35,8 @@ Mỗi Player bắt đầu vòng đấu với:
 
 - Đồng phục giáp da màu đội
 - <img class="wiki-item-icon" src="./media/items/meltdown_bow.png" width="24" height="24" alt="Meltdown Bow"> **Meltdown Bow (Infinity)** và 1 **Arrow** (4 trạng thái kéo dây: <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_0.png" width="24" height="24" alt="Pulling 0"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_1.png" width="24" height="24" alt="Pulling 1"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_2.png" width="24" height="24" alt="Pulling 2"> — *hỗ trợ bắn tap tầm gần, không bắt buộc kéo căng*)
-- **Iron Pickaxe** để đào **Coin Crate** nhỏ (+15 xu), lớn (+35 xu) và phá **Heater** của đối thủ
-- <img class="wiki-item-icon" src="./media/items/meltdown_heater.png" width="32" height="32" alt="Heater"> **1× Heater (Model 3D)** *(tối đa giữ 1 Heater trong túi đồ mỗi lần; chỉ đặt được lên mặt sàn)*
+- **Iron Pickaxe** để đào **Coin Crate** nhỏ <img class="wiki-item-icon" src="./media/blocks/gold_ore.png" width="22" height="22" alt="Gold Ore"> (+15 xu), lớn <img class="wiki-item-icon" src="./media/blocks/raw_gold_block.png" width="22" height="22" alt="Raw Gold Block"> (+35 xu) và phá **Heater** của đối thủ
+- <img class="wiki-item-icon" src="./media/items/meltdown_heater.png" width="32" height="32" alt="Heater"> **1× Heater (Model 3D)** *(hiển thị đúng 3D cả khi cầm lẫn khi đặt trên sàn; tối đa giữ 1 Heater trong túi đồ mỗi lần; chỉ đặt được lên mặt sàn)*
 
 ### Quy tắc hoạt động của Heater
 

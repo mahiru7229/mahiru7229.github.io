@@ -14,7 +14,7 @@ Minigame không chiến với **Elytra (có Stamina)**, **Rocket Launcher** và 
 | :--- | :--- |
 | **Thể loại** | Không chiến Elytra & Phá đảo |
 | **Thể thức** | 3 vòng |
-| **Thời lượng** | 150s/vòng, 8s nghỉ giữa vòng và 5s đếm ngược |
+| **Thời lượng** | 150s/vòng, 6s nghỉ giữa vòng (Round Over) và 5s đếm ngược |
 | **Bản đồ** | Xoay vòng ngẫu nhiên 3 bản đồ: **Classic**, **Journey**, **Temple** (10 đảo xuất phát đối xứng + đảo trung tâm trung lập + đảo mới sinh động) |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ |
 | **Khi mất kết nối** | Loại vòng hiện tại |

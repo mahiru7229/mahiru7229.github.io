@@ -3,7 +3,7 @@ title: Hole in the Wall
 category: Movement
 group: movement
 order: 3
-description: 3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl và điểm Scale-Aware.
+description: 3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl, Shift + Space nhảy thấp 1 block và điểm Scale-Aware.
 ---
 
 # Hole in the Wall
@@ -43,7 +43,7 @@ Mỗi vòng khởi đầu với **3 loại tường** (**Standard**, **Sike** v�
 
 ---
 
-## Phân tầng độ khó, Thu hẹp sàn & `Shift` Crawl
+## Phân tầng độ khó, Thu hẹp sàn, Shift Crawl & Nhảy thấp
 
 | Mốc thời gian | Cấp độ khó | Khoảng cách spawn tường | Nhịp Trap |
 | :--- | :---: | :---: | :---: |
@@ -54,6 +54,8 @@ Mỗi vòng khởi đầu với **3 loại tường** (**Standard**, **Sike** v�
 
 - Sàn thu hẹp lần lượt tại mốc **40s (11×11)**, **80s (9×9)**, **115s (7×7)** và nứt ô ngẫu nhiên từ **120s+**.
 - Tối đa **2 tường** đồng thời (trừ cặp **Sandwich**), luôn lọc theo cấp độ khó và đảm bảo có ít nhất **1 khe hở nằm trọn trong bán kính sàn hiện tại**.
+- **Nhảy bình thường (`Space`):** Luôn mang **Jump Boost II** (cao ~2.5 block; tăng lên **Jump Boost IV** trong **7s** khi dính **Springy Shoes** rồi tự hoàn về **Jump Boost II**).
+- **`Shift + Space` (Nhảy thấp 1 block):** Giữ `Shift` khi bấm `Space` sẽ tạm gỡ **Jump Boost** để nhảy đúng chiều cao **Vanilla (~1.25 block)** — hoạt động ngay cả khi Bò đang hồi chiêu, tự đứng dậy nếu trần trống và **hoàn hồi chiêu Bò** nếu chỉ nhấn giữ `Shift ≤ 450ms`.
 - **`Shift` Crawl:** Nhấn giữ `Shift` để thu nhỏ cơ thể lách qua khe 1 block; mỗi lần giới hạn tối đa **2.5s** kèm hồi chiêu **1.8s** (chỉ tự đứng dậy khi phía trên đầu không có block cản; trạng thái hiển thị trực tiếp trên Sidebar/HUD).
 
 ---

@@ -67,11 +67,13 @@ Toàn bộ hầm ngục chứa đúng **99 Sand** và **24 Rusty Keys** trải t
 | **Gold Path** | 14 | 0 |
 | **South Path** | 16 | 3 |
 
-- **4 Vault Keys & Rusty Key:** <img class="wiki-item-icon" src="./media/items/sot_key_blue.png" width="24" height="24" alt="Blue Vault Key"> **Blue Vault Key**, <img class="wiki-item-icon" src="./media/items/sot_key_red.png" width="24" height="24" alt="Red Vault Key"> **Red Vault Key**, <img class="wiki-item-icon" src="./media/items/sot_key_green.png" width="24" height="24" alt="Green Vault Key"> **Green Vault Key** (+180 xu/Vault), <img class="wiki-item-icon" src="./media/items/sot_key_gold.png" width="24" height="24" alt="Gold Vault Key"> **Gold Vault Key** (+350 xu), và <img class="wiki-item-icon" src="./media/items/sot_key_rusty.png" width="24" height="24" alt="Rusty Key"> **Rusty Key** mở **Rusty Door**.
+- **4 Vault Keys & Rusty Key:** <img class="wiki-item-icon" src="./media/items/sot_key_blue.png" width="24" height="24" alt="Blue Vault Key"> **Blue Vault Key**, <img class="wiki-item-icon" src="./media/items/sot_key_red.png" width="24" height="24" alt="Red Vault Key"> **Red Vault Key**, <img class="wiki-item-icon" src="./media/items/sot_key_green.png" width="24" height="24" alt="Green Vault Key"> **Green Vault Key** (+180 xu/Vault), <img class="wiki-item-icon" src="./media/items/sot_key_gold.png" width="24" height="24" alt="Gold Vault Key"> **Gold Vault Key** (+350 xu), và <img class="wiki-item-icon" src="./media/items/sot_key_rusty.png" width="24" height="24" alt="Rusty Key"> **Rusty Key** mở **Rusty Door** *(giữ nguyên texture mới cả khi rơi thành stack trên sàn)*.
 - **Hệ thống cổng & câu đố:** Hỗ trợ đầy đủ **Rusty Key / Rusty Door**, **Sand Sacrifice** (1 Sand), **Red Key Target Puzzle**, **Lever Gate**, **cầu thang Piston 2 tầng**, **kho vàng 2 công tắc**, **kho báu bí mật mở bằng công tắc**, **Piston Parkour**, **Water Tower**, **Door Maze**, **Trapdoor**, **Cracked Wall**, cầu thang xoắn và quái rơi từ trần. Tất cả công tắc đều có Hologram chỉ dẫn và tự động bật trạng thái khi kích hoạt.
 - **Spawner gỡ bằng Torch:** Quái xuất hiện khi Player tiến vào phòng; riêng tại các hố quái nhánh Đỏ, nhánh Nam và phòng tối nhánh Vàng, **Spawner** sinh thêm tối đa **2 đợt mỗi 12s** (chỉ kích hoạt khi có Player đang hoạt động ở trong chính phòng đó). Đặt **Torch** trong bán kính **2 block** sẽ vô hiệu hóa **Spawner**.
 - **Khóa cổng phòng quái (Combat Room Lockdown):** Khi quái xuất hiện trong phòng (từ lượt vào phòng, bẫy **Tripwire** hoặc đợt **Spawner**) và có ít nhất 1 Player đang đứng rõ bên trong phòng (vào sâu qua ngưỡng cửa), toàn bộ cổng nối của phòng đó bị khóa kín bằng kính đỏ không thể phá hay mở tương tác cho đến khi tiêu diệt sạch toàn bộ quái trong phòng (hoặc **Creeper** tự nổ chết; **Magma Cube** không tách nhỏ). Khi dọn sạch phòng, các cổng được khôi phục nguyên trạng trước khi khóa (kể cả **Rusty Door**, **Cracked Wall** và **Trapdoor** chưa mở).
-- **Bảo toàn chìa khóa & Túi xu rơi:** Khi Player tử nạn, bị giam hoặc mất kết nối, **Vault Key**, **Rusty Key** và **Sand** được đặt lại tại **sàn khô an toàn**. Tử nạn bị phạt **20%** số xu đang mang và rơi lại **Túi xu rơi (80%)** — chỉ đồng đội cùng phe mới nhặt được.
+- **3 khối vàng / đống xu trong hầm ngục** *(hiển thị texture riêng cả khi đặt lẫn khi rơi)*: <img class="wiki-item-icon" src="./media/blocks/gold_ore.png" width="22" height="22" alt="Gold Ore"> **Gold Ore** (+15 xu), <img class="wiki-item-icon" src="./media/blocks/deepslate_gold_ore.png" width="22" height="22" alt="Deepslate Gold Ore"> **Deepslate Gold Ore** (+30 xu) và <img class="wiki-item-icon" src="./media/blocks/raw_gold_block.png" width="22" height="22" alt="Raw Gold Block"> **Raw Gold Block** (+50 xu).
+- **Bảo toàn chìa khóa & Túi xu rơi:** Khi Player tử nạn, bị giam hoặc mất kết nối, **Vault Key**, **Rusty Key** và **Sand** được đặt lại tại **sàn khô an toàn**. Tử nạn bị phạt **20%** số xu đang mang và rơi lại <img class="wiki-item-icon" src="./media/items/sot_coin_bag.png" width="24" height="24" alt="Túi Xu Rơi"> **Túi xu rơi (80%)** — chỉ đồng đội cùng phe mới nhặt được.
+- **Bẫy & ổn định hầm ngục:** Dây bẫy `Tripwire` sinh **Silverfish** tự biến mất ngay sau khi dẫm trúng (tránh spawn lặp vô hạn); **Dispenser** bắn mũi tên có thể phá bằng cúp; nếu toàn bộ Player trong phòng bị khóa đều bị hạ hoặc mất kết nối thì cổng tự mở và dọn sạch quái (reset phòng); đứng trên dung nham không còn bị khựng hay đóng băng vị trí.
 - **Chia đều xu đội:** Toàn bộ xu nộp tại **Sphinx Altar** hoặc mang qua **Exit Portal** được chia đều vào điểm cá nhân của cả đội (bao gồm cả **Sand Keeper**).
 
 ---
@@ -80,7 +82,9 @@ Toàn bộ hầm ngục chứa đúng **99 Sand** và **24 Rusty Keys** trải t
 
 | Thành tích | Xu cơ bản | Áp dụng |
 | :--- | :---: | :--- |
-| Đống xu nền (Coin Pile) | +15 | Cá nhân |
+| Đống xu nền (**Gold Ore**) | +15 | Cá nhân |
+| Đống xu vừa (**Deepslate Gold Ore**) | +30 | Cá nhân |
+| Khối vàng lớn (**Raw Gold Block**) | +50 | Cá nhân |
 | Mở **Blue / Red / Green Vault** | +180 | Đội (chia đều khi thoát/nộp) |
 | Mở **Gold Vault** | +350 | Đội (chia đều khi thoát/nộp) |
 | Phí nộp sớm tại **Sphinx Altar** | -20% số xu nộp | Cá nhân |

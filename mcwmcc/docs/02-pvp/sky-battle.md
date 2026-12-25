@@ -14,7 +14,7 @@ Minigame PvP sinh tồn trên cụm đảo nổi trên không xoay vòng qua **3
 | :--- | :--- |
 | **Thể loại** | PvP sinh tồn trên không |
 | **Thể thức** | 3 vòng |
-| **Thời lượng** | **120s/vòng** (Solo — 1 người/đội); **150s** (đội ≤ 4 đội); **210s** (≥ 5 đội), + 8s nghỉ và 5s đếm ngược |
+| **Thời lượng** | **120s/vòng** (Solo — 1 người/đội); **150s** (đội ≤ 4 đội); **210s** (≥ 5 đội), + 6s nghỉ (Round Over) và 5s đếm ngược |
 | **Bản đồ** | Xoay vòng không lặp 3 bản đồ: **Medieval** (lâu đài 2 tầng), **Candy Land** (bánh doughnut + thang máy nước **Soul Sand**), **Mesa** (hẻm núi đỏ nhiều tầng) |
 | **Hiển thị đối thủ** | Ẩn Nametag & HP đối thủ; bật độ đói và hồi máu tự nhiên |
 | **Khi mất kết nối** | Loại vòng hiện tại |
