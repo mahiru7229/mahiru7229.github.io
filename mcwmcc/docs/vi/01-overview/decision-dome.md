@@ -18,14 +18,14 @@ Trước mỗi minigame trong giải đấu, các đội tập trung tại **Dec
 ## Cơ chế bỏ phiếu (`30s`)
 
 - **Thời lượng:** mặc định **`30s`**.
-- **Sàn bầu chọn động (`2-12` ô):** mỗi vòng, mặt sàn và vách kính ngăn ô (`WHITE_STAINED_GLASS_PANE` cao `2` block) tự động vẽ lại theo đúng số game ứng viên bằng bảng `12` màu bê tông phân biệt; Hologram phía trên từng ô hiển thị tên game, nhóm, số phiếu và tô nổi game đang dẫn đầu.
-- **Bảo vệ sân đấu:** khán đài có lan can mép trong cao `1.5` block (`POLISHED_BLACKSTONE_BRICK_WALL`, chặn nhảy xuống sàn nhưng không che tầm nhìn) và tường kính mép ngoài cao `3` block (`LIGHT_GRAY_STAINED_GLASS`). Người chơi rơi ra ngoài phạm vi khán đài hoặc dưới `Y = 50` được tự động đưa về khán đài đội (hoặc bể `Dunk Tank` nếu đang bị Dunk).
-- **Trứng bầu chọn (`Voting Egg`) & gà bầu chọn:**
-  - <img class="wiki-item-icon" src="./media/items/dome_vote_egg.png" width="28" height="28" alt="dome_vote_egg"> Mỗi người chơi thi đấu nhận **`1` Voting Egg** (`mcc:dome_vote_egg`) để ném vào ô game muốn chọn.
+- **Sàn bầu chọn động (`2-12` ô):** mỗi vòng, mặt sàn và vách kính ngăn cao `2` block tự vẽ lại theo đúng số game ứng viên bằng `12` màu bê tông phân biệt; Hologram phía trên từng ô hiển thị tên game, nhóm, số phiếu và làm nổi game đang dẫn đầu.
+- **An toàn sân đấu:** khán đài có lan can mép trong cao `1.5` block và tường kính mép ngoài cao `3` block. Người chơi rơi ra ngoài phạm vi khán đài hoặc dưới `Y = 50` tự động quay về khán đài đội (hoặc bể Dunk Tank nếu đang bị Dunk).
+- **Trứng bầu chọn & gà bầu chọn:**
+  - <img class="wiki-item-icon" src="./media/items/dome_vote_egg.png" width="28" height="28" alt="dome_vote_egg"> Mỗi người chơi thi đấu nhận **`1` Voting Egg** để ném vào ô game muốn chọn.
   - Trứng rơi trúng lan can, khán đài, đồng đội hoặc ra ngoài bán kính sàn bầu chọn **tự động hoàn trả** về túi đồ kèm thông báo ActionBar.
-  - Gà bầu chọn bị tắt va chạm (`collidable = false`), khóa tốc độ di chuyển (`0`), chặn đẻ trứng tự nhiên và được kẹp trong vùng sàn hợp lệ (`3.6` đến `radius - 1.5`) để vị trí hiển thị luôn khớp với số phiếu được tính.
-- **Rút ngắn thời gian tự động:** khi toàn bộ người chơi online có đội đã ném xong Voting Egg **và** không còn giữ Power-up chưa sử dụng, đồng hồ tự động rút xuống **`5s`** cuối để chốt kết quả.
-- **Tổng kết & khóa túi đồ:** khi kết thúc, hệ thống cập nhật lại vị trí toàn bộ gà, công bố Top `3` game nhiều phiếu nhất (ghi chú rõ nếu có quay tie-break khi hòa), giải phóng mọi người đang bị Dunk và **xóa toàn bộ vật phẩm bầu chọn/power-up** (giữ đồng phục đội) trước cửa sổ `3s` chờ teleport.
+  - Gà bầu chọn đứng yên, không va chạm, không đẻ trứng tự nhiên và luôn nằm trong vùng sàn hợp lệ để số lượng hiển thị luôn khớp với số phiếu.
+- **Rút ngắn thời gian tự động:** khi toàn bộ người chơi online có đội đã ném xong Voting Egg **và** không còn giữ Power-up chưa dùng, đồng hồ rút xuống **`5s`** cuối.
+- **Tổng kết & dọn đồ:** khi kết thúc, vị trí gà được kiểm lại, Top `3` game nhiều phiếu nhất được công bố (ghi chú rõ nếu có quay tie-break khi hòa), giải phóng mọi người đang bị Dunk và xóa toàn bộ vật phẩm bầu chọn/power-up (giữ đồng phục đội) trước **`3s`** chờ teleport.
 
 ---
 
@@ -33,10 +33,10 @@ Trước mỗi minigame trong giải đấu, các đội tập trung tại **Dec
 
 Phát từ ván thứ **`2`** trở đi, ưu tiên các đội đang xếp hạng thấp.
 
-| Icon | Power-up | Vật phẩm | Cơ chế |
-| :---: | :--- | :--- | :--- |
-| <img class="wiki-item-icon" src="./media/items/dome_mega_chicken.png" width="28" height="28" alt="dome_mega_chicken"> | **Mega Chicken Egg** | `EGG` (`mcc:dome_mega_chicken`) | Triệu hồi gà kích thước `2x` có giá trị **`3` phiếu**. Ném ra ngoài sàn được tự động hoàn trả. |
-| <img class="wiki-item-icon" src="./media/items/dome_chicken_swap.png" width="28" height="28" alt="dome_chicken_swap"> | **Chicken Swap** | `BLAZE_ROD` (`mcc:dome_chicken_swap`) | Hoán đổi toàn bộ gà giữa `2` ô ngẫu nhiên đang có gà. Nếu chưa có đủ `2` ô có gà, vật phẩm **không bị trừ**. |
-| `CROSSBOW` | **Chicken Crossbow** | `CROSSBOW` + `5` mũi tên *(vanilla)* | Bắn xóa gà bầu chọn (hiện hiệu ứng hạt khói và phát thông báo khi bắn hạ Mega Chicken `-3` phiếu). Tên hụt tự biến mất và không nhặt lại được. |
-| <img class="wiki-item-icon" src="./media/items/dome_dunk_tank.png" width="28" height="28" alt="dome_dunk_tank"> | **Dunk Tank** | `WATER_BUCKET` (`mcc:dome_dunk_tank`) | Đưa ngẫu nhiên `1` đội đối thủ vào bể kính có nước trong **`5s`** (khóa tương tác trong thời gian bị Dunk; hết giờ tự trả về đúng khán đài đội đó). Nếu không có đội đối thủ online, vật phẩm **không bị trừ**. |
-| <img class="wiki-item-icon" src="./media/items/dome_firebomb.png" width="28" height="28" alt="dome_firebomb"> | **Firebomb** | `FIRE_CHARGE` (`mcc:dome_firebomb`) | Phóng cầu lửa đẩy văng gà trong bán kính `9m` sang các ô lân cận và tính lại phiếu theo vị trí mới. Không phá hoặc đốt block; người chơi không thể đánh bật cầu lửa. |
+| Icon | Power-up | Cơ chế |
+| :---: | :--- | :--- |
+| <img class="wiki-item-icon" src="./media/items/dome_mega_chicken.png" width="28" height="28" alt="dome_mega_chicken"> | **Mega Chicken Egg** | Triệu hồi gà kích thước `2x` có giá trị **`3` phiếu**. Ném ra ngoài sàn được tự động hoàn trả. |
+| <img class="wiki-item-icon" src="./media/items/dome_chicken_swap.png" width="28" height="28" alt="dome_chicken_swap"> | **Chicken Swap** | Hoán đổi toàn bộ gà giữa `2` ô ngẫu nhiên đang có gà. Nếu chưa có đủ `2` ô có gà, vật phẩm **không bị trừ**. |
+| Nỏ | **Chicken Crossbow** | Kèm `5` mũi tên. Bắn xóa gà bầu chọn (hiện hạt khói và phát thông báo khi bắn hạ Mega Chicken `-3` phiếu). Tên hụt tự biến mất và không nhặt lại được. |
+| <img class="wiki-item-icon" src="./media/items/dome_dunk_tank.png" width="28" height="28" alt="dome_dunk_tank"> | **Dunk Tank** | Đưa ngẫu nhiên `1` đội đối thủ vào bể kính có nước trong **`5s`** (khóa tương tác trong thời gian bị Dunk; hết giờ tự trả về khán đài đội đó). Nếu không có đội đối thủ online, vật phẩm **không bị trừ**. |
+| <img class="wiki-item-icon" src="./media/items/dome_firebomb.png" width="28" height="28" alt="dome_firebomb"> | **Firebomb** | Phóng cầu lửa đẩy văng gà trong bán kính `9m` sang các ô lân cận và tính lại phiếu theo vị trí mới. Không phá hoặc đốt block; người chơi không thể đánh bật cầu lửa. |

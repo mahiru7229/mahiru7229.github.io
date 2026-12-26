@@ -15,40 +15,40 @@ description: Luật bắn cung đóng băng 30s trên lưới 3x3 phòng kín, c
 | :--- | :--- |
 | **Thể loại** | PvP bắn cung đóng băng chiến thuật |
 | **Số vòng** | `3` vòng |
-| **Thời lượng** | `180s`/vòng (**`130s`** khi `<= 4` đội) + `6s` nghỉ giữa vòng (`Round Over`) |
-| **Bản đồ** | Lưới **`3x3` phòng kín** (`8` phòng vòng ngoài + **Phòng Trung Tâm `room_8`**) có thùng xu nhỏ & lớn |
-| **Reconnect** | Loại trong vòng hiện tại (`ELIMINATE_CURRENT_ROUND`) |
+| **Thời lượng** | `180s`/vòng (**`130s`** khi `<= 4` đội) + `6s` Round Over |
+| **Bản đồ** | Lưới **`3x3` phòng kín** (`8` phòng vòng ngoài + **Phòng Trung Tâm**) có thùng xu nhỏ & lớn |
+| **Reconnect** | Loại khỏi vòng hiện tại |
 | **Hiển thị địch** | Ẩn Nametag & HP đối thủ; **Night Vision vĩnh viễn** |
 
 ---
 
 ## Mục tiêu & luật chơi
 
-Các đội tiến vào các phòng thu thập xu từ thùng kho báu và sử dụng **cung đóng băng** vô hiệu hóa đối thủ. Một mũi tên trúng đích đóng băng mục tiêu trong **`30s`** thay vì gây sát thương máu thông thường.
+Các đội tiến vào từng phòng thu thập xu từ thùng kho báu và dùng **cung đóng băng** vô hiệu hóa đối thủ. Một mũi tên trúng đích đóng băng mục tiêu trong **`30s`** thay vì gây sát thương máu thông thường.
 
 ---
 
-## Trang bị & cơ chế Heater / đóng băng
+## Trang bị, đóng băng & cơ chế Heater
 
-- **Trang bị khởi đầu:** đồng phục giáp da màu đội, <img class="wiki-item-icon" src="./media/items/meltdown_bow.png" width="28" height="28" alt="meltdown_bow"> **`Meltdown Bow` (`Infinity`)** + `1` mũi tên (`mcc:meltdown_bow`, đủ `4` frame kéo dây: <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_0.png" width="22" height="22" alt="pull_0"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_1.png" width="22" height="22" alt="pull_1"> <img class="wiki-item-icon" src="./media/items/meltdown_bow_pulling_2.png" width="22" height="22" alt="pull_2"> - *cho phép bắn tap tầm gần, không yêu cầu kéo căng*), **`Iron Pickaxe`** *(đào thùng xu nhỏ <img class="wiki-item-icon" src="./media/blocks/gold_ore.png" width="22" height="22" alt="gold_ore"> **`+15` xu**, lớn <img class="wiki-item-icon" src="./media/blocks/raw_gold_block.png" width="22" height="22" alt="raw_gold_block"> **`+35` xu** và phá Heater đối phương)*, và <img class="wiki-item-icon" src="./media/items/meltdown_heater.png" width="36" height="36" alt="meltdown_heater"> **`1x Heater` (`COPPER_BULB`, Model 3D `mcc:meltdown_heater` / block `mcc:block/meltdown_heater`)** hiển thị đúng 3D cả khi cầm lẫn khi đặt trên sàn.
-- **Màn hình Frozen Vanilla:** khi bị đóng băng, người chơi nhận hiệu ứng đóng băng màn hình gốc của Vanilla Minecraft (`setFreezeTicks` / khóa freeze overlay, hủy sát thương `FREEZE`).
-- **Cơ chế Heater mới:**
-  - Mỗi người chơi chỉ giữ tối đa **`1` Heater** trong túi đồ mỗi lần.
-  - Heater sau khi đặt lên mặt sàn tồn tại **`20s`**, bán kính rã đông **`5.5m`**.
-  - Tiến độ rã đông tính theo **`0% -> 100%`**: đứng sát Heater (`d <= 2.0m`) tăng **`+10%/s`** (rã đông sau khoảng **`10s`**); khoảng cách càng xa tốc độ giảm tuyến tính dần về rìa `5.5m` (khoảng `7%/s` ≈ `14.3s`).
-  - **Hồi chiêu `20s`:** đồng hồ hồi chiêu chỉ bắt đầu đếm **kể từ khi Heater trước đó hết hiệu lực trên sàn** (hết `20s` hoạt động, bị đối thủ phá bằng cúp, hoặc phòng bị tan chảy) - tổng chu kỳ là **`40s`** - sau đó hệ thống tự cấp lại `1` Heater.
-  - Heater trong phòng đã tan chảy bị **tự động vô hiệu hóa/hủy bỏ** và cấm đặt mới vào phòng đã tan.
-- **Sau khi rã đông thành công:** hồi đầy `20` HP, nhận **`2s` miễn đóng băng** và xóa dấu vết người đóng băng cũ (`lastFreezer`).
+- **Trang bị khởi đầu:** Giáp da màu đội, <img class="wiki-item-icon" src="./media/items/meltdown_bow.png" width="28" height="28" alt="meltdown_bow"> **Meltdown Bow** (Infinity + `1` mũi tên; cho phép bắn nhanh tầm gần không cần kéo căng), **Iron Pickaxe** (đào thùng xu nhỏ <img class="wiki-item-icon" src="./media/blocks/gold_ore.png" width="22" height="22" alt="gold_ore"> **`+15` xu**, lớn <img class="wiki-item-icon" src="./media/blocks/raw_gold_block.png" width="22" height="22" alt="raw_gold_block"> **`+35` xu**, và phá Heater đối phương), và <img class="wiki-item-icon" src="./media/items/meltdown_heater.png" width="32" height="32" alt="meltdown_heater"> **`1x` Heater**.
+- **Hiệu ứng đóng băng:** Người chơi bị đóng băng hiển thị màn hình sương giá của Minecraft Vanilla và không nhận sát thương đóng băng.
+- **Cơ chế Heater:**
+  - Mỗi người chơi chỉ giữ tối đa **`1` Heater** mỗi lần.
+  - Heater sau khi đặt lên sàn tồn tại **`20s`**, bán kính rã đông **`5.5m`**.
+  - Tiến độ rã đông chạy từ **`0%` đến `100%`**: đứng sát Heater (`d <= 2.0m`) tăng **`+10%/s`** (rã đông trong khoảng **`10s`**); tốc độ giảm tuyến tính dần về rìa `5.5m` (khoảng **`7%/s`**, tức **`14.3s`**).
+  - **Hồi chiêu `20s`:** Đồng hồ hồi chiêu chỉ bắt đầu đếm **sau khi Heater trước đó hết hiệu lực** (hết `20s` hoạt động, bị đối thủ phá bằng cúp, hoặc phòng bị tan chảy) - tổng chu kỳ **`40s`** - rồi tự cấp lại `1` Heater.
+  - Heater trong phòng đã tan chảy bị vô hiệu hóa/xóa bỏ và không thể đặt mới vào phòng đã tan.
+- **Sau khi rã đông:** Hồi đầy `20` HP và nhận **`2s` miễn đóng băng**.
 
 ---
 
 ## Điều kiện loại kép & sóng tan chảy
 
-- Một đội **CHỈ** bị tính là đã bị loại khỏi vòng khi thỏa **đồng thời `2` điều kiện**:
+- Một đội **chỉ** bị tính là đã bị loại khi thỏa **đồng thời `2` điều kiện**:
   1. Toàn bộ thành viên đội đều đang bị đóng băng; **và**
-  2. Không có bất kỳ Heater đồng đội nào đang hoạt động rã đông trực tiếp cho một thành viên trong đội.
-- Các phòng ngoài tan chảy theo sóng đối xứng (hiển thị cảnh báo chuyển màu đèn/block `WARNING -> MELTED`, hạt particle và hướng phòng; bao gồm cả vùng **ngưỡng cửa** `x = +/-10, z = +/-10`).
-- **Phòng Trung Tâm (`room_8`)** bước vào pha thu bo về **`0m`** theo **Global Border Standard** (True Damage tăng theo Phase, không giật animation) để ép kết thúc vòng. Ưu tiên **thứ tự bị loại** để xác định đội thắng.
+  2. Không có bất kỳ Heater đồng đội nào đang rã đông cho thành viên trong đội.
+- Các phòng ngoài tan chảy theo sóng đối xứng kèm cảnh báo chuyển màu, hạt hiệu ứng và hướng phòng (bao gồm cả ngưỡng cửa).
+- **Phòng Trung Tâm** thu bo về **`0m`** theo **Global Border Standard** (True Damage tăng theo Phase, không giật hình). Thứ hạng ưu tiên **thứ tự bị loại**.
 
 ---
 
@@ -62,8 +62,8 @@ Các đội tiến vào các phòng thu thập xu từ thùng kho báu và sử 
 
 ## Lưu ý
 
-- **Night Vision vĩnh viễn** (không hạt) được duy trì suốt cả `3` vòng (bao gồm sau khi rã đông và ở chế độ Spectator) và được gỡ sạch khi kết thúc trận.
-- Không tồn tại sát thương PvP thông thường trong Meltdown; mọi mũi tên đều chuyển sang trạng thái đóng băng.
-- Heater chỉ đặt được trên mặt sàn (không cho phép chồng lên nóc trụ cao).
-- Khi `<= 4` đội, thùng vàng tại các phòng rìa không có đội bị giảm/khóa tương ứng.
-- Mọi người chơi mất kết nối trong `COUNTDOWN` / `GAME_INTRO` bị loại ngay khỏi vòng.
+- **Night Vision vĩnh viễn** (không hạt) duy trì suốt cả `3` vòng (kể cả sau khi rã đông và khi xem khán giả) và gỡ sạch khi kết thúc trận.
+- Không có sát thương PvP thông thường trong Meltdown; mọi mũi tên đều gây trạng thái đóng băng.
+- Heater chỉ đặt được trên mặt sàn (không chồng lên nóc trụ).
+- Khi `<= 4` đội, thùng vàng tại các phòng rìa không có đội bị giảm hoặc khóa.
+- Người chơi mất kết nối trong pha giới thiệu hoặc đếm ngược bị loại ngay khỏi vòng.

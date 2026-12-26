@@ -44,14 +44,14 @@ This page documents event status, source inspiration, and copyright attribution 
 | **Clouds** | Custom map (**Ace Race**) | [Agnor](https://www.planetminecraft.com/member/agnor/) (Planet Minecraft) | Community map, non-commercial use |
 | **Dodgebolt** | Custom map (**Dodgebolt Finale**) | [Vitruv](https://www.planetminecraft.com/member/vitruv/) (Planet Minecraft) | Community map, non-commercial use |
 | **mcc_hud** | Optional Fabric HUD client mod | TBD *(internal project group)* | Non-commercial |
-| **Resource Pack / Audio** | Custom HUD sprites, SFX, music, and textures | TBD *(not yet updated for third-party entries)* | Music tracks bundled in pack: *Last Christmas* (WHAM!), *Em Trang Tri* (Ngot) |
+| **Resource Pack / Audio** | Custom HUD sprites, SFX, and textures | TBD *(not yet updated for third-party entries)* | Non-commercial |
 | **Screenshots & Video** | Event media stored under `mcwmcc/media/` | Players and organizers of The MCW '26 | Credit external sources if added |
 
 ---
 
 ## Attribution Updates or Takedown Requests
 
-If you are an author of a map, resource pack, audio track, image, or copyright holder and need attribution updated or content removed from `/mcwmcc/`, contact the event organizers:
+If you are an author of a map, resource pack, image, or copyright holder and need attribution updated or content removed from `/mcwmcc/`, contact the event organizers:
 
 - **Organizer contact:** TBD *(email or Discord not yet configured)*
 - **Wiki source repository:** [github.com/mahiru7229/mahiru7229.github.io](https://github.com/mahiru7229/mahiru7229.github.io)

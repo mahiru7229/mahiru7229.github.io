@@ -16,33 +16,33 @@ description: 3 rotating maps (Classic, Beach, Medieval), 15 Wall Types, 4 diffic
 | **Category** | Reflex Wall-Dodging Survival |
 | **Rounds** | `3` rounds |
 | **Duration** | `160s`/round + `8s` intermission + `5s` countdown |
-| **Maps** | Rotating randomly across **`3` MCC Island maps** (`Classic`, `Beach`, `Medieval`), floating `13x13` platform |
-| **Reconnect** | `ELIMINATE_CURRENT_ROUND` |
-| **Enemy Visibility** | **Visibility Boots** (default **`TEAM_ONLY`**); temporarily reveals all players during PvP Item Traps |
+| **Maps** | Rotating randomly across **`3` maps** (**Classic**, **Beach**, **Medieval**), floating `13x13` platform |
+| **Reconnect** | Eliminated (Current Round) |
+| **Enemy Visibility** | **Visibility Boots** (default **Team Only**); temporarily reveals all players during PvP Item Traps |
 
 ---
 
 ## Objective & Rules
 
-Walls with cutouts slide across the platform from multiple directions at increasing speed and difficulty. Players move, jump (**`Jump Boost II`**), or crawl through gaps to stay on the platform. Every player who **survives the full `160s`** receives **full Top 1 bonus**.
+Walls with cutouts slide across the platform from multiple directions at increasing speed and difficulty. Move, jump (**Jump Boost II**), or crawl through gaps to stay on the platform. Every player who **survives the full `160s`** receives the **full Top 1 bonus**.
 
 ---
 
-## Rotating Maps (`schema v24`)
+## Rotating Maps
 
-- **Classic:** `13x13` square platform with colored rings (`Lime` / `Yellow` / `Orange` / `Quartz`). Exclusive trap: **`Sticky Shoes`**.
-- **Beach:** Chamfered wood-and-sand octagon above decorative water below `void_y`.
+- **Classic:** `13x13` square platform with colored rings (Lime, Yellow, Orange, Quartz). Exclusive trap: **Sticky Shoes**.
+- **Beach:** Chamfered wood-and-sand octagon above decorative water below the fall line.
 - **Medieval:** Ancient stone `4`-arm cross; at **`80s`**, outer cross connectors warn and collapse.
 
 ---
 
 ## `15` Wall Types
 
-- Each round starts with **`3` wall types** (`Standard`, `Sike`, and `1` random `Normal`). At **`50s`**, a `4th` `Normal` type unlocks; at **`105s`**, a `5th` type unlocks (may be `Special`). **`10%`** chance of a **`Showdown`** round (`Standard` + `1` `Normal` type for the whole round).
+- Each round starts with **`3` wall types** (Standard, Sike, and `1` random Normal). At **`50s`**, a `4th` Normal type unlocks; at **`105s`**, a `5th` type unlocks (may be Special). **`10%`** chance of a **Showdown** round (Standard + `1` Normal type for the whole round).
 - **Default (`2`):**
   - **Standard:** Slides evenly across the platform.
-  - **Sike** (**`MAGENTA_STAINED_GLASS`**): Always spawns paired with a real wall from another direction; pauses at the platform edge, then **`50%` vanishes** or **`50%` waits for clear floor** before continuing (fixed bug where non-colliding state still pushed players).
-- **Normal (`10`):** **Dance** (steps back `2-3` beats randomly), **Dash** (sudden `4`-step burst), **Ender** (teleports to opposite side at platform edge), **Ghost** (dark `GRAY_STAINED_GLASS`, passes through with zero push), **Returning** (crosses floor then reverses in yellow), **Rush** (sprints to edge then slows), **Sandwich** (`2` opposite walls collide at center and vanish), **Trick** (speeds up near edge then breaks before pushing), **Waltz** (`3/4` beat: `2` quick steps, `1` pause), **Warp** (waits then teleports straight to edge).
+  - **Sike** (magenta glass): Always spawns paired with a real wall from another direction; pauses at the platform edge, then **`50%` vanishes** or **`50%` waits for clear floor** before continuing.
+- **Normal (`10`):** **Dance** (steps back `2-3` beats randomly), **Dash** (sudden `4`-step burst), **Ender** (teleports to opposite side at platform edge), **Ghost** (dark gray glass, passes through with zero push), **Returning** (crosses floor then reverses in yellow), **Rush** (sprints to edge then slows), **Sandwich** (`2` opposite walls collide at center and vanish), **Trick** (speeds up near edge then breaks before pushing), **Waltz** (`3/4` beat: `2` quick steps, `1` pause), **Warp** (waits then teleports straight to edge).
 - **Special (`3`):** **Hidden** (invisible while approaching, plays piston audio only until near edge), **Possessed** (rotates `2-4` directions before charging), **Bulldoze** (smashes through an oncoming wall).
 
 ---
@@ -57,27 +57,27 @@ Walls with cutouts slide across the platform from multiple directions at increas
 | `115-160s` | **Extreme** | `13` blocks | `8s` (`120s+`) |
 
 - Floor shrinks at **`40s` (`11x11`)**, **`80s` (`9x9`)**, **`115s` (`7x7`)**, and random tiles crack from **`120s+`**.
-- Max **`2` active walls** simultaneously (except `Sandwich` pairs), filtered by difficulty tier and guaranteed to contain **at least `1` hole fully inside the active floor radius**.
+- Max **`2` active walls** at once (except Sandwich pairs), filtered by difficulty tier and guaranteed to contain **at least `1` hole fully inside the active floor radius**.
 
 ---
 
-## `15` Traps & Tricks (Balance Pack `3A`)
+## `15` Traps & Tricks
 
-Active from **`12s`** until **`8s`** before round end (`games.hole_in_the_wall.traps-enabled: true`); all Traps deal **`0` health damage**:
+Active from **`12s`** until **`8s`** before round end; all Traps deal **`0` health damage**:
 
-- **Movement:** `Low Gravity` (`Slow Falling II`, `7s`), `Springy Shoes` (`Jump Boost IV`, `7s`, reverts to `Jump Boost II`), `Super Speed` (`Speed III`, `7s`), `Leg Day` (`Slowness II`, `6s`).
-- **Projectile:** `Matrix` (`4` slow fireballs, punch-deflectable), `Arrow Storm` (`10` arrows in `3` waves), `Sandfall` (`6` falling sand blocks lasting `6s`).
-- **Mob:** `Revenge` (`3` light-knockback Slimes, `10s`), `Chicken Storm` (`8` chickens, `8s`), `Jack Frost` (`2` Snow Golems throwing snowballs, `10s`).
-- **Item (reveals all players for `9-10s`, does not overwrite `Visibility Boots` in slot `8`):** <img class="wiki-item-icon" src="./media/items/hot_potato.png" width="28" height="28" alt="hot_potato"> `Hot Potato` (`mcc:hot_potato`, pass within `7s` before knockback blast), `Blast-Off` (`1`-shot firework crossbow), `Fishing Rod` (`2` pulls), `Snowball Fight` (`16` snowballs).
-- **Map-Specific:** `Sticky Shoes` (temporary `5s` `Cobweb` ring, **`Classic`** only).
+- **Movement:** Low Gravity (Slow Falling II, `7s`), Springy Shoes (Jump Boost IV, `7s`, reverts to Jump Boost II), Super Speed (Speed III, `7s`), Leg Day (Slowness II, `6s`).
+- **Projectile:** Matrix (`4` slow fireballs, punch-deflectable), Arrow Storm (`10` arrows in `3` waves), Sandfall (`6` falling sand blocks lasting `6s`).
+- **Mob:** Revenge (`3` light-knockback Slimes, `10s`), Chicken Storm (`8` chickens, `8s`), Jack Frost (`2` Snow Golems throwing snowballs, `10s`).
+- **Item** *(reveals all players for `9-10s`, does not overwrite Visibility Boots in slot `8`)*: <img class="wiki-item-icon" src="./media/items/hot_potato.png" width="28" height="28" alt="hot_potato"> **Hot Potato** (pass within `7s` before knockback blast), Blast-Off (`1`-shot firework crossbow), Fishing Rod (`2` pulls), Snowball Fight (`16` snowballs).
+- **Map-Specific:** Sticky Shoes (temporary `5s` Cobweb ring, **Classic** only).
 
 ---
 
-## `Shift` Crawl & **`Shift + Space` Vanilla `1`-Block Jump**
+## `Shift` Crawl & `Shift + Space` `1`-Block Jump
 
-- **Normal jump (`Space`):** Always has **`Jump Boost II`** (~`2.5` blocks high; raised to `Jump Boost IV` for `7s` during `Springy Shoes`, then restored to `Jump Boost II`).
-- **`Shift + Space` (low `1`-block jump):** Holding `Shift` while pressing `Space` temporarily strips `Jump Boost` (clamping `vy <= 0.42`) to jump **Vanilla height (~`1.25` blocks)** - works even while Crawl is on cooldown, stands back up to `SCALE = 1.0` if overhead is clear, and **refunds Crawl cooldown** if `Shift` was held `<= 450ms`.
-- **`Shift` Crawl:** Hold `Shift` to shrink (`Attribute.SCALE = 0.45`) through `1`-block gaps. Max **`2.5s`** per activation with **`1.8s`** cooldown (auto-stands only when overhead blocks are clear; status shown on Sidebar/HUD).
+- **Normal jump (`Space`):** Always has **Jump Boost II** (about `2.5` blocks high; raised to Jump Boost IV for `7s` during Springy Shoes, then restored to Jump Boost II).
+- **`Shift + Space` (low `1`-block jump):** Holding `Shift` while pressing `Space` temporarily disables Jump Boost to jump **Vanilla height (about `1.25` blocks)** - works even while Crawl is on cooldown, stands back up if overhead is clear, and **refunds Crawl cooldown** if `Shift` was held `<= 450ms`.
+- **`Shift` Crawl:** Hold `Shift` to shrink through `1`-block gaps. Max **`2.5s`** per use with a **`1.8s`** cooldown (auto-stands only when overhead blocks are clear; status shown on Sidebar/HUD).
 
 ---
 
@@ -97,9 +97,7 @@ Active from **`12s`** until **`8s`** before round end (`games.hole_in_the_wall.t
 
 ## Notes
 
-- `Attribute.SCALE` always resets to `1.0` at round end or upon elimination.
-- Wall push cooldown is `80ms`.
-- `Hot Potato`, `Fishing Rod`, and `Snowball Fight` only appear when at least `2` players remain alive.
-- Temporary reveal during Item Traps does not override a Tournament Observer's team filter.
-- Disconnecting during `COUNTDOWN` / `GAME_INTRO` immediately removes the player from the round's alive list.
-- Run `/mcc arena generate hole_in_the_wall` (or allow auto-regeneration on `schema v24`) to update all `3` maps.
+- Player size always resets to normal at round end or upon elimination.
+- **Hot Potato**, **Fishing Rod**, and **Snowball Fight** only appear when at least `2` players remain alive.
+- Temporary reveal during Item Traps does not override an Observer's team filter.
+- Disconnecting during the pre-start intro or countdown immediately eliminates the player from the round.

@@ -44,14 +44,14 @@ Trò chơi gốc **Minecraft**, cùng các tài nguyên, tên vật phẩm và t
 | **Clouds** | Bản đồ custom (**Ace Race**) | [Agnor](https://www.planetminecraft.com/member/agnor/) (Planet Minecraft) | Bản đồ cộng đồng, dùng phi thương mại |
 | **Dodgebolt** | Bản đồ custom (**Dodgebolt Finale**) | [Vitruv](https://www.planetminecraft.com/member/vitruv/) (Planet Minecraft) | Bản đồ cộng đồng, dùng phi thương mại |
 | **mcc_hud** | Fabric Client Mod giao diện (tùy chọn) | Chưa cập nhật *(nhóm phát triển nội bộ)* | Phi thương mại |
-| **Resource Pack / Âm thanh** | Sprite HUD, SFX, nhạc nền, texture tùy chỉnh | Chưa cập nhật *(bổ sung nếu dùng tài nguyên bên thứ ba)* | Nhạc tích hợp trong pack: *Last Christmas* (WHAM!), *Em Trang Trí* (Ngọt) |
+| **Resource Pack / Âm thanh** | Sprite HUD, SFX và texture tùy chỉnh | Chưa cập nhật *(bổ sung nếu dùng tài nguyên bên thứ ba)* | Phi thương mại |
 | **Ảnh minh họa & Video** | Tư liệu chụp trong sự kiện tại `mcwmcc/media/` | Người chơi & ban tổ chức The MCW '26 | Ghi nguồn nếu lấy từ bên ngoài |
 
 ---
 
 ## Yêu cầu cập nhật ghi nhận nguồn hoặc gỡ bỏ nội dung
 
-Nếu bạn là tác giả bản đồ, resource pack, bản nhạc, hình ảnh hoặc chủ sở hữu bản quyền và phát hiện nội dung trên `/mcwmcc/` cần bổ sung ghi nhận nguồn, chỉnh sửa thông tin hoặc gỡ bỏ, vui lòng liên hệ ban tổ chức:
+Nếu bạn là tác giả bản đồ, resource pack, hình ảnh hoặc chủ sở hữu bản quyền và phát hiện nội dung trên `/mcwmcc/` cần bổ sung ghi nhận nguồn, chỉnh sửa thông tin hoặc gỡ bỏ, vui lòng liên hệ ban tổ chức:
 
 - **Kênh liên hệ ban tổ chức:** Chưa cập nhật *(email hoặc Discord chưa được cấu hình)*
 - **Kho mã nguồn trang Wiki:** [github.com/mahiru7229/mahiru7229.github.io](https://github.com/mahiru7229/mahiru7229.github.io)
