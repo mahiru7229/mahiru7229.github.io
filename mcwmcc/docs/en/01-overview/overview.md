@@ -1,17 +1,17 @@
 ---
 document_id: overview
-title: The MCW '26: MC Championship
+title: The MCW '27: MC Championship
 category: Overview
 group: overview
 order: 1
 status: active
 last_updated: 2026-12-26
-description: Official gameplay reference overview for The MCW '26: MC Championship, standard 8-game flow, and quick summary table of all 13 minigames.
+description: Official gameplay reference overview for The MCW '27: MC Championship, standard 8-game flow, and quick summary table of all 13 minigames.
 ---
 
-# The MCW '26: MC Championship
+# The MCW '27: MC Championship
 
-Gameplay reference for rules, maps, gear, mechanics, and scoring across **13 minigames** and shared tournament systems in **The MCW '26: MC Championship** on **Minecraft `26.4.1`**.
+Gameplay reference for rules, maps, gear, mechanics, and scoring across **13 minigames** and shared tournament systems in **The MCW '27: MC Championship** on **Minecraft `26.4.1`**.
 
 > [!NOTE]
 > **Client Support:** Players using the optional **`mcc_hud v2.1.4`** mod (Fabric `26.4.1`) get a streamlined esports HUD:

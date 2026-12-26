@@ -1,17 +1,17 @@
 ---
 document_id: overview
-title: The MCW '26: MC Championship
+title: The MCW '27: MC Championship
 category: Tổng quan
 group: overview
 order: 1
 status: active
 last_updated: 2026-12-26
-description: Tổng quan tài liệu gameplay chính thức The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tóm tắt 13 minigame.
+description: Tổng quan tài liệu gameplay chính thức The MCW '27: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tóm tắt 13 minigame.
 ---
 
-# The MCW '26: MC Championship
+# The MCW '27: MC Championship
 
-Tài liệu tra cứu luật chơi, bản đồ, trang bị, cơ chế và cách tính điểm của **13 minigame** cùng các hệ thống giải đấu trong **The MCW '26: MC Championship** trên **Minecraft `26.4.1`**.
+Tài liệu tra cứu luật chơi, bản đồ, trang bị, cơ chế và cách tính điểm của **13 minigame** cùng các hệ thống giải đấu trong **The MCW '27: MC Championship** trên **Minecraft `26.4.1`**.
 
 > [!NOTE]
 > **Hỗ trợ Client:** Người chơi sử dụng mod tùy chọn **`mcc_hud v2.1.4`** (Fabric `26.4.1`) được cung cấp giao diện HUD gọn gàng:

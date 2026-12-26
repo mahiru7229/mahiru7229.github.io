@@ -141,7 +141,7 @@ def build_manifest():
             }
 
     manifest = {
-        "name": "The MCW '26 Wiki",
+        "name": "The MCW '27 Wiki",
         "defaultLang": DEFAULT_LANG,
         "generatedAt": date.today().isoformat(),
         "languages": languages,

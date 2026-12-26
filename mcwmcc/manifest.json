@@ -1,5 +1,5 @@
 {
-  "name": "The MCW '26 Wiki",
+  "name": "The MCW '27 Wiki",
   "defaultLang": "en",
   "generatedAt": "2026-12-26",
   "languages": {
@@ -14,12 +14,12 @@
           "items": [
             {
               "id": "01-overview/overview.md",
-              "title": "The MCW '26: MC Championship",
+              "title": "The MCW '27: MC Championship",
               "path": "01-overview/overview.md",
               "order": 1,
               "readTime": 4,
               "wordCount": 777,
-              "description": "Official gameplay reference overview for The MCW '26: MC Championship, standard 8-game flow, and quick summary table of all 13 minigames."
+              "description": "Official gameplay reference overview for The MCW '27: MC Championship, standard 8-game flow, and quick summary table of all 13 minigames."
             },
             {
               "id": "01-overview/teams-and-roles.md",
@@ -217,12 +217,12 @@
           "items": [
             {
               "id": "01-overview/overview.md",
-              "title": "The MCW '26: MC Championship",
+              "title": "The MCW '27: MC Championship",
               "path": "01-overview/overview.md",
               "order": 1,
               "readTime": 5,
               "wordCount": 902,
-              "description": "Tổng quan tài liệu gameplay chính thức The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tóm tắt 13 minigame."
+              "description": "Tổng quan tài liệu gameplay chính thức The MCW '27: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tóm tắt 13 minigame."
             },
             {
               "id": "01-overview/teams-and-roles.md",

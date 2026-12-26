@@ -1,5 +1,5 @@
 /**
- * The MCW '26: MC Championship - Standalone Bilingual Gameplay Wiki Engine
+ * The MCW '27: MC Championship - Standalone Bilingual Gameplay Wiki Engine
  * Loads ./manifest.json and ./docs/{en|vi}/, supports EN default + ?lang=vi, Lightbox, video, and Mermaid.
  */
 
@@ -34,8 +34,8 @@ class McwMccWiki {
 
     this.i18n = {
       en: {
-        homeDocTitle: "The MCW '26: MC Championship - Wiki Home",
-        brandTitle: "Back to The MCW '26 home",
+        homeDocTitle: "The MCW '27: MC Championship - Wiki Home",
+        brandTitle: "Back to The MCW '27 home",
         navAria: 'Minigame groups',
         navHome: 'Home',
         navOverview: 'Overview',
@@ -47,7 +47,7 @@ class McwMccWiki {
         heroBtnRules: 'Coin multipliers and rules',
         heroBtnFinale: 'View Dodgebolt',
         homeSearchPlaceholder: 'Search minigames, teams, mechanics...',
-        homeSearchAria: "Quick search on The MCW '26 home",
+        homeSearchAria: "Quick search on The MCW '27 home",
         specTitle: 'Tournament Specs',
         specVersionLabel: 'Version',
         specVersionVal: 'Minecraft 26.4.1 (Vanilla)',
@@ -72,7 +72,7 @@ class McwMccWiki {
         sidebarAria: 'Wiki directory',
         closeTreeAria: 'Close directory',
         sidebarSearchPlaceholder: 'Search minigames, rules...',
-        sidebarSearchAria: "Search The MCW '26 Wiki",
+        sidebarSearchAria: "Search The MCW '27 Wiki",
         treeAria: 'Page list',
         sidebarFoot: 'Gameplay Reference',
         mobileToc: 'Contents',
@@ -97,7 +97,7 @@ class McwMccWiki {
         closeTocAria: 'Close table of contents',
         tocEmpty: 'No subsections on this page.',
         footerAria: 'Copyright and disclaimer',
-        footerDisclaimer: "The MCW '26: MC Championship is a non-commercial fan-made community event inspired by Noxcrew's MC Championship and is not affiliated with or endorsed by Noxcrew.",
+        footerDisclaimer: "The MCW '27: MC Championship is a non-commercial fan-made community event inspired by Noxcrew's MC Championship and is not affiliated with or endorsed by Noxcrew.",
         footerOverviewLink: 'Event overview',
         footerCreditsLink: 'Credits & Legal',
         lightboxAria: 'Image preview',
@@ -134,8 +134,8 @@ class McwMccWiki {
         }
       },
       vi: {
-        homeDocTitle: "The MCW '26: MC Championship - Trang chủ Wiki",
-        brandTitle: "Về trang chủ The MCW '26",
+        homeDocTitle: "The MCW '27: MC Championship - Trang chủ Wiki",
+        brandTitle: "Về trang chủ The MCW '27",
         navAria: 'Nhóm minigame',
         navHome: 'Trang chủ',
         navOverview: 'Tổng quan',
@@ -147,7 +147,7 @@ class McwMccWiki {
         heroBtnRules: 'Hệ số xu và luật thi đấu',
         heroBtnFinale: 'Xem trận Dodgebolt',
         homeSearchPlaceholder: 'Tìm minigame, đội, cơ chế...',
-        homeSearchAria: "Tìm nhanh trên trang chủ The MCW '26",
+        homeSearchAria: "Tìm nhanh trên trang chủ The MCW '27",
         specTitle: 'Thông số giải đấu',
         specVersionLabel: 'Phiên bản',
         specVersionVal: 'Minecraft 26.4.1 (Vanilla)',
@@ -172,7 +172,7 @@ class McwMccWiki {
         sidebarAria: 'Danh mục trang Wiki',
         closeTreeAria: 'Đóng danh mục',
         sidebarSearchPlaceholder: 'Tìm minigame, luật chơi...',
-        sidebarSearchAria: "Tìm kiếm trong The MCW '26 Wiki",
+        sidebarSearchAria: "Tìm kiếm trong The MCW '27 Wiki",
         treeAria: 'Danh sách bài viết',
         sidebarFoot: 'Tham chiếu Gameplay',
         mobileToc: 'Mục lục',
@@ -197,7 +197,7 @@ class McwMccWiki {
         closeTocAria: 'Đóng mục lục',
         tocEmpty: 'Trang không có mục phụ.',
         footerAria: 'Thông tin bản quyền và miễn trừ trách nhiệm',
-        footerDisclaimer: "The MCW '26: MC Championship là sự kiện cộng đồng phi thương mại (fan-made), lấy cảm hứng từ MC Championship của Noxcrew và không có liên kết hay được bảo trợ chính thức bởi Noxcrew.",
+        footerDisclaimer: "The MCW '27: MC Championship là sự kiện cộng đồng phi thương mại (fan-made), lấy cảm hứng từ MC Championship của Noxcrew và không có liên kết hay được bảo trợ chính thức bởi Noxcrew.",
         footerOverviewLink: 'Giới thiệu giải đấu',
         footerCreditsLink: 'Bản quyền & Ghi nhận nguồn',
         lightboxAria: 'Xem ảnh phóng to',
@@ -667,7 +667,7 @@ class McwMccWiki {
     if (artRead) artRead.textContent = `${meta.readTime || 2} ${dict.readMinUnit}`;
     this.updateNavActive(meta.group);
 
-    document.title = `${meta.title} - The MCW '26 Wiki`;
+    document.title = `${meta.title} - The MCW '27 Wiki`;
 
     const inDocInput = document.getElementById('mcc-in-doc-search');
     const matchBadge = document.getElementById('mcc-match-count');
@@ -699,7 +699,7 @@ class McwMccWiki {
     if (fm.title) {
       if (artTitle) artTitle.textContent = fm.title;
       if (crumbDoc) crumbDoc.textContent = fm.title;
-      document.title = `${fm.title} - The MCW '26 Wiki`;
+      document.title = `${fm.title} - The MCW '27 Wiki`;
     }
 
     const plainText = body.replace(/```[\s\S]*?```/g, '').replace(/<[^>]+>/g, ' ').replace(/[#*`~>|\-\[\]()]/g, ' ');

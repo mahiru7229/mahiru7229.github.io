@@ -1,4 +1,4 @@
-# Hướng dẫn thêm ảnh và video vào The MCW '26 Wiki
+# Hướng dẫn thêm ảnh và video vào The MCW '27 Wiki
 
 Đặt tệp ảnh (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`) hoặc video (`.mp4`, `.webm`, `.ogg`) vào thư mục `mcwmcc/media/` này, sau đó chèn vào bất kỳ bài viết nào trong `mcwmcc/docs/`.
 

@@ -11,7 +11,7 @@ description: Official list of 10 competing teams, Player/Spectator/Observer role
 
 # 10 Teams, Roles & Replay
 
-**The MCW '26: MC Championship** supports **`2` to `10` teams** (`1-4` Players per team; default `4`). Each team wears a dedicated color across Leather Armor, Wool, Concrete, and Stained Glass throughout all 13 minigames.
+**The MCW '27: MC Championship** supports **`2` to `10` teams** (`1-4` Players per team; default `4`). Each team wears a dedicated color across Leather Armor, Wool, Concrete, and Stained Glass throughout all 13 minigames.
 
 ---
 

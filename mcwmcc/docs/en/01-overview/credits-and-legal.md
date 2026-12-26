@@ -11,20 +11,20 @@ description: Non-commercial fan-made statement, Noxcrew/MCC attribution, Mojang/
 
 # Credits & Legal
 
-This page documents event status, source inspiration, and copyright attribution for **The MCW '26: MC Championship**.
+This page documents event status, source inspiration, and copyright attribution for **The MCW '27: MC Championship**.
 
 ---
 
 ## Event Nature
 
-**The MCW '26: MC Championship** is a **non-commercial, fan-made** community event held for players internally. It does not sell tickets, charge entry fees, run ads, or raise commercial funds under the **MC Championship (MCC)** or **Minecraft** names.
+**The MCW '27: MC Championship** is a **non-commercial, fan-made** community event held for players internally. It does not sell tickets, charge entry fees, run ads, or raise commercial funds under the **MC Championship (MCC)** or **Minecraft** names.
 
 ---
 
 ## Original Concept Attribution (MC Championship)
 
 - The **MC Championship (MCC)** name, multi-minigame format with **Decision Dome**, color-coded competing teams, and gameplay concepts of multiple minigames are inspired by **MC Championship**, created and operated by **Noxcrew Ltd.** and **Smajor1995 (Scott Major)**.
-- **The MCW '26: MC Championship** is not affiliated with, representative of, sponsored by, or officially endorsed by **Noxcrew Ltd.**, **MC Championship**, or **Smajor1995**.
+- **The MCW '27: MC Championship** is not affiliated with, representative of, sponsored by, or officially endorsed by **Noxcrew Ltd.**, **MC Championship**, or **Smajor1995**.
 
 ---
 
@@ -45,7 +45,7 @@ This page documents event status, source inspiration, and copyright attribution 
 | **Dodgebolt** | Custom map (**Dodgebolt Finale**) | [Vitruv](https://www.planetminecraft.com/member/vitruv/) (Planet Minecraft) | Community map, non-commercial use |
 | **mcc_hud** | Optional Fabric HUD client mod | TBD *(internal project group)* | Non-commercial |
 | **Resource Pack / Audio** | Custom HUD sprites, SFX, and textures | TBD *(not yet updated for third-party entries)* | Non-commercial |
-| **Screenshots & Video** | Event media stored under `mcwmcc/media/` | Players and organizers of The MCW '26 | Credit external sources if added |
+| **Screenshots & Video** | Event media stored under `mcwmcc/media/` | Players and organizers of The MCW '27 | Credit external sources if added |
 
 ---
 

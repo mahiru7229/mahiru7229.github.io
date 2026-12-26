@@ -11,7 +11,7 @@ description: Danh sách 10 đội thi đấu chính thức, vai trò Player/Spec
 
 # 10 Đội thi đấu, Vai trò & Replay
 
-**The MCW '26: MC Championship** hỗ trợ **`2` đến `10` đội** (`1-4` Player mỗi đội; mặc định `4`). Mỗi đội mang một màu sắc đồng phục riêng (giáp da, len, bê tông và kính màu) xuyên suốt toàn bộ 13 minigame.
+**The MCW '27: MC Championship** hỗ trợ **`2` đến `10` đội** (`1-4` Player mỗi đội; mặc định `4`). Mỗi đội mang một màu sắc đồng phục riêng (giáp da, len, bê tông và kính màu) xuyên suốt toàn bộ 13 minigame.
 
 ---
 

@@ -11,20 +11,20 @@ description: Tuyên bố phi thương mại (fan-made), ghi nhận bản quyền
 
 # Bản quyền & Ghi nhận nguồn
 
-Trang này ghi rõ phạm vi tổ chức, nguồn cảm hứng và tuyên bố bản quyền của **The MCW '26: MC Championship**.
+Trang này ghi rõ phạm vi tổ chức, nguồn cảm hứng và tuyên bố bản quyền của **The MCW '27: MC Championship**.
 
 ---
 
 ## Tính chất sự kiện
 
-**The MCW '26: MC Championship** là sự kiện cộng đồng **phi thương mại (fan-made)** được tổ chức nội bộ cho người chơi giao lưu. Sự kiện không bán vé, không thu phí tham gia, không đặt quảng cáo hay gây quỹ thương mại dưới danh nghĩa **MC Championship (MCC)** hoặc **Minecraft**.
+**The MCW '27: MC Championship** là sự kiện cộng đồng **phi thương mại (fan-made)** được tổ chức nội bộ cho người chơi giao lưu. Sự kiện không bán vé, không thu phí tham gia, không đặt quảng cáo hay gây quỹ thương mại dưới danh nghĩa **MC Championship (MCC)** hoặc **Minecraft**.
 
 ---
 
 ## Ghi nhận ý tưởng gốc (MC Championship)
 
 - Tên gọi gốc **MC Championship (MCC)**, cấu trúc giải đấu nhiều minigame kết hợp **Decision Dome**, các đội thi đấu đại diện theo màu sắc và ý tưởng gameplay của nhiều trò chơi được lấy cảm hứng từ **MC Championship** do **Noxcrew Ltd.** và **Smajor1995 (Scott Major)** sáng tạo và vận hành.
-- **The MCW '26: MC Championship** không có liên kết, không đại diện và không được tài trợ hay bảo trợ chính thức bởi **Noxcrew Ltd.**, **MC Championship** hay **Smajor1995**.
+- **The MCW '27: MC Championship** không có liên kết, không đại diện và không được tài trợ hay bảo trợ chính thức bởi **Noxcrew Ltd.**, **MC Championship** hay **Smajor1995**.
 
 ---
 
@@ -45,7 +45,7 @@ Trò chơi gốc **Minecraft**, cùng các tài nguyên, tên vật phẩm và t
 | **Dodgebolt** | Bản đồ custom (**Dodgebolt Finale**) | [Vitruv](https://www.planetminecraft.com/member/vitruv/) (Planet Minecraft) | Bản đồ cộng đồng, dùng phi thương mại |
 | **mcc_hud** | Fabric Client Mod giao diện (tùy chọn) | Chưa cập nhật *(nhóm phát triển nội bộ)* | Phi thương mại |
 | **Resource Pack / Âm thanh** | Sprite HUD, SFX và texture tùy chỉnh | Chưa cập nhật *(bổ sung nếu dùng tài nguyên bên thứ ba)* | Phi thương mại |
-| **Ảnh minh họa & Video** | Tư liệu chụp trong sự kiện tại `mcwmcc/media/` | Người chơi & ban tổ chức The MCW '26 | Ghi nguồn nếu lấy từ bên ngoài |
+| **Ảnh minh họa & Video** | Tư liệu chụp trong sự kiện tại `mcwmcc/media/` | Người chơi & ban tổ chức The MCW '27 | Ghi nguồn nếu lấy từ bên ngoài |
 
 ---
 
