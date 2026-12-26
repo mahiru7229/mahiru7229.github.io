@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="vi" data-color-scheme="dark">
+<html lang="en" data-color-scheme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The MCW '26: MC Championship Gameplay Wiki — luật chơi, trang bị, tính điểm và chiến thuật cho 13 minigame.">
+  <meta name="description" content="The MCW '26: MC Championship Gameplay Wiki - rules, gear, scoring, and mechanics reference for all 13 minigames.">
   <meta name="author" content="Huỳnh Ngọc Hoàng Tùng (@mahiru7229)">
   <meta name="theme-color" content="#11151B">
-  <title>The MCW '26: MC Championship — Trang chủ Wiki</title>
+  <title>The MCW '26: MC Championship - Wiki Home</title>
 
   <script>
     (() => {
@@ -14,8 +14,12 @@
         const saved = localStorage.getItem('mahiru_mcwmcc_scheme');
         const scheme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
         document.documentElement.setAttribute('data-color-scheme', scheme);
+        const paramLang = new URLSearchParams(window.location.search).get('lang');
+        const lang = (paramLang && paramLang.toLowerCase() === 'vi') ? 'vi' : 'en';
+        document.documentElement.setAttribute('lang', lang);
       } catch (e) {
         document.documentElement.setAttribute('data-color-scheme', 'dark');
+        document.documentElement.setAttribute('lang', 'en');
       }
     })();
   </script>
@@ -47,7 +51,7 @@
   <!-- Header -->
   <header class="mcc-header">
     <div class="mcc-header-inner">
-      <a href="./" class="mcc-brand" id="mcc-brand-home" title="Về trang chủ The MCW '26">
+      <a href="./" class="mcc-brand" id="mcc-brand-home" title="Back to The MCW '26 home" data-i18n-title="brandTitle">
         <span class="mcc-emblem" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" shape-rendering="crispEdges">
             <rect x="2" y="2" width="20" height="20" fill="#1F2734" stroke="#36B36B" stroke-width="2"/>
@@ -60,9 +64,9 @@
         <span class="mcc-brand-text">The MCW '26 Wiki</span>
       </a>
 
-      <nav class="mcc-nav" aria-label="Nhóm minigame">
-        <button type="button" class="mcc-nav-btn active" data-nav="home">Trang chủ</button>
-        <button type="button" class="mcc-nav-btn" data-jump-group="overview">Tổng quan</button>
+      <nav class="mcc-nav" aria-label="Minigame groups" data-i18n-aria="navAria">
+        <button type="button" class="mcc-nav-btn active" data-nav="home" data-i18n="navHome">Home</button>
+        <button type="button" class="mcc-nav-btn" data-jump-group="overview" data-i18n="navOverview">Overview</button>
         <button type="button" class="mcc-nav-btn" data-jump-group="pvp">PvP</button>
         <button type="button" class="mcc-nav-btn" data-jump-group="team">Team</button>
         <button type="button" class="mcc-nav-btn" data-jump-group="movement">Movement</button>
@@ -70,128 +74,132 @@
       </nav>
 
       <div class="mcc-header-actions">
-        <button type="button" class="icon-btn" id="btn-color-scheme" aria-label="Chuyển giao diện sáng hoặc tối" title="Chuyển giao diện sáng hoặc tối">
+        <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="langSwitchAria">
+          <button type="button" class="lang-btn active" id="btn-lang-en" data-set-lang="en" aria-pressed="true" title="English (default)">EN</button>
+          <button type="button" class="lang-btn" id="btn-lang-vi" data-set-lang="vi" aria-pressed="false" title="Tiếng Việt (?lang=vi)">VI</button>
+        </div>
+        <button type="button" class="icon-btn" id="btn-color-scheme" aria-label="Toggle light or dark mode" title="Toggle light or dark mode" data-i18n-aria="themeToggleAria" data-i18n-title="themeToggleAria">
           <i class="fa-solid fa-sun" id="theme-toggle-icon"></i>
         </button>
-        <a href="../index.html" class="mcc-home-link" title="Quay về trang cá nhân mahiru7229">mahiru7229</a>
+        <a href="../index.html" class="mcc-home-link" title="Back to mahiru7229 portfolio" data-i18n-title="portfolioTitle">mahiru7229</a>
       </div>
     </div>
   </header>
 
   <main class="mcc-shell">
     <!-- Homepage View -->
-    <section class="mcc-home" id="mcc-home-view" aria-label="Trang chủ The MCW '26: MC Championship">
+    <section class="mcc-home" id="mcc-home-view" aria-label="The MCW '26: MC Championship Home">
       <div class="home-hero">
         <div class="home-hero-main">
           <h1 class="home-title">The MCW '26: MC Championship</h1>
-          <p class="home-lead">
-            Trang chủ và bách khoa gameplay cho giải đấu 8 minigame cùng trận chung kết Dodgebolt trên Minecraft 26.4.1. Tra cứu nhanh luật chơi, trang bị, cơ chế đặc thù, hệ số xu và chiến thuật cho cả 13 minigame.
+          <p class="home-lead" data-i18n="heroLead">
+            Gameplay reference wiki for the 8-game tournament and Dodgebolt Finale on Minecraft 26.4.1. Look up rules, gear, mechanics, coin multipliers, and notes for all 13 minigames.
           </p>
           <div class="home-actions">
-            <button type="button" class="btn-primary" id="btn-home-start" data-open-doc="01-tong-quan/gioi-thieu.md">Bắt đầu đọc Wiki</button>
-            <button type="button" class="btn-secondary" data-open-doc="01-tong-quan/he-so-xu-va-luat-thi-dau.md">Hệ số xu và luật thi đấu</button>
-            <button type="button" class="btn-secondary" data-open-doc="05-finale/dodgebolt.md">Xem trận Dodgebolt</button>
+            <button type="button" class="btn-primary" id="btn-home-start" data-open-doc="01-overview/overview.md" data-i18n="heroBtnStart">Start reading Wiki</button>
+            <button type="button" class="btn-secondary" data-open-doc="01-overview/scoring-and-rules.md" data-i18n="heroBtnRules">Coin multipliers and rules</button>
+            <button type="button" class="btn-secondary" data-open-doc="05-finale/dodgebolt.md" data-i18n="heroBtnFinale">View Dodgebolt</button>
           </div>
           <div class="home-search-wrap">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="mcc-home-search" class="home-search-input" placeholder="Tìm minigame, đội, cơ chế…" aria-label="Tìm nhanh trên trang chủ The MCW '26">
+            <input type="search" id="mcc-home-search" class="home-search-input" placeholder="Search minigames, teams, mechanics..." aria-label="Quick search on The MCW '26 home" data-i18n-placeholder="homeSearchPlaceholder" data-i18n-aria="homeSearchAria">
             <span class="home-search-count" id="mcc-home-search-count" aria-live="polite"></span>
           </div>
         </div>
 
-        <aside class="home-spec-box" aria-label="Thông số giải đấu">
-          <h2 class="home-spec-title">Thông số giải đấu</h2>
+        <aside class="home-spec-box" aria-label="Tournament specs" data-i18n-aria="specTitle">
+          <h2 class="home-spec-title" data-i18n="specTitle">Tournament Specs</h2>
           <dl class="home-spec-list">
             <div class="home-spec-row">
-              <dt>Phiên bản</dt>
-              <dd>Minecraft 26.4.1 (Vanilla)</dd>
+              <dt data-i18n="specVersionLabel">Version</dt>
+              <dd data-i18n="specVersionVal">Minecraft 26.4.1 (Vanilla)</dd>
             </div>
             <div class="home-spec-row">
-              <dt>Mod giao diện</dt>
-              <dd>mcc_hud v2.1.4 (Fabric, tùy chọn)</dd>
+              <dt data-i18n="specHudLabel">HUD Mod</dt>
+              <dd data-i18n="specHudVal">mcc_hud v2.1.4 (Fabric, optional)</dd>
             </div>
             <div class="home-spec-row">
-              <dt>Thể thức chuẩn</dt>
-              <dd>8 minigame + Dodgebolt Finale</dd>
+              <dt data-i18n="specFormatLabel">Standard Format</dt>
+              <dd data-i18n="specFormatVal">8 minigames + Dodgebolt Finale</dd>
             </div>
             <div class="home-spec-row">
-              <dt>Kho minigame</dt>
-              <dd>13 minigame (4 nhóm)</dd>
+              <dt data-i18n="specPoolLabel">Game Pool</dt>
+              <dd data-i18n="specPoolVal">13 minigames (4 groups)</dd>
             </div>
             <div class="home-spec-row">
-              <dt>Đội thi đấu</dt>
-              <dd>10 đội (tối đa 4 Player/đội)</dd>
+              <dt data-i18n="specTeamsLabel">Teams</dt>
+              <dd data-i18n="specTeamsVal">10 teams (up to 4 Players/team)</dd>
             </div>
             <div class="home-spec-row">
-              <dt>Chọn game</dt>
-              <dd>Decision Dome (30s)</dd>
+              <dt data-i18n="specVoteLabel">Game Selection</dt>
+              <dd data-i18n="specVoteVal">Decision Dome (30s)</dd>
             </div>
           </dl>
         </aside>
       </div>
 
-      <section class="home-section" aria-label="10 Đội thi đấu">
+      <section class="home-section" aria-label="10 Competing Teams" data-i18n-aria="teamsTitle">
         <div class="home-section-head">
-          <h2>10 Đội thi đấu</h2>
-          <button type="button" class="home-text-link" data-open-doc="01-tong-quan/doi-thi-dau.md">Xem vai trò &amp; chi tiết</button>
+          <h2 data-i18n="teamsTitle">10 Competing Teams</h2>
+          <button type="button" class="home-text-link" data-open-doc="01-overview/teams-and-roles.md" data-i18n="teamsLink">View roles &amp; details</button>
         </div>
         <div class="home-teams-grid">
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#FF5555" aria-hidden="true"></span>
             <span>Red Rabbits</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#FFAA00" aria-hidden="true"></span>
             <span>Orange Ocelots</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#FFFF55" aria-hidden="true"></span>
             <span>Yellow Yaks</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#55FF55" aria-hidden="true"></span>
             <span>Lime Llamas</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#00AA00" aria-hidden="true"></span>
             <span>Green Geckos</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#00AAAA" aria-hidden="true"></span>
             <span>Cyan Coyotes</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#55FFFF" aria-hidden="true"></span>
             <span>Aqua Axolotls</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#5555FF" aria-hidden="true"></span>
             <span>Blue Bats</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#AA00AA" aria-hidden="true"></span>
             <span>Purple Pandas</span>
           </button>
-          <button type="button" class="home-team-chip" data-open-doc="01-tong-quan/doi-thi-dau.md">
+          <button type="button" class="home-team-chip" data-open-doc="01-overview/teams-and-roles.md">
             <span class="team-swatch" data-swatch="#FF55FF" aria-hidden="true"></span>
             <span>Pink Parrots</span>
           </button>
         </div>
       </section>
 
-      <section class="home-section" id="mcc-home-overview-section" aria-label="Tài liệu nền tảng">
+      <section class="home-section" id="mcc-home-overview-section" aria-label="Core Documentation" data-i18n-aria="overviewSectionTitle">
         <div class="home-section-head">
-          <h2>Tài liệu nền tảng</h2>
-          <p class="home-section-sub">Luồng giải đấu, danh sách đội, Decision Dome và bảng Coin Multiplier.</p>
+          <h2 data-i18n="overviewSectionTitle">Core Documentation</h2>
+          <p class="home-section-sub" data-i18n="overviewSectionSub">Tournament flow, teams and roles, Decision Dome, and coin multipliers.</p>
         </div>
         <div class="home-overview-grid" id="mcc-home-overview"></div>
       </section>
 
-      <section class="home-section" id="mcc-home-games-section" aria-label="Danh mục 13 Minigame">
+      <section class="home-section" id="mcc-home-games-section" aria-label="13 Minigames" data-i18n-aria="gamesSectionTitle">
         <div class="home-section-head">
-          <h2>Danh mục 13 Minigame</h2>
-          <div class="home-filter-bar" role="group" aria-label="Lọc minigame theo nhóm">
-            <button type="button" class="home-filter-btn active" data-filter="all">Tất cả</button>
+          <h2 data-i18n="gamesSectionTitle">13 Minigames</h2>
+          <div class="home-filter-bar" role="group" aria-label="Filter minigames by group" data-i18n-aria="filterAria">
+            <button type="button" class="home-filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
             <button type="button" class="home-filter-btn" data-filter="pvp">PvP</button>
             <button type="button" class="home-filter-btn" data-filter="team">Team</button>
             <button type="button" class="home-filter-btn" data-filter="movement">Movement</button>
@@ -208,12 +216,12 @@
       <div class="mcc-mobile-bar">
         <button type="button" class="mcc-mobile-btn" id="btn-open-tree">
           <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-          <span>Danh mục</span>
+          <span data-i18n="sidebarTitle">Directory</span>
           <span class="mcc-mobile-count" id="mcc-mobile-count">18</span>
         </button>
         <button type="button" class="mcc-mobile-btn" id="btn-open-toc">
           <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
-          <span>Mục lục</span>
+          <span data-i18n="mobileToc">Contents</span>
         </button>
       </div>
 
@@ -221,27 +229,27 @@
 
       <div class="mcc-layout" id="mcc-layout">
       <!-- Left Navigation Tree -->
-      <aside class="mcc-sidebar" id="mcc-sidebar" aria-label="Danh mục trang Wiki">
+      <aside class="mcc-sidebar" id="mcc-sidebar" aria-label="Wiki directory" data-i18n-aria="sidebarAria">
         <div class="sidebar-head">
           <div class="sidebar-head-row">
-            <h2>Danh mục</h2>
+            <h2 data-i18n="sidebarTitle">Directory</h2>
             <div class="sidebar-head-actions">
-              <span class="doc-count" id="mcc-doc-count">18 trang</span>
-              <button type="button" class="icon-btn mobile-only" id="btn-close-tree" aria-label="Đóng danh mục">
+              <span class="doc-count" id="mcc-doc-count">18 pages</span>
+              <button type="button" class="icon-btn mobile-only" id="btn-close-tree" aria-label="Close directory" data-i18n-aria="closeTreeAria">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
           </div>
           <div class="search-wrap">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="mcc-search" class="search-input" placeholder="Tìm minigame, luật chơi…" aria-label="Tìm kiếm trong The MCW '26 Wiki">
+            <input type="search" id="mcc-search" class="search-input" placeholder="Search minigames, rules..." aria-label="Search The MCW '26 Wiki" data-i18n-placeholder="sidebarSearchPlaceholder" data-i18n-aria="sidebarSearchAria">
           </div>
         </div>
 
-        <nav class="mcc-tree" id="mcc-tree" aria-label="Danh sách bài viết"></nav>
+        <nav class="mcc-tree" id="mcc-tree" aria-label="Page list" data-i18n-aria="treeAria"></nav>
 
         <div class="sidebar-foot">
-          <span>Bách khoa Gameplay</span>
+          <span data-i18n="sidebarFoot">Gameplay Reference</span>
           <span class="foot-tag">MC 26.4.1</span>
         </div>
       </aside>
@@ -249,36 +257,36 @@
       <!-- Main Article Reader -->
       <article class="mcc-reader" id="mcc-reader">
         <div class="reader-topbar">
-          <nav class="mcc-breadcrumbs" aria-label="Đường dẫn trang">
-            <button type="button" class="crumb-root" id="mcc-crumb-root">Trang chủ</button>
+          <nav class="mcc-breadcrumbs" aria-label="Breadcrumb" data-i18n-aria="crumbAria">
+            <button type="button" class="crumb-root" id="mcc-crumb-root" data-i18n="navHome">Home</button>
             <span class="crumb-sep" aria-hidden="true">/</span>
-            <span class="crumb-cat" id="mcc-crumb-cat">Tổng quan</span>
+            <span class="crumb-cat" id="mcc-crumb-cat">Overview</span>
             <span class="crumb-sep" aria-hidden="true">/</span>
             <span class="crumb-doc" id="mcc-crumb-doc">The MCW '26: MC Championship</span>
           </nav>
 
           <div class="reader-tools">
-            <button type="button" class="tool-btn desktop-only" id="btn-toggle-sidebar" title="Ẩn hoặc hiện danh mục">
+            <button type="button" class="tool-btn desktop-only" id="btn-toggle-sidebar" title="Toggle directory" data-i18n-title="toggleSidebarTitle">
               <i class="fa-solid fa-bars-staggered"></i>
             </button>
 
             <div class="in-doc-search-wrap">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <input type="search" id="mcc-in-doc-search" class="in-doc-search-input" placeholder="Tìm trong bài…" aria-label="Tìm trong trang hiện tại">
+              <input type="search" id="mcc-in-doc-search" class="in-doc-search-input" placeholder="Find in page..." aria-label="Find in current page" data-i18n-placeholder="inDocPlaceholder" data-i18n-aria="inDocAria">
               <span class="match-count" id="mcc-match-count"></span>
             </div>
 
-            <button type="button" class="tool-btn" id="btn-font-smaller" title="Giảm cỡ chữ">A-</button>
-            <button type="button" class="tool-btn" id="btn-font-larger" title="Tăng cỡ chữ">A+</button>
-            <button type="button" class="tool-btn" id="btn-copy-raw" title="Sao chép mã nguồn Markdown">
+            <button type="button" class="tool-btn" id="btn-font-smaller" title="Decrease font size" data-i18n-title="fontSmallerTitle">A-</button>
+            <button type="button" class="tool-btn" id="btn-font-larger" title="Increase font size" data-i18n-title="fontLargerTitle">A+</button>
+            <button type="button" class="tool-btn" id="btn-copy-raw" title="Copy Markdown source" data-i18n-title="copyRawTitle">
               <i class="fa-regular fa-copy"></i>
-              <span class="tool-label">Sao chép Markdown</span>
+              <span class="tool-label" data-i18n="copyRawLabel">Copy Markdown</span>
             </button>
-            <button type="button" class="tool-btn" id="btn-print-doc" title="In trang">
+            <button type="button" class="tool-btn" id="btn-print-doc" title="Print page" data-i18n-title="printTitle">
               <i class="fa-solid fa-print"></i>
-              <span class="tool-label">In trang</span>
+              <span class="tool-label" data-i18n="printLabel">Print</span>
             </button>
-            <button type="button" class="tool-btn desktop-only" id="btn-toggle-toc" title="Ẩn hoặc hiện mục lục">
+            <button type="button" class="tool-btn desktop-only" id="btn-toggle-toc" title="Toggle table of contents" data-i18n-title="toggleTocTitle">
               <i class="fa-solid fa-table-list"></i>
             </button>
           </div>
@@ -286,25 +294,25 @@
 
         <header class="article-header">
           <div class="article-meta-top">
-            <span class="cat-indicator" id="mcc-article-cat" data-group="overview">Tổng quan</span>
-            <span class="meta-text" id="mcc-article-readtime">2 phút đọc</span>
-            <span class="meta-text" id="mcc-article-words">0 từ</span>
+            <span class="cat-indicator" id="mcc-article-cat" data-group="overview">Overview</span>
+            <span class="meta-text" id="mcc-article-readtime">2 min read</span>
+            <span class="meta-text" id="mcc-article-words">0 words</span>
           </div>
-          <h1 class="article-title" id="mcc-article-title">Đang tải trang Wiki…</h1>
+          <h1 class="article-title" id="mcc-article-title">Loading wiki page...</h1>
         </header>
 
         <div class="article-body" id="mcc-content">
-          <p class="loading-state">Đang tải nội dung…</p>
+          <p class="loading-state" data-i18n="loading">Loading content...</p>
         </div>
 
-        <footer class="article-prev-next" id="mcc-prev-next" aria-label="Điều hướng trang kế tiếp"></footer>
+        <footer class="article-prev-next" id="mcc-prev-next" aria-label="Previous and next page" data-i18n-aria="prevNextAria"></footer>
       </article>
 
       <!-- Right Table of Contents -->
-      <aside class="mcc-toc" id="mcc-toc-sidebar" aria-label="Mục lục trên trang này">
+      <aside class="mcc-toc" id="mcc-toc-sidebar" aria-label="On this page" data-i18n-aria="tocTitle">
         <div class="toc-head">
-          <span class="toc-title">Trên trang này</span>
-          <button type="button" class="icon-btn mobile-only" id="btn-close-toc" aria-label="Đóng mục lục">
+          <span class="toc-title" data-i18n="tocTitle">On this page</span>
+          <button type="button" class="icon-btn mobile-only" id="btn-close-toc" aria-label="Close table of contents" data-i18n-aria="closeTocAria">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
@@ -315,25 +323,25 @@
   </main>
 
   <!-- Global Disclaimer Footer -->
-  <footer class="mcc-global-footer" id="mcc-global-footer" aria-label="Thông tin bản quyền và miễn trừ trách nhiệm">
+  <footer class="mcc-global-footer" id="mcc-global-footer" aria-label="Copyright and disclaimer" data-i18n-aria="footerAria">
     <div class="mcc-global-footer-inner">
       <div class="mcc-disclaimer">
-        <p>The MCW '26: MC Championship là sự kiện cộng đồng phi thương mại (fan-made), lấy cảm hứng từ MC Championship của Noxcrew và không có liên kết hay được bảo trợ chính thức bởi Noxcrew.</p>
+        <p data-i18n="footerDisclaimer">The MCW '26: MC Championship is a non-commercial fan-made community event inspired by Noxcrew's MC Championship and is not affiliated with or endorsed by Noxcrew.</p>
         <p class="mcc-disclaimer-en">NOT AN OFFICIAL MINECRAFT EVENT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
       </div>
       <div class="mcc-footer-links">
-        <button type="button" class="home-text-link" data-open-doc="01-tong-quan/gioi-thieu.md">Giới thiệu giải đấu</button>
-        <button type="button" class="home-text-link" data-open-doc="01-tong-quan/ban-quyen-va-ghi-nhan.md">Bản quyền &amp; Ghi nhận nguồn</button>
+        <button type="button" class="home-text-link" data-open-doc="01-overview/overview.md" data-i18n="footerOverviewLink">Event overview</button>
+        <button type="button" class="home-text-link" data-open-doc="01-overview/credits-and-legal.md" data-i18n="footerCreditsLink">Credits &amp; Legal</button>
         <a href="../index.html" class="home-text-link">mahiru7229</a>
       </div>
     </div>
   </footer>
 
   <!-- Image Lightbox Modal -->
-  <div class="mcc-lightbox" id="mcc-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+  <div class="mcc-lightbox" id="mcc-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" data-i18n-aria="lightboxAria" hidden>
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <figure class="lightbox-figure">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview" data-i18n-aria="lightboxCloseAria">
         <i class="fa-solid fa-xmark"></i>
       </button>
       <img id="lightbox-img" src="" alt="">

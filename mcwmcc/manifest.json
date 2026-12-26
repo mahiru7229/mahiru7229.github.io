@@ -1,204 +1,413 @@
 {
   "name": "The MCW '26 Wiki",
-  "basePath": "./docs",
-  "generatedAt": "2026-12-25",
-  "categories": [
-    {
-      "id": "01-tong-quan",
-      "name": "Tổng quan",
-      "group": "overview",
-      "items": [
+  "defaultLang": "en",
+  "generatedAt": "2026-12-26",
+  "languages": {
+    "en": {
+      "label": "English",
+      "basePath": "./docs/en",
+      "categories": [
         {
-          "id": "01-tong-quan/gioi-thieu.md",
-          "title": "The MCW '26: MC Championship",
-          "path": "01-tong-quan/gioi-thieu.md",
-          "order": 1,
-          "readTime": 6,
-          "wordCount": 1005,
-          "description": "Tổng quan giải đấu The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tra cứu nhanh 13 minigame."
+          "id": "01-overview",
+          "name": "Overview",
+          "group": "overview",
+          "items": [
+            {
+              "id": "01-overview/overview.md",
+              "title": "The MCW '26: MC Championship",
+              "path": "01-overview/overview.md",
+              "order": 1,
+              "readTime": 4,
+              "wordCount": 633,
+              "description": "Official gameplay reference overview for The MCW '26: MC Championship, standard 8-game flow, and quick summary table of all 13 minigames."
+            },
+            {
+              "id": "01-overview/teams-and-roles.md",
+              "title": "10 Teams, Roles & Replay",
+              "path": "01-overview/teams-and-roles.md",
+              "order": 2,
+              "readTime": 3,
+              "wordCount": 471,
+              "description": "Official list of 10 competing teams, Player/Spectator/Observer roles, Ghost mode, Observer HUD, and MCCReplay v1.0.0."
+            },
+            {
+              "id": "01-overview/decision-dome.md",
+              "title": "Decision Dome & Power-ups",
+              "path": "01-overview/decision-dome.md",
+              "order": 3,
+              "readTime": 3,
+              "wordCount": 427,
+              "description": "Decision Dome 30-second voting rules, dynamic 2-12 sector floor, Voting Egg, 5 Power-ups, and end-of-vote procedure."
+            },
+            {
+              "id": "01-overview/scoring-and-rules.md",
+              "title": "Scoring, General Rules & Reconnect",
+              "path": "01-overview/scoring-and-rules.md",
+              "order": 4,
+              "readTime": 5,
+              "wordCount": 961,
+              "description": "Coin Multiplier table, Global Border Standard, match fairness rules, Christmas Lobby & music, Server Resource Pack, and Reconnect policies."
+            },
+            {
+              "id": "01-overview/credits-and-legal.md",
+              "title": "Credits & Legal",
+              "path": "01-overview/credits-and-legal.md",
+              "order": 5,
+              "readTime": 2,
+              "wordCount": 329,
+              "description": "Non-commercial fan-made statement, Noxcrew/MCC attribution, Mojang/Microsoft disclaimer, and community resource credits."
+            }
+          ]
         },
         {
-          "id": "01-tong-quan/doi-thi-dau.md",
-          "title": "10 Đội thi đấu & Vai trò",
-          "path": "01-tong-quan/doi-thi-dau.md",
-          "order": 2,
-          "readTime": 4,
-          "wordCount": 685,
-          "description": "Danh sách 10 đội thi đấu chính thức của The MCW '26 cùng mô tả ba vai trò Player, Spectator và Observer."
+          "id": "02-pvp",
+          "name": "PvP",
+          "group": "pvp",
+          "items": [
+            {
+              "id": "02-pvp/battle-box.md",
+              "title": "Battle Box",
+              "path": "02-pvp/battle-box.md",
+              "order": 1,
+              "readTime": 5,
+              "wordCount": 960,
+              "description": "9/9 wool capture rules, 12s hidden-map Bonus Kit selection, map-variant Sparks/Orbs, Wool Clutch, Split-Pedestal Mid Pads, and scoring."
+            },
+            {
+              "id": "02-pvp/sky-battle.md",
+              "title": "Sky Battle",
+              "path": "02-pvp/sky-battle.md",
+              "order": 2,
+              "readTime": 5,
+              "wordCount": 802,
+              "description": "3 rotating maps (Medieval, Candy Land, Mesa), Solo vs Team, 4-tier chests, mobile Creeper bomb, TNT Jump, dual border, and scoring."
+            },
+            {
+              "id": "02-pvp/survival-games.md",
+              "title": "Survival Games",
+              "path": "02-pvp/survival-games.md",
+              "order": 3,
+              "readTime": 2,
+              "wordCount": 306,
+              "description": "Battle Royale PvP rules, 12s Grace Period, 75s Airdrop with 4s capture, Global Border Standard, and scoring."
+            },
+            {
+              "id": "02-pvp/meltdown.md",
+              "title": "Meltdown",
+              "path": "02-pvp/meltdown.md",
+              "order": 4,
+              "readTime": 2,
+              "wordCount": 304,
+              "description": "3x3 closed-room bow-freeze PvP, 30s freeze, Heater active/cooldown cycle, dual elimination condition, melting waves, and scoring."
+            }
+          ]
         },
         {
-          "id": "01-tong-quan/decision-dome.md",
-          "title": "Decision Dome & Power-ups",
-          "path": "01-tong-quan/decision-dome.md",
-          "order": 3,
-          "readTime": 4,
-          "wordCount": 611,
-          "description": "Cơ chế bỏ phiếu Decision Dome 30 giây, sàn bầu chọn động 2–12 ô và tác dụng chi tiết của 5 Power-up từ Game 2 trở đi."
+          "id": "03-team",
+          "name": "Team",
+          "group": "team",
+          "items": [
+            {
+              "id": "03-team/sands-of-time.md",
+              "title": "Sands of Time",
+              "path": "03-team/sands-of-time.md",
+              "order": 1,
+              "readTime": 5,
+              "wordCount": 864,
+              "description": "Instanced MCC 31 team dungeon, independent hourglass (180s cap / 600s max), 99 Sand, 24 Rusty Keys, Spawner Hybrid, and Combat Room Lockdown."
+            },
+            {
+              "id": "03-team/grid-runners.md",
+              "title": "Grid Runners",
+              "path": "03-team/grid-runners.md",
+              "order": 2,
+              "readTime": 3,
+              "wordCount": 459,
+              "description": "Unbreakable loadout, 6 sequential team challenge rooms, team-split scoring, and notes for Grid Runners."
+            }
+          ]
         },
         {
-          "id": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
-          "title": "Hệ số xu, Luật công bằng & Reconnect",
-          "path": "01-tong-quan/he-so-xu-va-luat-thi-dau.md",
-          "order": 4,
-          "readTime": 7,
-          "wordCount": 1362,
-          "description": "Bảng Coin Multiplier cho 8 ván đấu, chuẩn vòng bo toàn giải (Global Border Standard), quy tắc công bằng và 3 chính sách Reconnect."
+          "id": "04-movement",
+          "name": "Movement",
+          "group": "movement",
+          "items": [
+            {
+              "id": "04-movement/ace-race.md",
+              "title": "Ace Race",
+              "path": "04-movement/ace-race.md",
+              "order": 1,
+              "readTime": 3,
+              "wordCount": 550,
+              "description": "3-lap time trial on Clouds (300s + 60s Grace), Auto-Pilot vs Free Jump Pads, Elytra rules, persistent Trident, and Scale-Aware scoring."
+            },
+            {
+              "id": "04-movement/tgttosawaf.md",
+              "title": "TGTTOSAWAF",
+              "path": "04-movement/tgttosawaf.md",
+              "order": 2,
+              "readTime": 4,
+              "wordCount": 621,
+              "description": "6 random stages from 9 maps, 8 Modifiers (60%), Time Skip 45s/30s/20s, Karma, and Scale-Aware scoring with Team Completion Bonus."
+            },
+            {
+              "id": "04-movement/hole-in-the-wall.md",
+              "title": "Hole in the Wall",
+              "path": "04-movement/hole-in-the-wall.md",
+              "order": 3,
+              "readTime": 4,
+              "wordCount": 784,
+              "description": "3 rotating maps (Classic, Beach, Medieval), 15 Wall Types, 4 difficulty tiers, 15 Traps & Tricks, Shift Crawl, Shift + Space 1-block jump, and scoring."
+            },
+            {
+              "id": "04-movement/parkour-tag.md",
+              "title": "Parkour Tag",
+              "path": "04-movement/parkour-tag.md",
+              "order": 4,
+              "readTime": 4,
+              "wordCount": 603,
+              "description": "Multi-Cycle Round-Robin chase, 1v1 alternation, Hunter Reach 1.75 & 8s initial lock, 3 Runner skills (Boost/Dash/Smoke), and scoring."
+            },
+            {
+              "id": "04-movement/parkour-warrior.md",
+              "title": "Parkour Warrior",
+              "path": "04-movement/parkour-warrior.md",
+              "order": 5,
+              "readTime": 2,
+              "wordCount": 244,
+              "description": "15 main stages (+10 coins each), 3 Bonus Medals (+30/+45/+60), 60s Grace Timer, and team multiplier capped at 2.00x."
+            },
+            {
+              "id": "04-movement/rocket-spleef-rush.md",
+              "title": "Rocket Spleef Rush",
+              "path": "04-movement/rocket-spleef-rush.md",
+              "order": 6,
+              "readTime": 4,
+              "wordCount": 651,
+              "description": "3 dynamic island maps (Classic, Journey, Temple), Elytra Stamina, Rocket Launcher 0.95s (+25% Direct Hit), Final Rush 30s, and Y-height tie-break."
+            }
+          ]
         },
         {
-          "id": "01-tong-quan/ban-quyen-va-ghi-nhan.md",
-          "title": "Bản quyền & Ghi nhận nguồn",
-          "path": "01-tong-quan/ban-quyen-va-ghi-nhan.md",
-          "order": 5,
-          "readTime": 3,
-          "wordCount": 501,
-          "description": "Tuyên bố phi thương mại (fan-made), ghi nhận bản quyền Noxcrew/MCC, Mojang Studios/Microsoft và nguồn tài nguyên cộng đồng."
+          "id": "05-finale",
+          "name": "Finale",
+          "group": "finale",
+          "items": [
+            {
+              "id": "05-finale/dodgebolt.md",
+              "title": "Dodgebolt",
+              "path": "05-finale/dodgebolt.md",
+              "order": 1,
+              "readTime": 2,
+              "wordCount": 399,
+              "description": "1-hit KO Dodgebolt Finale, BO5 default, rotating arrow grant, 2s bow lock, no Shot Clock, 30s/23s floor shrink, Double-KO, and 0 coins."
+            }
+          ]
         }
       ]
     },
-    {
-      "id": "02-pvp",
-      "name": "PvP",
-      "group": "pvp",
-      "items": [
+    "vi": {
+      "label": "Tiếng Việt",
+      "basePath": "./docs/vi",
+      "categories": [
         {
-          "id": "02-pvp/battle-box.md",
-          "title": "Battle Box",
-          "path": "02-pvp/battle-box.md",
-          "order": 1,
-          "readTime": 7,
-          "wordCount": 1291,
-          "description": "Luật thắng 9/9 len, 12s chọn Bonus Kit ẩn bản đồ, hệ thống Sparks/Orbs biến đổi theo 3 map, Wool Clutch và Split-Pedestal Mid Pads."
+          "id": "01-overview",
+          "name": "Tổng quan",
+          "group": "overview",
+          "items": [
+            {
+              "id": "01-overview/overview.md",
+              "title": "The MCW '26: MC Championship",
+              "path": "01-overview/overview.md",
+              "order": 1,
+              "readTime": 4,
+              "wordCount": 705,
+              "description": "Tổng quan tài liệu gameplay chính thức The MCW '26: MC Championship, luồng thi đấu chuẩn 8 minigame và bảng tóm tắt 13 minigame."
+            },
+            {
+              "id": "01-overview/teams-and-roles.md",
+              "title": "10 Đội thi đấu, Vai trò & Replay",
+              "path": "01-overview/teams-and-roles.md",
+              "order": 2,
+              "readTime": 3,
+              "wordCount": 597,
+              "description": "Danh sách 10 đội thi đấu chính thức, vai trò Player/Spectator/Observer, chế độ Ghost, Observer HUD và MCCReplay v1.0.0."
+            },
+            {
+              "id": "01-overview/decision-dome.md",
+              "title": "Decision Dome & Power-ups",
+              "path": "01-overview/decision-dome.md",
+              "order": 3,
+              "readTime": 3,
+              "wordCount": 592,
+              "description": "Cơ chế bỏ phiếu Decision Dome 30 giây, sàn bầu chọn động 2-12 ô, Voting Egg, 5 Power-ups và tổng kết."
+            },
+            {
+              "id": "01-overview/scoring-and-rules.md",
+              "title": "Hệ số xu, Quy tắc chung & Reconnect",
+              "path": "01-overview/scoring-and-rules.md",
+              "order": 4,
+              "readTime": 7,
+              "wordCount": 1226,
+              "description": "Bảng hệ số xu, Global Border Standard, quy tắc công bằng, Lobby Giáng Sinh & nhạc nền, Server Resource Pack và chính sách Reconnect."
+            },
+            {
+              "id": "01-overview/credits-and-legal.md",
+              "title": "Bản quyền & Ghi nhận nguồn",
+              "path": "01-overview/credits-and-legal.md",
+              "order": 5,
+              "readTime": 3,
+              "wordCount": 453,
+              "description": "Tuyên bố phi thương mại (fan-made), ghi nhận bản quyền Noxcrew/MCC, Mojang/Microsoft và nguồn tài nguyên cộng đồng."
+            }
+          ]
         },
         {
-          "id": "02-pvp/sky-battle.md",
-          "title": "Sky Battle",
-          "path": "02-pvp/sky-battle.md",
-          "order": 2,
-          "readTime": 6,
-          "wordCount": 1157,
-          "description": "3 bản đồ (Medieval, Candy Land, Mesa), chế độ Solo vs Team, rương 4 tầng, Creeper bom di động, TNT Jump và vòng bo kép 0m."
+          "id": "02-pvp",
+          "name": "PvP",
+          "group": "pvp",
+          "items": [
+            {
+              "id": "02-pvp/battle-box.md",
+              "title": "Battle Box",
+              "path": "02-pvp/battle-box.md",
+              "order": 1,
+              "readTime": 6,
+              "wordCount": 1160,
+              "description": "Luật thắng 9/9 len, 12s chọn Bonus Kit ẩn bản đồ, Sparks/Orbs biến đổi theo 3 map, Wool Clutch, Split-Pedestal Mid Pads và tính điểm."
+            },
+            {
+              "id": "02-pvp/sky-battle.md",
+              "title": "Sky Battle",
+              "path": "02-pvp/sky-battle.md",
+              "order": 2,
+              "readTime": 6,
+              "wordCount": 1076,
+              "description": "3 bản đồ xoay vòng (Medieval, Candy Land, Mesa), Solo vs Team, rương 4 tầng, Creeper bom di động, TNT Jump, bo kép 0m và tính điểm."
+            },
+            {
+              "id": "02-pvp/survival-games.md",
+              "title": "Survival Games",
+              "path": "02-pvp/survival-games.md",
+              "order": 3,
+              "readTime": 3,
+              "wordCount": 425,
+              "description": "Luật Battle Royale PvP, Grace Period 12s, Airdrop mỗi 75s (chiếm giữ 4s), Global Border Standard và tính điểm."
+            },
+            {
+              "id": "02-pvp/meltdown.md",
+              "title": "Meltdown",
+              "path": "02-pvp/meltdown.md",
+              "order": 4,
+              "readTime": 3,
+              "wordCount": 402,
+              "description": "Luật bắn cung đóng băng 30s trên lưới 3x3 phòng kín, chu kỳ Heater 20s/20s, điều kiện loại kép, sóng tan chảy và tính điểm."
+            }
+          ]
         },
         {
-          "id": "02-pvp/survival-games.md",
-          "title": "Survival Games",
-          "path": "02-pvp/survival-games.md",
-          "order": 3,
-          "readTime": 4,
-          "wordCount": 656,
-          "description": "Luật chơi Battle Royale, Grace Period 12 giây, Airdrop mỗi 75 giây (chiếm giữ 4 giây), Global Border Standard và bảng tính điểm Survival Games."
+          "id": "03-team",
+          "name": "Team",
+          "group": "team",
+          "items": [
+            {
+              "id": "03-team/sands-of-time.md",
+              "title": "Sands of Time",
+              "path": "03-team/sands-of-time.md",
+              "order": 1,
+              "readTime": 6,
+              "wordCount": 1150,
+              "description": "Hầm ngục MCC 31 riêng từng đội, đồng hồ độc lập (trần 180s / 600s), 99 Sand, 24 Rusty Keys, Spawner Hybrid và Combat Room Lockdown."
+            },
+            {
+              "id": "03-team/grid-runners.md",
+              "title": "Grid Runners",
+              "path": "03-team/grid-runners.md",
+              "order": 2,
+              "readTime": 3,
+              "wordCount": 578,
+              "description": "Trang bị Unbreakable, chi tiết 6 phòng thử thách phối hợp, bảng tính điểm chia đều đội và lưu ý của Grid Runners."
+            }
+          ]
         },
         {
-          "id": "02-pvp/meltdown.md",
-          "title": "Meltdown",
-          "path": "02-pvp/meltdown.md",
-          "order": 4,
-          "readTime": 4,
-          "wordCount": 786,
-          "description": "Luật bắn cung đóng băng 30 giây trên lưới 3×3 phòng kín, cơ chế Heater (hồi chiêu 20s), điều kiện loại kép và bo 0m tại Phòng Trung Tâm."
-        }
-      ]
-    },
-    {
-      "id": "03-team",
-      "name": "Team",
-      "group": "team",
-      "items": [
-        {
-          "id": "03-team/sands-of-time.md",
-          "title": "Sands of Time",
-          "path": "03-team/sands-of-time.md",
-          "order": 1,
-          "readTime": 7,
-          "wordCount": 1303,
-          "description": "Hầm ngục riêng từng đội theo sơ đồ MCC 31, đồng hồ độc lập (trần 180s, tối đa 600s), 99 Sand, 24 Rusty Keys, Spawner gỡ bằng Torch và Combat Room Lockdown."
+          "id": "04-movement",
+          "name": "Movement",
+          "group": "movement",
+          "items": [
+            {
+              "id": "04-movement/ace-race.md",
+              "title": "Ace Race",
+              "path": "04-movement/ace-race.md",
+              "order": 1,
+              "readTime": 4,
+              "wordCount": 763,
+              "description": "Đua 3 vòng trên Clouds (300s + 60s Grace), Jump Pads Auto-Pilot & nhảy tự do, Elytra, Trident giữ túi đồ và tính điểm Scale-Aware."
+            },
+            {
+              "id": "04-movement/tgttosawaf.md",
+              "title": "TGTTOSAWAF",
+              "path": "04-movement/tgttosawaf.md",
+              "order": 2,
+              "readTime": 5,
+              "wordCount": 836,
+              "description": "6 chặng từ 9 bản đồ, 8 Modifiers (60%), Time Skip 45s/30s/20s, Karma và bảng tính điểm Scale-Aware kèm Team Completion Bonus."
+            },
+            {
+              "id": "04-movement/hole-in-the-wall.md",
+              "title": "Hole in the Wall",
+              "path": "04-movement/hole-in-the-wall.md",
+              "order": 3,
+              "readTime": 5,
+              "wordCount": 989,
+              "description": "3 bản đồ (Classic, Beach, Medieval), 15 loại tường, 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl, Shift + Space nhảy 1 block và tính điểm."
+            },
+            {
+              "id": "04-movement/parkour-tag.md",
+              "title": "Parkour Tag",
+              "path": "04-movement/parkour-tag.md",
+              "order": 4,
+              "readTime": 4,
+              "wordCount": 750,
+              "description": "Rượt đuổi Multi-Cycle Round-Robin, luân phiên 1v1 chuẩn, Hunter Reach 1.75 & khóa đầu vòng 8s, 3 kỹ năng Runner (Boost/Dash/Smoke) và tính điểm."
+            },
+            {
+              "id": "04-movement/parkour-warrior.md",
+              "title": "Parkour Warrior",
+              "path": "04-movement/parkour-warrior.md",
+              "order": 5,
+              "readTime": 2,
+              "wordCount": 333,
+              "description": "15 chặng chính (+10 xu/chặng), 3 Bonus Medals (+30/+45/+60), Grace Timer 60s và hệ số nhân đội trần 2.00x."
+            },
+            {
+              "id": "04-movement/rocket-spleef-rush.md",
+              "title": "Rocket Spleef Rush",
+              "path": "04-movement/rocket-spleef-rush.md",
+              "order": 6,
+              "readTime": 5,
+              "wordCount": 870,
+              "description": "3 bản đồ đảo động (Classic, Journey, Temple), Elytra Stamina, Rocket Launcher 0.95s (+25% Direct Hit), Final Rush 30s và tie-break độ cao."
+            }
+          ]
         },
         {
-          "id": "03-team/grid-runners.md",
-          "title": "Grid Runners",
-          "path": "03-team/grid-runners.md",
-          "order": 2,
-          "readTime": 4,
-          "wordCount": 677,
-          "description": "Trang bị Unbreakable, nhiệm vụ chi tiết 6 phòng thử thách phối hợp và bảng tính điểm chia đều đội của Grid Runners."
-        }
-      ]
-    },
-    {
-      "id": "04-movement",
-      "name": "Movement",
-      "group": "movement",
-      "items": [
-        {
-          "id": "04-movement/ace-race.md",
-          "title": "Ace Race",
-          "path": "04-movement/ace-race.md",
-          "order": 1,
-          "readTime": 4,
-          "wordCount": 767,
-          "description": "Luật đua 3 Laps trên map Clouds (300s + 60s Grace), Jump Pads Auto-Pilot & nhảy tự do, Timing Tower 4 màu Sector và bảng tính điểm Scale-Aware."
-        },
-        {
-          "id": "04-movement/tgttosawaf.md",
-          "title": "TGTTOSAWAF",
-          "path": "04-movement/tgttosawaf.md",
-          "order": 2,
-          "readTime": 6,
-          "wordCount": 1141,
-          "description": "6 chặng bốc từ 9 bản đồ, 8 Modifiers (60%), Time Skip 45s/30s/20s, hệ thống Karma và bảng tính điểm Scale-Aware."
-        },
-        {
-          "id": "04-movement/hole-in-the-wall.md",
-          "title": "Hole in the Wall",
-          "path": "04-movement/hole-in-the-wall.md",
-          "order": 3,
-          "readTime": 6,
-          "wordCount": 1128,
-          "description": "3 bản đồ (Classic, Beach, Medieval), 15 loại tường (Wall Types), 4 cấp độ khó, 15 Traps & Tricks, Shift Crawl, Shift + Space nhảy thấp 1 block và điểm Scale-Aware."
-        },
-        {
-          "id": "04-movement/parkour-tag.md",
-          "title": "Parkour Tag",
-          "path": "04-movement/parkour-tag.md",
-          "order": 4,
-          "readTime": 6,
-          "wordCount": 1020,
-          "description": "Luật rượt đuổi Hunter vs Runners, lịch Multi-Cycle Round-Robin, tầm đánh Reach 1.75 block, bộ 3 kỹ năng Runner (Boost/Dash/Smoke), luân phiên 1v1 chuẩn và bảng tính điểm Parkour Tag."
-        },
-        {
-          "id": "04-movement/parkour-warrior.md",
-          "title": "Parkour Warrior",
-          "path": "04-movement/parkour-warrior.md",
-          "order": 5,
-          "readTime": 3,
-          "wordCount": 493,
-          "description": "Lộ trình 15 chặng chính (+10 xu/chặng), 3 Bonus Medals (+30/+45/+60), Grace Timer 60 giây và hệ số nhân đội trần 2.00x."
-        },
-        {
-          "id": "04-movement/rocket-spleef-rush.md",
-          "title": "Rocket Spleef Rush",
-          "path": "04-movement/rocket-spleef-rush.md",
-          "order": 6,
-          "readTime": 5,
-          "wordCount": 859,
-          "description": "3 bản đồ đảo động (Classic, Journey, Temple), Elytra Stamina, Rocket Launcher 0.95s (Direct Hit +25%), Final Rush 30s cuối và xếp hạng độ cao Y."
-        }
-      ]
-    },
-    {
-      "id": "05-finale",
-      "name": "Finale",
-      "group": "finale",
-      "items": [
-        {
-          "id": "05-finale/dodgebolt.md",
-          "title": "Dodgebolt",
-          "path": "05-finale/dodgebolt.md",
-          "order": 1,
-          "readTime": 4,
-          "wordCount": 742,
-          "description": "Luật Chung kết Dodgebolt 1-hit KO, phát mũi tên xoay vòng, không giới hạn thời gian giữ tên, thu sàn 30s/23s, Double-KO và 0 xu thưởng."
+          "id": "05-finale",
+          "name": "Finale",
+          "group": "finale",
+          "items": [
+            {
+              "id": "05-finale/dodgebolt.md",
+              "title": "Dodgebolt",
+              "path": "05-finale/dodgebolt.md",
+              "order": 1,
+              "readTime": 3,
+              "wordCount": 554,
+              "description": "Chung kết Dodgebolt 1-hit KO, mặc định BO5, phát mũi tên xoay vòng, khóa bắn 2s, không Shot Clock, thu sàn 30s/23s, Double-KO và 0 xu thưởng."
+            }
+          ]
         }
       ]
     }
-  ]
+  }
 }

@@ -8,7 +8,7 @@
 ![Đấu trường Canal Bridges trong Battle Box](./media/battle-box-canal-bridges.png)
 ```
 
-*(Có thể dùng đường dẫn tương đối từ bài viết `../../media/ten-anh.png` hoặc `./media/ten-anh.png` — trình đọc tự động chuyển đúng đường dẫn.)*
+*(Có thể dùng đường dẫn tương đối từ bài viết `../../media/ten-anh.png` hoặc `./media/ten-anh.png` - trình đọc tự động chuyển đúng đường dẫn.)*
 
 ## Chèn video cục bộ (`.mp4` / `.webm` / `.ogg`)
 

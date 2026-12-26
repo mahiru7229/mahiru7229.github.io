@@ -1,7 +1,7 @@
 """
-Tự động quét thư mục `mcwmcc/docs/` và tạo tệp `mcwmcc/manifest.json`.
-Chạy độc lập: `python mcwmcc/generate-manifest.py`
-Hoặc tự động chạy kèm `python generate-wiki-manifest.py` khi deploy Cloudflare Pages.
+Automatically scans `mcwmcc/docs/en/` and `mcwmcc/docs/vi/` and writes `mcwmcc/manifest.json`.
+Standalone: `python mcwmcc/generate-manifest.py`
+Also invoked automatically by `generate-wiki-manifest.py` during Cloudflare Pages builds.
 """
 
 from datetime import date
@@ -12,17 +12,32 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
 MANIFEST_FILE = BASE_DIR / "manifest.json"
+DEFAULT_LANG = "en"
+
+LANGUAGE_LABELS = {
+    "en": "English",
+    "vi": "Tiếng Việt",
+}
 
 CATEGORY_TITLES = {
-    "01-tong-quan": "Tổng quan",
-    "02-pvp": "PvP",
-    "03-team": "Team",
-    "04-movement": "Movement",
-    "05-finale": "Finale",
+    "en": {
+        "01-overview": "Overview",
+        "02-pvp": "PvP",
+        "03-team": "Team",
+        "04-movement": "Movement",
+        "05-finale": "Finale",
+    },
+    "vi": {
+        "01-overview": "Tổng quan",
+        "02-pvp": "PvP",
+        "03-team": "Team",
+        "04-movement": "Movement",
+        "05-finale": "Finale",
+    },
 }
 
 CATEGORY_GROUPS = {
-    "01-tong-quan": "overview",
+    "01-overview": "overview",
     "02-pvp": "pvp",
     "03-team": "team",
     "04-movement": "movement",
@@ -62,16 +77,18 @@ def parse_frontmatter(file_path: Path) -> dict:
     return meta
 
 
-def build_manifest():
+def scan_language(lang: str) -> list:
+    lang_dir = DOCS_DIR / lang
     categories = []
-    if not DOCS_DIR.exists():
-        return
+    if not lang_dir.exists():
+        return categories
 
-    subdirs = sorted([d for d in DOCS_DIR.iterdir() if d.is_dir() and not d.name.startswith(".")])
+    title_map = CATEGORY_TITLES.get(lang, {})
+    subdirs = sorted([d for d in lang_dir.iterdir() if d.is_dir() and not d.name.startswith(".")])
 
     for d in subdirs:
         dir_name = d.name
-        pretty_name = CATEGORY_TITLES.get(dir_name)
+        pretty_name = title_map.get(dir_name)
         if not pretty_name:
             stripped = re.sub(r"^\d+[-_\s]+", "", dir_name)
             pretty_name = (stripped or dir_name).replace("-", " ").replace("_", " ").strip().capitalize()
@@ -85,7 +102,7 @@ def build_manifest():
         for f in md_files:
             meta = parse_frontmatter(f)
             rel_path = f"{dir_name}/{f.name}".replace("\\", "/")
-            group_key = meta.get("group", group_key)
+            item_group = meta.get("group", group_key)
             try:
                 order = int(meta.get("order", 99))
             except ValueError:
@@ -99,6 +116,7 @@ def build_manifest():
                 "wordCount": meta.get("wordCount", 250),
                 "description": meta.get("description", ""),
             })
+            group_key = item_group
 
         items.sort(key=lambda x: (x["order"], x["title"]))
         categories.append({
@@ -108,16 +126,33 @@ def build_manifest():
             "items": items,
         })
 
+    return categories
+
+
+def build_manifest():
+    languages = {}
+    for lang in ("en", "vi"):
+        cats = scan_language(lang)
+        if cats:
+            languages[lang] = {
+                "label": LANGUAGE_LABELS.get(lang, lang),
+                "basePath": f"./docs/{lang}",
+                "categories": cats,
+            }
+
     manifest = {
         "name": "The MCW '26 Wiki",
-        "basePath": "./docs",
+        "defaultLang": DEFAULT_LANG,
         "generatedAt": date.today().isoformat(),
-        "categories": categories,
+        "languages": languages,
     }
 
     MANIFEST_FILE.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    total_docs = sum(len(c["items"]) for c in categories)
-    print(f"MCWMCC manifest created successfully: {len(categories)} categories, {total_docs} documents.")
+    summary = ", ".join(
+        f"{lang}: {len(info['categories'])} categories/{sum(len(c['items']) for c in info['categories'])} docs"
+        for lang, info in languages.items()
+    )
+    print(f"MCWMCC manifest created successfully ({summary}).")
 
 
 if __name__ == "__main__":

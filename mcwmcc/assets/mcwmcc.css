@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE MCW '26: MC CHAMPIONSHIP — GAMEPLAY WIKI STYLESHEET
+   THE MCW '26: MC CHAMPIONSHIP - GAMEPLAY WIKI STYLESHEET
    Subtle Minecraft Deepslate & Emerald/Gold Wiki aesthetic
    ========================================================================== */
 
@@ -262,6 +262,48 @@ html.theme-switching *::after {
 .mcc-home-link:hover {
   background-color: var(--bg-elevated);
   border-color: var(--border-strong);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--bg-canvas);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  height: 28px;
+  min-width: 30px;
+  padding: 0 7px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink-primary);
+  background-color: var(--bg-elevated);
+}
+
+.lang-btn.active {
+  background-color: var(--accent);
+  color: #0B120E;
+}
+
+html[data-color-scheme="light"] .lang-btn.active {
+  color: #FFFFFF;
 }
 
 /* ==========================================================================
@@ -1812,12 +1854,22 @@ html[data-color-scheme="light"] .team-swatch {
 }
 
 @media (max-width: 480px) {
-  .mcc-brand-text { font-size: 0.92rem; }
-  .mcc-home-link { padding: 0 9px; font-size: 0.8rem; }
+  .mcc-header-inner { padding: 0 10px; gap: 8px; }
+  .mcc-header-actions { gap: 6px; }
+  .mcc-brand { gap: 6px; }
+  .mcc-brand-text { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; }
+  .lang-switch { height: 32px; }
+  .lang-btn { height: 26px; min-width: 26px; padding: 0 5px; font-size: 0.72rem; }
+  .icon-btn { width: 32px; height: 32px; }
+  .mcc-home-link { height: 32px; padding: 0 7px; font-size: 0.74rem; }
   .reader-tools { width: 100%; }
   .in-doc-search-wrap { flex: 1 1 150px; min-width: 140px; }
   .in-doc-search-input { width: 100%; padding: 0 6px 0 24px; font-size: 0.78rem; }
   .lightbox-close { top: 8px; right: 8px; }
+}
+
+@media (max-width: 375px) {
+  .mcc-home-link { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,15 +1,18 @@
 /**
- * The MCW '26: MC Championship — Standalone Gameplay Wiki Engine
- * Đọc tài liệu từ ./manifest.json & ./docs/, hỗ trợ ảnh (Lightbox), video cục bộ, YouTube embed và Mermaid.
+ * The MCW '26: MC Championship - Standalone Bilingual Gameplay Wiki Engine
+ * Loads ./manifest.json and ./docs/{en|vi}/, supports EN default + ?lang=vi, Lightbox, video, and Mermaid.
  */
 
 class McwMccWiki {
   constructor() {
     this.manifestPath = './manifest.json';
-    this.docsBasePath = './docs/';
+    this.defaultLang = 'en';
+    this.supportedLangs = ['en', 'vi'];
     this.schemeKey = 'mahiru_mcwmcc_scheme';
     this.fontSizeKey = 'mahiru_mcwmcc_font_size';
 
+    this.manifestData = null;
+    this.lang = this.resolveRequestedLang();
     this.categories = [];
     this.allDocs = [];
     this.currentView = 'home';
@@ -21,83 +24,267 @@ class McwMccWiki {
     this.cache = new Map();
     this.fontSize = 16;
 
-    this.gameFormats = {
-      '02-pvp/battle-box.md': '3–9 vòng',
-      '02-pvp/sky-battle.md': '3 vòng, 120–210s',
-      '02-pvp/survival-games.md': '1 trận, 360s',
-      '02-pvp/meltdown.md': '3 vòng, 180s',
-      '03-team/sands-of-time.md': '1 trận, tối đa 600s',
-      '03-team/grid-runners.md': '6 phòng, 300s',
-      '04-movement/ace-race.md': '3 Laps, 300s',
-      '04-movement/tgttosawaf.md': '6 chặng, 9 map',
-      '04-movement/hole-in-the-wall.md': '3 vòng, 160s',
-      '04-movement/parkour-tag.md': 'Tối đa 9 vòng',
-      '04-movement/parkour-warrior.md': '15 chặng + 3 Bonus',
-      '04-movement/rocket-spleef-rush.md': '3 vòng, 150s',
-      '05-finale/dodgebolt.md': 'Chung kết BO5'
+    this.legacyAliases = {
+      '01-tong-quan/gioi-thieu.md': '01-overview/overview.md',
+      '01-tong-quan/doi-thi-dau.md': '01-overview/teams-and-roles.md',
+      '01-tong-quan/decision-dome.md': '01-overview/decision-dome.md',
+      '01-tong-quan/he-so-xu-va-luat-thi-dau.md': '01-overview/scoring-and-rules.md',
+      '01-tong-quan/ban-quyen-va-ghi-nhan.md': '01-overview/credits-and-legal.md'
+    };
+
+    this.i18n = {
+      en: {
+        homeDocTitle: "The MCW '26: MC Championship - Wiki Home",
+        brandTitle: "Back to The MCW '26 home",
+        navAria: 'Minigame groups',
+        navHome: 'Home',
+        navOverview: 'Overview',
+        langSwitchAria: 'Language switcher',
+        themeToggleAria: 'Toggle light or dark mode',
+        portfolioTitle: 'Back to mahiru7229 portfolio',
+        heroLead: 'Gameplay reference wiki for the 8-game tournament and Dodgebolt Finale on Minecraft 26.4.1. Look up rules, gear, mechanics, coin multipliers, and notes for all 13 minigames.',
+        heroBtnStart: 'Start reading Wiki',
+        heroBtnRules: 'Coin multipliers and rules',
+        heroBtnFinale: 'View Dodgebolt',
+        homeSearchPlaceholder: 'Search minigames, teams, mechanics...',
+        homeSearchAria: "Quick search on The MCW '26 home",
+        specTitle: 'Tournament Specs',
+        specVersionLabel: 'Version',
+        specVersionVal: 'Minecraft 26.4.1 (Vanilla)',
+        specHudLabel: 'HUD Mod',
+        specHudVal: 'mcc_hud v2.1.4 (Fabric, optional)',
+        specFormatLabel: 'Standard Format',
+        specFormatVal: '8 minigames + Dodgebolt Finale',
+        specPoolLabel: 'Game Pool',
+        specPoolVal: '13 minigames (4 groups)',
+        specTeamsLabel: 'Teams',
+        specTeamsVal: '10 teams (up to 4 Players/team)',
+        specVoteLabel: 'Game Selection',
+        specVoteVal: 'Decision Dome (30s)',
+        teamsTitle: '10 Competing Teams',
+        teamsLink: 'View roles & details',
+        overviewSectionTitle: 'Core Documentation',
+        overviewSectionSub: 'Tournament flow, teams and roles, Decision Dome, and coin multipliers.',
+        gamesSectionTitle: '13 Minigames',
+        filterAria: 'Filter minigames by group',
+        filterAll: 'All',
+        sidebarTitle: 'Directory',
+        sidebarAria: 'Wiki directory',
+        closeTreeAria: 'Close directory',
+        sidebarSearchPlaceholder: 'Search minigames, rules...',
+        sidebarSearchAria: "Search The MCW '26 Wiki",
+        treeAria: 'Page list',
+        sidebarFoot: 'Gameplay Reference',
+        mobileToc: 'Contents',
+        crumbAria: 'Breadcrumb',
+        toggleSidebarTitle: 'Toggle directory',
+        inDocPlaceholder: 'Find in page...',
+        inDocAria: 'Find in current page',
+        fontSmallerTitle: 'Decrease font size',
+        fontLargerTitle: 'Increase font size',
+        copyRawTitle: 'Copy Markdown source',
+        copyRawLabel: 'Copy Markdown',
+        copiedLabel: 'Copied',
+        copyBtn: 'Copy',
+        printTitle: 'Print page',
+        printLabel: 'Print',
+        toggleTocTitle: 'Toggle table of contents',
+        loading: 'Loading content...',
+        prevNextAria: 'Previous and next page',
+        prevDir: 'Previous',
+        nextDir: 'Next',
+        tocTitle: 'On this page',
+        closeTocAria: 'Close table of contents',
+        tocEmpty: 'No subsections on this page.',
+        footerAria: 'Copyright and disclaimer',
+        footerDisclaimer: "The MCW '26: MC Championship is a non-commercial fan-made community event inspired by Noxcrew's MC Championship and is not affiliated with or endorsed by Noxcrew.",
+        footerOverviewLink: 'Event overview',
+        footerCreditsLink: 'Credits & Legal',
+        lightboxAria: 'Image preview',
+        lightboxCloseAria: 'Close preview',
+        pagesUnit: 'pages',
+        readMinUnit: 'min read',
+        wordsUnit: 'words',
+        resultsUnit: 'results',
+        noTreeResults: q => `No pages found for "${q}".`,
+        noHomeResults: q => `No matching minigames${q ? ` for "${q}"` : ''}.`,
+        loadError: (p, msg) => `Could not load ${p} (${msg}).`,
+        mermaidError: msg => `Could not render Mermaid diagram: ${msg}`,
+        alerts: {
+          NOTE: 'Note',
+          TIP: 'Tip',
+          IMPORTANT: 'Important',
+          WARNING: 'Warning',
+          CAUTION: 'Caution'
+        },
+        gameFormats: {
+          '02-pvp/battle-box.md': '3-9 rounds',
+          '02-pvp/sky-battle.md': '3 rounds, 120-210s',
+          '02-pvp/survival-games.md': '1 match, 360s',
+          '02-pvp/meltdown.md': '3 rounds, 180s',
+          '03-team/sands-of-time.md': '1 match, max 600s',
+          '03-team/grid-runners.md': '6 rooms, 300s',
+          '04-movement/ace-race.md': '3 laps, 300s',
+          '04-movement/tgttosawaf.md': '6 rounds, 9 maps',
+          '04-movement/hole-in-the-wall.md': '3 rounds, 160s',
+          '04-movement/parkour-tag.md': 'Max 9 rounds',
+          '04-movement/parkour-warrior.md': '15 stages + 3 Bonus',
+          '04-movement/rocket-spleef-rush.md': '3 rounds, 150s',
+          '05-finale/dodgebolt.md': 'BO5 Finale'
+        }
+      },
+      vi: {
+        homeDocTitle: "The MCW '26: MC Championship - Trang chủ Wiki",
+        brandTitle: "Về trang chủ The MCW '26",
+        navAria: 'Nhóm minigame',
+        navHome: 'Trang chủ',
+        navOverview: 'Tổng quan',
+        langSwitchAria: 'Chuyển ngôn ngữ',
+        themeToggleAria: 'Chuyển giao diện sáng hoặc tối',
+        portfolioTitle: 'Quay về trang cá nhân mahiru7229',
+        heroLead: 'Bách khoa tham chiếu gameplay cho giải đấu 8 minigame cùng trận chung kết Dodgebolt trên Minecraft 26.4.1. Tra cứu luật chơi, trang bị, cơ chế, hệ số xu và lưu ý cho cả 13 minigame.',
+        heroBtnStart: 'Bắt đầu đọc Wiki',
+        heroBtnRules: 'Hệ số xu và luật thi đấu',
+        heroBtnFinale: 'Xem trận Dodgebolt',
+        homeSearchPlaceholder: 'Tìm minigame, đội, cơ chế...',
+        homeSearchAria: "Tìm nhanh trên trang chủ The MCW '26",
+        specTitle: 'Thông số giải đấu',
+        specVersionLabel: 'Phiên bản',
+        specVersionVal: 'Minecraft 26.4.1 (Vanilla)',
+        specHudLabel: 'Mod giao diện',
+        specHudVal: 'mcc_hud v2.1.4 (Fabric, tùy chọn)',
+        specFormatLabel: 'Thể thức chuẩn',
+        specFormatVal: '8 minigame + Dodgebolt Finale',
+        specPoolLabel: 'Kho minigame',
+        specPoolVal: '13 minigame (4 nhóm)',
+        specTeamsLabel: 'Đội thi đấu',
+        specTeamsVal: '10 đội (tối đa 4 Player/đội)',
+        specVoteLabel: 'Chọn game',
+        specVoteVal: 'Decision Dome (30s)',
+        teamsTitle: '10 Đội thi đấu',
+        teamsLink: 'Xem vai trò & chi tiết',
+        overviewSectionTitle: 'Tài liệu nền tảng',
+        overviewSectionSub: 'Luồng giải đấu, đội thi đấu và vai trò, Decision Dome và hệ số xu.',
+        gamesSectionTitle: 'Danh mục 13 Minigame',
+        filterAria: 'Lọc minigame theo nhóm',
+        filterAll: 'Tất cả',
+        sidebarTitle: 'Danh mục',
+        sidebarAria: 'Danh mục trang Wiki',
+        closeTreeAria: 'Đóng danh mục',
+        sidebarSearchPlaceholder: 'Tìm minigame, luật chơi...',
+        sidebarSearchAria: "Tìm kiếm trong The MCW '26 Wiki",
+        treeAria: 'Danh sách bài viết',
+        sidebarFoot: 'Tham chiếu Gameplay',
+        mobileToc: 'Mục lục',
+        crumbAria: 'Đường dẫn trang',
+        toggleSidebarTitle: 'Ẩn hoặc hiện danh mục',
+        inDocPlaceholder: 'Tìm trong bài...',
+        inDocAria: 'Tìm trong trang hiện tại',
+        fontSmallerTitle: 'Giảm cỡ chữ',
+        fontLargerTitle: 'Tăng cỡ chữ',
+        copyRawTitle: 'Sao chép mã nguồn Markdown',
+        copyRawLabel: 'Sao chép Markdown',
+        copiedLabel: 'Đã sao chép',
+        copyBtn: 'Sao chép',
+        printTitle: 'In trang',
+        printLabel: 'In trang',
+        toggleTocTitle: 'Ẩn hoặc hiện mục lục',
+        loading: 'Đang tải nội dung...',
+        prevNextAria: 'Điều hướng trang kế tiếp',
+        prevDir: 'Trang trước',
+        nextDir: 'Trang tiếp theo',
+        tocTitle: 'Trên trang này',
+        closeTocAria: 'Đóng mục lục',
+        tocEmpty: 'Trang không có mục phụ.',
+        footerAria: 'Thông tin bản quyền và miễn trừ trách nhiệm',
+        footerDisclaimer: "The MCW '26: MC Championship là sự kiện cộng đồng phi thương mại (fan-made), lấy cảm hứng từ MC Championship của Noxcrew và không có liên kết hay được bảo trợ chính thức bởi Noxcrew.",
+        footerOverviewLink: 'Giới thiệu giải đấu',
+        footerCreditsLink: 'Bản quyền & Ghi nhận nguồn',
+        lightboxAria: 'Xem ảnh phóng to',
+        lightboxCloseAria: 'Đóng ảnh',
+        pagesUnit: 'trang',
+        readMinUnit: 'phút đọc',
+        wordsUnit: 'từ',
+        resultsUnit: 'kết quả',
+        noTreeResults: q => `Không tìm thấy trang cho "${q}".`,
+        noHomeResults: q => `Không tìm thấy minigame phù hợp${q ? ` cho "${q}"` : ''}.`,
+        loadError: (p, msg) => `Không tải được tệp ${p} (${msg}).`,
+        mermaidError: msg => `Không thể vẽ sơ đồ Mermaid: ${msg}`,
+        alerts: {
+          NOTE: 'Ghi chú',
+          TIP: 'Mẹo',
+          IMPORTANT: 'Lưu ý quan trọng',
+          WARNING: 'Cảnh báo',
+          CAUTION: 'Chú ý đặc biệt'
+        },
+        gameFormats: {
+          '02-pvp/battle-box.md': '3-9 vòng',
+          '02-pvp/sky-battle.md': '3 vòng, 120-210s',
+          '02-pvp/survival-games.md': '1 trận, 360s',
+          '02-pvp/meltdown.md': '3 vòng, 180s',
+          '03-team/sands-of-time.md': '1 trận, tối đa 600s',
+          '03-team/grid-runners.md': '6 phòng, 300s',
+          '04-movement/ace-race.md': '3 vòng đua, 300s',
+          '04-movement/tgttosawaf.md': '6 chặng, 9 map',
+          '04-movement/hole-in-the-wall.md': '3 vòng, 160s',
+          '04-movement/parkour-tag.md': 'Tối đa 9 vòng',
+          '04-movement/parkour-warrior.md': '15 chặng + 3 Bonus',
+          '04-movement/rocket-spleef-rush.md': '3 vòng, 150s',
+          '05-finale/dodgebolt.md': 'Chung kết BO5'
+        }
+      }
     };
 
     this.teamKeywords = 'red rabbits orange ocelots yellow yaks lime llamas green geckos cyan coyotes aqua axolotls blue bats purple pandas pink parrots';
 
-    this.fallbackManifest = {
-      categories: [
-        {
-          id: '01-tong-quan',
-          name: 'Tổng quan',
-          group: 'overview',
-          items: [
-            { id: '01-tong-quan/gioi-thieu.md', title: "The MCW '26: MC Championship", path: '01-tong-quan/gioi-thieu.md', readTime: 2 },
-            { id: '01-tong-quan/doi-thi-dau.md', title: '10 Đội thi đấu & Vai trò', path: '01-tong-quan/doi-thi-dau.md', readTime: 2 },
-            { id: '01-tong-quan/decision-dome.md', title: 'Decision Dome & Power-ups', path: '01-tong-quan/decision-dome.md', readTime: 2 },
-            { id: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', title: 'Hệ số xu, Luật công bằng & Reconnect', path: '01-tong-quan/he-so-xu-va-luat-thi-dau.md', readTime: 2 },
-            { id: '01-tong-quan/ban-quyen-va-ghi-nhan.md', title: 'Bản quyền & Ghi nhận nguồn', path: '01-tong-quan/ban-quyen-va-ghi-nhan.md', readTime: 2 }
-          ]
-        },
-        {
-          id: '02-pvp',
-          name: 'PvP',
-          group: 'pvp',
-          items: [
-            { id: '02-pvp/battle-box.md', title: 'Battle Box', path: '02-pvp/battle-box.md', readTime: 2 },
-            { id: '02-pvp/sky-battle.md', title: 'Sky Battle', path: '02-pvp/sky-battle.md', readTime: 2 },
-            { id: '02-pvp/survival-games.md', title: 'Survival Games', path: '02-pvp/survival-games.md', readTime: 2 },
-            { id: '02-pvp/meltdown.md', title: 'Meltdown', path: '02-pvp/meltdown.md', readTime: 2 }
-          ]
-        },
-        {
-          id: '03-team',
-          name: 'Team',
-          group: 'team',
-          items: [
-            { id: '03-team/sands-of-time.md', title: 'Sands of Time', path: '03-team/sands-of-time.md', readTime: 3 },
-            { id: '03-team/grid-runners.md', title: 'Grid Runners', path: '03-team/grid-runners.md', readTime: 2 }
-          ]
-        },
-        {
-          id: '04-movement',
-          name: 'Movement',
-          group: 'movement',
-          items: [
-            { id: '04-movement/ace-race.md', title: 'Ace Race', path: '04-movement/ace-race.md', readTime: 2 },
-            { id: '04-movement/tgttosawaf.md', title: 'TGTTOSAWAF', path: '04-movement/tgttosawaf.md', readTime: 2 },
-            { id: '04-movement/hole-in-the-wall.md', title: 'Hole in the Wall', path: '04-movement/hole-in-the-wall.md', readTime: 2 },
-            { id: '04-movement/parkour-tag.md', title: 'Parkour Tag', path: '04-movement/parkour-tag.md', readTime: 2 },
-            { id: '04-movement/parkour-warrior.md', title: 'Parkour Warrior', path: '04-movement/parkour-warrior.md', readTime: 2 },
-            { id: '04-movement/rocket-spleef-rush.md', title: 'Rocket Spleef Rush', path: '04-movement/rocket-spleef-rush.md', readTime: 2 }
-          ]
-        },
-        {
-          id: '05-finale',
-          name: 'Finale',
-          group: 'finale',
-          items: [
-            { id: '05-finale/dodgebolt.md', title: 'Dodgebolt', path: '05-finale/dodgebolt.md', readTime: 2 }
-          ]
-        }
-      ]
-    };
-
     this.init();
+  }
+
+  t() {
+    return this.i18n[this.lang] || this.i18n.en;
+  }
+
+  resolveRequestedLang() {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param && param.toLowerCase() === 'vi') return 'vi';
+    return 'en';
+  }
+
+  resolveLegacyPath(rawPath) {
+    if (!rawPath) return null;
+    return this.legacyAliases[rawPath] || rawPath;
+  }
+
+  resolveRequestedDoc() {
+    const searchDoc = new URLSearchParams(window.location.search).get('doc');
+    if (searchDoc) return this.resolveLegacyPath(searchDoc);
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#doc=')) {
+      return this.resolveLegacyPath(decodeURIComponent(hash.slice(5)));
+    }
+    return null;
+  }
+
+  buildUrl(docPath = null, lang = this.lang) {
+    const url = new URL(window.location.href);
+    if (docPath) {
+      url.searchParams.set('doc', docPath);
+    } else {
+      url.searchParams.delete('doc');
+    }
+    if (lang === 'vi') {
+      url.searchParams.set('lang', 'vi');
+    } else {
+      url.searchParams.delete('lang');
+    }
+    url.hash = '';
+    return url;
+  }
+
+  getDocsBasePath() {
+    const info = this.manifestData?.languages?.[this.lang];
+    const base = info?.basePath || `./docs/${this.lang}`;
+    return base.endsWith('/') ? base : `${base}/`;
   }
 
   async init() {
@@ -105,6 +292,7 @@ class McwMccWiki {
     this.loadFontSize();
     this.configureMermaid();
     await this.loadManifest();
+    this.applyLanguageState();
     this.bindEvents();
     this.renderTree();
     this.renderHome();
@@ -171,30 +359,22 @@ class McwMccWiki {
     });
   }
 
-  resolveRequestedDoc() {
-    const searchDoc = new URLSearchParams(window.location.search).get('doc');
-    if (searchDoc) return searchDoc;
-    const hash = window.location.hash || '';
-    if (hash.startsWith('#doc=')) {
-      return decodeURIComponent(hash.slice(5));
-    }
-    return null;
-  }
-
   async loadManifest() {
     let data = null;
     try {
       const res = await fetch(this.manifestPath);
       if (res.ok) data = await res.json();
     } catch (e) {
-      console.warn('Could not fetch ./manifest.json, using fallback:', e);
+      console.warn('Could not fetch ./manifest.json:', e);
     }
+    this.manifestData = data || { defaultLang: 'en', languages: {} };
+    this.syncManifestLanguage();
+  }
 
-    if (!data || !Array.isArray(data.categories)) {
-      data = this.fallbackManifest;
-    }
-
-    this.categories = data.categories;
+  syncManifestLanguage() {
+    const langs = this.manifestData?.languages || {};
+    const entry = langs[this.lang] || langs[this.manifestData?.defaultLang || 'en'] || langs.en || langs.vi;
+    this.categories = entry?.categories || [];
     this.allDocs = [];
     this.categories.forEach(cat => {
       const grp = cat.group || 'overview';
@@ -207,16 +387,80 @@ class McwMccWiki {
         });
       });
     });
+  }
+
+  applyLanguageState() {
+    const dict = this.t();
+    document.documentElement.setAttribute('lang', this.lang);
+
+    document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
+      const isActive = btn.dataset.setLang === this.lang;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (typeof dict[key] === 'string') {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (typeof dict[key] === 'string') {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.getAttribute('data-i18n-title');
+      if (typeof dict[key] === 'string') {
+        el.setAttribute('title', dict[key]);
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (typeof dict[key] === 'string') {
+        el.setAttribute('aria-label', dict[key]);
+      }
+    });
 
     const docCount = document.getElementById('mcc-doc-count');
-    if (docCount) docCount.textContent = `${this.allDocs.length} trang`;
+    if (docCount) docCount.textContent = `${this.allDocs.length} ${dict.pagesUnit}`;
     const mobileCount = document.getElementById('mcc-mobile-count');
     if (mobileCount) mobileCount.textContent = String(this.allDocs.length);
+  }
+
+  async setLanguage(nextLang, pushState = true) {
+    const normalized = this.supportedLangs.includes(nextLang) ? nextLang : this.defaultLang;
+    if (normalized === this.lang && !pushState) return;
+    if (normalized === this.lang) return;
+
+    this.lang = normalized;
+    this.syncManifestLanguage();
+    this.applyLanguageState();
+    this.renderTree();
+    this.renderHome();
+
+    const targetDoc = this.currentView === 'wiki' ? this.activeDocPath : null;
+    if (pushState) {
+      const url = this.buildUrl(targetDoc, this.lang);
+      window.history.pushState({ view: targetDoc ? 'wiki' : 'home', doc: targetDoc, lang: this.lang }, '', url);
+    }
+
+    if (targetDoc && this.allDocs.some(d => d.path === targetDoc)) {
+      await this.loadDoc(targetDoc, false);
+    } else {
+      this.showHome(false);
+    }
   }
 
   renderTree() {
     const container = document.getElementById('mcc-tree');
     if (!container) return;
+    const dict = this.t();
 
     const query = this.searchQuery.toLowerCase().trim();
     let html = '';
@@ -264,7 +508,7 @@ class McwMccWiki {
     });
 
     if (!html && query) {
-      container.innerHTML = `<div class="empty-search">Không tìm thấy trang cho "${this.escapeHtml(query)}".</div>`;
+      container.innerHTML = `<div class="empty-search">${this.escapeHtml(dict.noTreeResults(query))}</div>`;
       return;
     }
 
@@ -292,13 +536,11 @@ class McwMccWiki {
     if (wikiView) wikiView.hidden = true;
 
     this.updateNavActive('home');
-    document.title = "The MCW '26: MC Championship — Trang chủ Wiki";
+    document.title = this.t().homeDocTitle;
 
     if (pushState) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('doc');
-      url.hash = '';
-      window.history.pushState({ view: 'home' }, '', url);
+      const url = this.buildUrl(null, this.lang);
+      window.history.pushState({ view: 'home', doc: null, lang: this.lang }, '', url);
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -306,13 +548,14 @@ class McwMccWiki {
 
   matchesHomeQuery(item, query) {
     if (!query) return true;
-    const format = this.gameFormats[item.path] || '';
-    const extra = item.path === '01-tong-quan/doi-thi-dau.md' ? this.teamKeywords : '';
+    const format = this.t().gameFormats[item.path] || '';
+    const extra = item.path === '01-overview/teams-and-roles.md' ? this.teamKeywords : '';
     const haystack = `${item.title} ${item.description || ''} ${item.path} ${format} ${extra}`.toLowerCase();
     return haystack.includes(query);
   }
 
   renderHome() {
+    const dict = this.t();
     const overviewEl = document.getElementById('mcc-home-overview');
     const overviewSection = document.getElementById('mcc-home-overview-section');
     const gamesEl = document.getElementById('mcc-home-games');
@@ -320,7 +563,7 @@ class McwMccWiki {
     if (!overviewEl || !gamesEl) return;
 
     const query = this.homeSearchQuery.toLowerCase().trim();
-    const overviewCat = this.categories.find(c => c.id === '01-tong-quan');
+    const overviewCat = this.categories.find(c => c.id === '01-overview');
     const overviewItems = (overviewCat?.items || []).filter(item => this.matchesHomeQuery(item, query));
 
     if (overviewSection) {
@@ -334,7 +577,7 @@ class McwMccWiki {
       </button>
     `).join('');
 
-    const gameCats = this.categories.filter(c => c.id !== '01-tong-quan');
+    const gameCats = this.categories.filter(c => c.id !== '01-overview');
     let gameMatchCount = 0;
     let gamesHtml = '';
 
@@ -355,7 +598,7 @@ class McwMccWiki {
           </div>
           <div class="home-games-grid">
             ${filtered.map(item => {
-              const fmt = this.gameFormats[item.path] || '';
+              const fmt = dict.gameFormats[item.path] || '';
               return `
                 <button type="button" class="home-game-card" data-group="${this.escapeHtml(grp)}" data-open-doc="${this.escapeHtml(item.path)}">
                   <span class="home-game-head">
@@ -372,19 +615,21 @@ class McwMccWiki {
     });
 
     if (!gamesHtml) {
-      gamesEl.innerHTML = `<div class="home-empty">Không tìm thấy minigame phù hợp${query ? ` cho "${this.escapeHtml(query)}"` : ''}.</div>`;
+      gamesEl.innerHTML = `<div class="home-empty">${this.escapeHtml(dict.noHomeResults(query))}</div>`;
     } else {
       gamesEl.innerHTML = gamesHtml;
     }
 
     if (countEl) {
       const totalMatches = overviewItems.length + gameMatchCount;
-      countEl.textContent = query ? `${totalMatches} kết quả` : '';
+      countEl.textContent = query ? `${totalMatches} ${dict.resultsUnit}` : '';
     }
   }
 
   async loadDoc(docPath, pushState = true) {
     if (!docPath) return;
+    docPath = this.resolveLegacyPath(docPath);
+    const dict = this.t();
 
     this.closeMobileDrawers();
     this.currentView = 'wiki';
@@ -399,7 +644,7 @@ class McwMccWiki {
 
     const meta = this.allDocs.find(d => d.path === docPath) || {
       title: docPath.split('/').pop().replace(/\.md$/i, ''),
-      categoryName: 'Tổng quan',
+      categoryName: dict.navOverview,
       group: 'overview',
       readTime: 2
     };
@@ -419,31 +664,32 @@ class McwMccWiki {
       artCat.setAttribute('data-group', meta.group);
     }
     if (artTitle) artTitle.textContent = meta.title;
-    if (artRead) artRead.textContent = `${meta.readTime || 2} phút đọc`;
+    if (artRead) artRead.textContent = `${meta.readTime || 2} ${dict.readMinUnit}`;
     this.updateNavActive(meta.group);
 
-    document.title = `${meta.title} — The MCW '26 Wiki`;
+    document.title = `${meta.title} - The MCW '26 Wiki`;
 
     const inDocInput = document.getElementById('mcc-in-doc-search');
     const matchBadge = document.getElementById('mcc-match-count');
     if (inDocInput) inDocInput.value = '';
     if (matchBadge) matchBadge.textContent = '';
 
-    if (contentEl) contentEl.innerHTML = '<p class="loading-state">Đang tải nội dung…</p>';
+    if (contentEl) contentEl.innerHTML = `<p class="loading-state">${this.escapeHtml(dict.loading)}</p>`;
 
+    const cacheKey = `${this.lang}:${docPath}`;
     let raw = '';
     try {
-      if (this.cache.has(docPath)) {
-        raw = this.cache.get(docPath);
+      if (this.cache.has(cacheKey)) {
+        raw = this.cache.get(cacheKey);
       } else {
-        const res = await fetch(`${this.docsBasePath}${docPath}`);
+        const res = await fetch(`${this.getDocsBasePath()}${docPath}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         raw = await res.text();
-        this.cache.set(docPath, raw);
+        this.cache.set(cacheKey, raw);
       }
     } catch (err) {
       if (contentEl) {
-        contentEl.innerHTML = `<div class="error-box">Không tải được tệp ${this.escapeHtml(docPath)} (${this.escapeHtml(err.message)}).</div>`;
+        contentEl.innerHTML = `<div class="error-box">${this.escapeHtml(dict.loadError(docPath, err.message))}</div>`;
       }
       this.renderPrevNext(docPath);
       return;
@@ -453,13 +699,14 @@ class McwMccWiki {
     if (fm.title) {
       if (artTitle) artTitle.textContent = fm.title;
       if (crumbDoc) crumbDoc.textContent = fm.title;
+      document.title = `${fm.title} - The MCW '26 Wiki`;
     }
 
     const plainText = body.replace(/```[\s\S]*?```/g, '').replace(/<[^>]+>/g, ' ').replace(/[#*`~>|\-\[\]()]/g, ' ');
     const words = (plainText.match(/\S+/g) || []).length;
     const readMins = Math.max(1, Math.ceil(words / 200));
-    if (artWords) artWords.textContent = `${words} từ`;
-    if (artRead) artRead.textContent = `${readMins} phút đọc`;
+    if (artWords) artWords.textContent = `${words} ${dict.wordsUnit}`;
+    if (artRead) artRead.textContent = `${readMins} ${dict.readMinUnit}`;
 
     let html = '';
     try {
@@ -498,10 +745,8 @@ class McwMccWiki {
     this.initScrollSpy();
 
     if (pushState) {
-      const url = new URL(window.location.href);
-      url.searchParams.set('doc', docPath);
-      url.hash = '';
-      window.history.pushState({ doc: docPath }, '', url);
+      const url = this.buildUrl(docPath, this.lang);
+      window.history.pushState({ view: 'wiki', doc: docPath, lang: this.lang }, '', url);
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -523,19 +768,19 @@ class McwMccWiki {
   }
 
   transformGitHubAlerts(text) {
+    const titles = this.t().alerts;
     const types = {
-      NOTE: { icon: 'fa-solid fa-circle-info', title: 'Ghi chú', cls: 'callout-note' },
-      TIP: { icon: 'fa-solid fa-lightbulb', title: 'Mẹo thi đấu', cls: 'callout-tip' },
-      IMPORTANT: { icon: 'fa-solid fa-circle-exclamation', title: 'Lưu ý quan trọng', cls: 'callout-important' },
-      WARNING: { icon: 'fa-solid fa-triangle-exclamation', title: 'Cảnh báo', cls: 'callout-warning' },
-      CAUTION: { icon: 'fa-solid fa-skull-crossbones', title: 'Chú ý đặc biệt', cls: 'callout-caution' }
+      NOTE: { icon: 'fa-solid fa-circle-info', title: titles.NOTE, cls: 'callout-note' },
+      TIP: { icon: 'fa-solid fa-lightbulb', title: titles.TIP, cls: 'callout-tip' },
+      IMPORTANT: { icon: 'fa-solid fa-circle-exclamation', title: titles.IMPORTANT, cls: 'callout-important' },
+      WARNING: { icon: 'fa-solid fa-triangle-exclamation', title: titles.WARNING, cls: 'callout-warning' },
+      CAUTION: { icon: 'fa-solid fa-skull-crossbones', title: titles.CAUTION, cls: 'callout-caution' }
     };
 
     const regex = /^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*\r?\n((?:>[^\r\n]*(?:\r?\n|$))*)/gim;
     return text.replace(regex, (_, type, content) => {
       const cfg = types[type.toUpperCase()] || types.NOTE;
       const body = content.split(/\r?\n/).map(line => line.replace(/^>\s?/, '')).join('\n').trim();
-      // Zero leading spaces so Marked never treats closing tags as indented code blocks
       return `\n\n<div class="wiki-callout ${cfg.cls}">\n<div class="callout-head"><i class="${cfg.icon}" aria-hidden="true"></i> <span>${cfg.title}</span></div>\n<div class="callout-content">\n\n${body}\n\n</div>\n</div>\n\n`;
     });
   }
@@ -578,7 +823,7 @@ class McwMccWiki {
     if (rawSrc.startsWith('./media/') || rawSrc.startsWith('media/')) {
       return './' + rawSrc.replace(/^\.\//, '');
     }
-    const baseParts = (`docs/${docPath}`).split('/');
+    const baseParts = (`docs/${this.lang}/${docPath}`).split('/');
     baseParts.pop();
     rawSrc.split('/').forEach(part => {
       if (part === '.' || part === '') return;
@@ -600,7 +845,6 @@ class McwMccWiki {
       const alt = img.getAttribute('alt') || '';
       const resolvedSrc = this.resolveMediaSrc(rawSrc, docPath);
 
-      // YouTube embed via image markdown syntax: ![Caption](https://www.youtube.com/watch?v=...)
       const ytId = this.extractYouTubeId(rawSrc);
       if (ytId) {
         const fig = document.createElement('figure');
@@ -609,7 +853,7 @@ class McwMccWiki {
         wrap.className = 'video-embed-16x9';
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube.com/embed/${ytId}`;
-        iframe.title = alt || 'Video YouTube';
+        iframe.title = alt || 'YouTube Video';
         iframe.loading = 'lazy';
         iframe.allowFullscreen = true;
         wrap.appendChild(iframe);
@@ -623,7 +867,6 @@ class McwMccWiki {
         return;
       }
 
-      // Local video (.mp4 / .webm / .ogg)
       if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawSrc)) {
         const fig = document.createElement('figure');
         fig.className = 'wiki-figure';
@@ -642,14 +885,12 @@ class McwMccWiki {
         return;
       }
 
-      // Inline pixel item icon (no figure wrapper or Lightbox)
       if (img.classList.contains('wiki-item-icon')) {
         img.src = resolvedSrc;
         img.loading = 'lazy';
         return;
       }
 
-      // Standard image wrapped in figure with Lightbox click
       img.src = resolvedSrc;
       img.loading = 'lazy';
       const fig = document.createElement('figure');
@@ -684,6 +925,7 @@ class McwMccWiki {
   }
 
   enhanceCodeBlocks(container) {
+    const dict = this.t();
     container.querySelectorAll('pre').forEach(pre => {
       const code = pre.querySelector('code');
       if (!code) return;
@@ -697,17 +939,17 @@ class McwMccWiki {
       wrapper.className = 'wiki-code-block';
       const header = document.createElement('div');
       header.className = 'wiki-code-header';
-      header.innerHTML = `<span>${this.escapeHtml(lang)}</span><button type="button" class="btn-copy-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Sao chép</span></button>`;
+      header.innerHTML = `<span>${this.escapeHtml(lang)}</span><button type="button" class="btn-copy-code"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>${this.escapeHtml(dict.copyBtn)}</span></button>`;
 
       const btn = header.querySelector('.btn-copy-code');
       btn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(code.innerText);
           btn.classList.add('copied');
-          btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> <span>Đã sao chép</span>';
+          btn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> <span>${this.escapeHtml(this.t().copiedLabel)}</span>`;
           setTimeout(() => {
             btn.classList.remove('copied');
-            btn.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Sao chép</span>';
+            btn.innerHTML = `<i class="fa-regular fa-copy" aria-hidden="true"></i> <span>${this.escapeHtml(this.t().copyBtn)}</span>`;
           }, 1800);
         } catch (e) {}
       });
@@ -732,7 +974,7 @@ class McwMccWiki {
         const { svg } = await mermaid.render(`mcc-mermaid-${Date.now()}-${i}`, source);
         div.innerHTML = svg;
       } catch (err) {
-        div.innerHTML = `<div class="error-box">Không thể vẽ sơ đồ Mermaid: ${this.escapeHtml(err.message)}</div>`;
+        div.innerHTML = `<div class="error-box">${this.escapeHtml(this.t().mermaidError(err.message))}</div>`;
       }
       if (parent && parent.parentNode) parent.parentNode.replaceChild(div, parent);
     }
@@ -791,7 +1033,8 @@ class McwMccWiki {
         const resolved = this.resolveRelativePath(currentPath, targetPath);
         const doc = this.allDocs.find(d => d.path.toLowerCase() === resolved.toLowerCase() || d.path.endsWith(targetPath));
         if (doc) {
-          a.href = `?doc=${encodeURIComponent(doc.path)}`;
+          const langSuffix = this.lang === 'vi' ? '&lang=vi' : '';
+          a.href = `?doc=${encodeURIComponent(doc.path)}${langSuffix}`;
           a.addEventListener('click', e => {
             e.preventDefault();
             this.loadDoc(doc.path, true).then(() => {
@@ -812,7 +1055,7 @@ class McwMccWiki {
     const list = document.getElementById('mcc-toc-list');
     if (!list) return;
     if (!headings || headings.length === 0) {
-      list.innerHTML = '<div class="toc-empty">Trang không có mục phụ.</div>';
+      list.innerHTML = `<div class="toc-empty">${this.escapeHtml(this.t().tocEmpty)}</div>`;
       return;
     }
     list.innerHTML = headings
@@ -830,16 +1073,17 @@ class McwMccWiki {
   renderPrevNext(docPath) {
     const el = document.getElementById('mcc-prev-next');
     if (!el) return;
+    const dict = this.t();
     const idx = this.allDocs.findIndex(d => d.path === docPath);
     if (idx === -1) { el.innerHTML = ''; return; }
     const prev = idx > 0 ? this.allDocs[idx - 1] : null;
     const next = idx < this.allDocs.length - 1 ? this.allDocs[idx + 1] : null;
     let html = '';
     if (prev) {
-      html += `<button type="button" class="prev-next-btn prev" data-nav-doc="${this.escapeHtml(prev.path)}"><span class="prev-next-dir">Trang trước</span><span class="prev-next-title">${this.escapeHtml(prev.title)}</span></button>`;
+      html += `<button type="button" class="prev-next-btn prev" data-nav-doc="${this.escapeHtml(prev.path)}"><span class="prev-next-dir">${this.escapeHtml(dict.prevDir)}</span><span class="prev-next-title">${this.escapeHtml(prev.title)}</span></button>`;
     }
     if (next) {
-      html += `<button type="button" class="prev-next-btn next" data-nav-doc="${this.escapeHtml(next.path)}"><span class="prev-next-dir">Trang tiếp theo</span><span class="prev-next-title">${this.escapeHtml(next.title)}</span></button>`;
+      html += `<button type="button" class="prev-next-btn next" data-nav-doc="${this.escapeHtml(next.path)}"><span class="prev-next-dir">${this.escapeHtml(dict.nextDir)}</span><span class="prev-next-title">${this.escapeHtml(next.title)}</span></button>`;
     }
     el.innerHTML = html;
     el.querySelectorAll('[data-nav-doc]').forEach(btn => {
@@ -909,12 +1153,16 @@ class McwMccWiki {
         count++;
       }
     });
-    if (badge) badge.textContent = count > 0 ? `${count} kết quả` : '0 kết quả';
+    if (badge) badge.textContent = `${count} ${this.t().resultsUnit}`;
     container.querySelector('.wiki-highlight-text')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   bindEvents() {
     document.getElementById('btn-color-scheme')?.addEventListener('click', () => this.toggleTheme());
+
+    document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', () => this.setLanguage(btn.dataset.setLang, true));
+    });
 
     document.getElementById('mcc-brand-home')?.addEventListener('click', e => {
       e.preventDefault();
@@ -1014,13 +1262,13 @@ class McwMccWiki {
 
     const copyBtn = document.getElementById('btn-copy-raw');
     copyBtn?.addEventListener('click', async () => {
-      const text = this.cache.get(this.activeDocPath);
+      const text = this.cache.get(`${this.lang}:${this.activeDocPath}`);
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
         const label = copyBtn.querySelector('.tool-label');
-        if (label) label.textContent = 'Đã sao chép';
-        setTimeout(() => { if (label) label.textContent = 'Sao chép Markdown'; }, 1800);
+        if (label) label.textContent = this.t().copiedLabel;
+        setTimeout(() => { if (label) label.textContent = this.t().copyRawLabel; }, 1800);
       } catch (e) {}
     });
 
@@ -1057,9 +1305,18 @@ class McwMccWiki {
     });
 
     window.addEventListener('popstate', () => {
+      const nextLang = this.resolveRequestedLang();
+      const langChanged = nextLang !== this.lang;
+      if (langChanged) {
+        this.lang = nextLang;
+        this.syncManifestLanguage();
+        this.applyLanguageState();
+        this.renderTree();
+        this.renderHome();
+      }
       const requested = this.resolveRequestedDoc();
       if (requested && this.allDocs.some(d => d.path === requested)) {
-        if (this.currentView !== 'wiki' || requested !== this.activeDocPath) {
+        if (langChanged || this.currentView !== 'wiki' || requested !== this.activeDocPath) {
           this.loadDoc(requested, false);
         }
       } else {
