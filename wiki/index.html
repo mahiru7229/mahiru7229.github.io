@@ -1,40 +1,35 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-color-scheme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Đang mở Mahiru Wiki...</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki</title>
   <script>
-    (function() {
-      var search = window.location.search || '';
-      var hash = window.location.hash || '';
-      var docParam = '';
-      if (search.indexOf('doc=') !== -1) {
-        docParam = '?' + search.replace(/^\?/, '');
-      } else if (hash.indexOf('doc=') !== -1) {
-        docParam = '?' + hash.split('?')[1];
+    (() => {
+      try {
+        const saved = localStorage.getItem('mahiru_color_scheme');
+        const scheme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-color-scheme', scheme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-color-scheme', 'dark');
       }
-      window.location.replace('../index.html#wiki' + docParam);
     })();
   </script>
   <style>
-    body {
-      background: #090d16;
-      color: #94a3b8;
-      font-family: system-ui, -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
+    html, body {
       margin: 0;
-      text-align: center;
+      min-height: 100vh;
+      background: #080712;
+      color: #F4F0FF;
     }
-    a { color: #60a5fa; text-decoration: underline; }
+    html[data-color-scheme="light"],
+    html[data-color-scheme="light"] body {
+      background: #F4F2FA;
+      color: #120E24;
+    }
   </style>
 </head>
 <body>
-  <h2>Đang chuyển đến Mahiru Wiki...</h2>
-  <p>Nếu không tự động chuyển hướng, vui lòng <a href="../index.html#wiki">bấm vào đây để mở Wiki</a>.</p>
+  <main id="main-content"></main>
 </body>
 </html>

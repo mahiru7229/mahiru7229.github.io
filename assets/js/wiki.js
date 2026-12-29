@@ -1,12 +1,12 @@
 /**
- * Mahiru Wiki Engine — Pure Static Documentation Reader
+ * Mahiru Wiki Engine - Pure Static Documentation Reader
  * Đọc tài liệu Markdown từ thư mục wiki/ và manifest.json.
  */
 
 class MahiruStaticWiki {
     constructor() {
-        this.manifestPath = './wiki/manifest.json';
-        this.wikiBasePath = './wiki/';
+        this.manifestPath = './manifest.json';
+        this.wikiBasePath = './';
         this.categories = [];
         this.allDocuments = [];
         this.activeDocPath = null;
@@ -31,11 +31,11 @@ class MahiruStaticWiki {
                     id: '02-du-an',
                     name: 'Dự án & Phần mềm',
                     items: [
-                        { id: '02-du-an/mcw-launcher.md', title: 'MCW Launcher: Rust Edition (v1.3.3)', path: '02-du-an/mcw-launcher.md', readTime: 3 },
+                        { id: '02-du-an/mcw-launcher.md', title: 'MCW Launcher: Rust Edition (v1.4.0)', path: '02-du-an/mcw-launcher.md', readTime: 3 },
                         { id: '02-du-an/mcw-core-architecture.md', title: 'Kiến trúc kỹ thuật MCW Launcher Core', path: '02-du-an/mcw-core-architecture.md', readTime: 2 },
                         { id: '02-du-an/game-terraria.md', title: 'Nhật ký phát triển Game 2D Sandbox (C++)', path: '02-du-an/game-terraria.md', readTime: 2 },
-                        { id: '02-du-an/track21.md', title: 'Track21 — Tiện ích xử lý đa luồng âm thanh gameplay', path: '02-du-an/track21.md', readTime: 2 },
-                        { id: '02-du-an/beyond-the-horizon.md', title: 'Beyond the Horizon — Máy chủ sự kiện & Plugin PaperMC', path: '02-du-an/beyond-the-horizon.md', readTime: 2 }
+                        { id: '02-du-an/track21.md', title: 'Track21 - Tiện ích xử lý đa luồng âm thanh gameplay', path: '02-du-an/track21.md', readTime: 2 },
+                        { id: '02-du-an/beyond-the-horizon.md', title: 'Beyond the Horizon - Máy chủ sự kiện & Plugin PaperMC', path: '02-du-an/beyond-the-horizon.md', readTime: 2 }
                     ]
                 },
                 {
@@ -124,6 +124,9 @@ class MahiruStaticWiki {
             const hashParams = new URLSearchParams(hashQuery);
             const hashDoc = hashParams.get('doc');
             if (hashDoc) return hashDoc;
+        }
+        if (hash.startsWith('#doc=')) {
+            return new URLSearchParams(hash.slice(1)).get('doc');
         }
 
         return null;
@@ -347,8 +350,8 @@ class MahiruStaticWiki {
         this.initScrollSpy();
 
         if (pushState) {
-            const newHash = `wiki?doc=${encodeURIComponent(docPath)}`;
-            window.history.pushState({ doc: docPath }, '', `#${newHash}`);
+            const newUrl = `?doc=${encodeURIComponent(docPath)}`;
+            window.history.pushState({ doc: docPath }, '', newUrl);
         }
 
         const readerWrapper = document.getElementById('wiki-reader-wrapper');
@@ -866,6 +869,41 @@ class MahiruStaticWiki {
                 this.searchInDocument(e.target.value);
             });
         }
+
+        // Standalone theme toggle (works independently of main.js)
+        const themeBtn = document.getElementById('btn-color-scheme');
+        const themeIcon = document.getElementById('theme-toggle-icon');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const syncStandaloneTheme = (scheme, persist = false) => {
+            const normalized = scheme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-color-scheme', normalized);
+            if (themeIcon) {
+                themeIcon.className = normalized === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            }
+            if (themeMeta) {
+                themeMeta.setAttribute('content', normalized === 'dark' ? '#101220' : '#F8F8FC');
+            }
+            if (persist) {
+                try {
+                    localStorage.setItem('mahiru_color_scheme', normalized);
+                } catch (e) {}
+            }
+            window.dispatchEvent(new CustomEvent('mahiru-theme-change', { detail: { scheme: normalized } }));
+        };
+
+        const currentTheme = document.documentElement.getAttribute('data-color-scheme') || 'dark';
+        syncStandaloneTheme(currentTheme, false);
+        themeBtn?.addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-color-scheme') || 'dark';
+            syncStandaloneTheme(cur === 'dark' ? 'light' : 'dark', true);
+        });
+
+        // Breadcrumb root button resets to first document
+        document.getElementById('wiki-crumb-root')?.addEventListener('click', () => {
+            if (this.allDocuments.length > 0) {
+                this.loadDocument(this.allDocuments[0].path, true);
+            }
+        });
 
         // Theme change -> update Mermaid diagram colors
         window.addEventListener('mahiru-theme-change', () => {

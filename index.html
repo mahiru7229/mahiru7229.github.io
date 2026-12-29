@@ -1,451 +1,391 @@
 <!doctype html>
-<html lang="vi" data-color-scheme="dark">
+<html lang="vi" data-color-scheme="dark" data-fx="on">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Huỳnh Ngọc Hoàng Tùng (@mahiru7229) — Hồ sơ cá nhân, MCW Launcher: Rust Edition, Track21, Beyond the Horizon và Wiki tài liệu kỹ thuật.">
+  <meta name="description" content="Huỳnh Ngọc Hoàng Tùng (@mahiru7229) - Sinh viên ngành Điện tử, thích làm mạch điện tử, chơi game, nghe nhạc và anime.">
   <meta name="author" content="Huỳnh Ngọc Hoàng Tùng">
-  <meta name="theme-color" content="#0F1726">
-  <title>Huỳnh Ngọc Hoàng Tùng — Hồ sơ và Wiki</title>
+  <meta name="theme-color" content="#080712">
+  <title>MAHIRU7229 // マヒル</title>
 
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('mahiru_color_scheme');
-        const scheme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        const hash = window.location.hash || '';
+        const search = window.location.search || '';
+        if (hash.startsWith('#wiki') || search.indexOf('doc=') !== -1) {
+          let doc = '';
+          if (search.indexOf('doc=') !== -1) {
+            doc = new URLSearchParams(search).get('doc') || '';
+          } else if (hash.indexOf('?') !== -1) {
+            doc = new URLSearchParams(hash.split('?')[1]).get('doc') || '';
+          }
+          window.location.replace('./wiki/' + (doc ? '?doc=' + encodeURIComponent(doc) : ''));
+          return;
+        }
+
+        const savedScheme = localStorage.getItem('mahiru_color_scheme');
+        const scheme = (savedScheme === 'light' || savedScheme === 'dark') ? savedScheme : 'dark';
         document.documentElement.setAttribute('data-color-scheme', scheme);
+
+        const savedFx = localStorage.getItem('mahiru_hud_fx');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fx = (savedFx === 'on' || savedFx === 'off') ? savedFx : (prefersReduced ? 'off' : 'on');
+        document.documentElement.setAttribute('data-fx', fx);
       } catch (e) {
         document.documentElement.setAttribute('data-color-scheme', 'dark');
+        document.documentElement.setAttribute('data-fx', 'on');
       }
     })();
   </script>
 
-  <!-- Fonts -->
+  <!-- Fonts (Latin + Vietnamese + Japanese) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 
   <!-- Icons & Styles -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark-dimmed.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="./assets/css/style.css">
-  <link rel="icon" href="./assets/img/avatar/user_avatar.png" type="image/png">
+  <link rel="icon" href="./assets/img/avatar/user_avatar.webp" type="image/webp">
 
-  <!-- Markdown Engine & Utilities -->
-  <script defer src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-  <!-- App Scripts -->
-  <script defer src="./assets/js/wiki.js"></script>
   <script defer src="./assets/js/main.js"></script>
 </head>
 <body>
-  <!-- Sticky Header -->
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="#profile" class="site-brand nav-tab-link" data-tab="profile">
-        <img class="brand-avatar" src="./assets/img/avatar/user_avatar.png" alt="Avatar của Huỳnh Ngọc Hoàng Tùng">
-        <span class="brand-name">Huỳnh Ngọc Hoàng Tùng</span>
-      </a>
+  <a href="#main-content" class="skip-link">Bỏ qua tới nội dung</a>
 
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <button type="button" class="nav-tab-btn active" data-tab="profile">Hồ sơ</button>
-        <button type="button" class="nav-tab-btn" data-tab="wiki">Wiki</button>
-        <button type="button" class="nav-tab-btn" data-tab="projects">Dự án</button>
-        <button type="button" class="nav-tab-btn" data-tab="storage">Kho lưu trữ</button>
-      </nav>
+  <!-- Ambient Grid & Cursor Crosshair (FX ON + desktop only) -->
+  <div class="stage-ambient" aria-hidden="true"></div>
+  <div class="stage-crosshair-x" id="crosshair-x" aria-hidden="true"></div>
+  <div class="stage-crosshair-y" id="crosshair-y" aria-hidden="true"></div>
 
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="btn-color-scheme" aria-label="Chuyển giao diện sáng hoặc tối" title="Chuyển giao diện sáng hoặc tối">
-          <i class="fa-solid fa-sun" id="theme-toggle-icon"></i>
+  <!-- ==================================================================
+       TOP-LEFT VIEWFINDER PIN: LIVE DISCORD PRESENCE (748439531761434676)
+       ================================================================== -->
+  <div class="pin-tl">
+    <a href="https://discord.com/users/748439531761434676" target="_blank" rel="noreferrer" class="pin-identity" aria-label="Hồ sơ Discord của mahiru7229">
+      <span class="pin-avatar-wrap">
+        <span class="pin-avatar">
+          <img id="discord-avatar" src="./assets/img/avatar/user_avatar.webp" width="40" height="40" alt="Avatar của Huỳnh Ngọc Hoàng Tùng">
+        </span>
+        <span class="discord-dot" id="discord-status-dot" data-status="offline" aria-hidden="true"></span>
+      </span>
+      <span class="pin-identity-copy">
+        <span class="pin-handle-row">
+          <span class="pin-handle" id="discord-handle">@MAHIRU7229</span>
+          <span class="pin-jp-tag" aria-hidden="true">接続中</span>
+        </span>
+        <span class="pin-meta">
+          <span class="discord-status-label" id="discord-status-text">OFFLINE</span>
+          <span aria-hidden="true">/</span>
+          <span id="hud-clock">--:--:-- ICT</span>
+        </span>
+        <span class="pin-activity" id="discord-activity">待機中 // DANANG 16.05N</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- TOP-RIGHT EDGE SWITCHES -->
+  <div class="pin-tr">
+    <button type="button" class="pin-switch" id="btn-open-cmd" data-open-cmd aria-label="Mở bảng lệnh nhanh (Ctrl+K)">[CMD ^K]</button>
+    <button type="button" class="pin-switch" id="btn-toggle-fx" data-toggle-fx aria-pressed="true" aria-label="Bật hoặc tắt hiệu ứng">[FX:ON]</button>
+    <button type="button" class="pin-switch" id="btn-color-scheme" data-toggle-theme aria-label="Chuyển giao diện sáng hoặc tối">[DARK]</button>
+  </div>
+
+  <!-- BOTTOM-LEFT VERTICAL JAPANESE STRIP (Desktop) -->
+  <div class="pin-bl" aria-hidden="true">電子回路設計 // 電脳領域 // マヒル７２２９ // ダナン工科大</div>
+
+  <!-- ==================================================================
+       BOTTOM-RIGHT AUDIO DECK (YouTube: Hr2XKDeHHIY) + CURSOR TELEMETRY
+       ================================================================== -->
+  <div class="bgm-dock" id="bgm-dock" aria-label="Trình phát nhạc nền">
+    <div class="pin-br" id="cursor-telemetry" aria-hidden="true">X:0000 Y:0000 // 観測中</div>
+    <div id="yt-bgm-mount" class="yt-hidden-mount" aria-hidden="true"></div>
+
+    <div class="bgm-bar">
+      <div class="bgm-eq" id="bgm-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="bgm-meta">
+        <span class="bgm-state" id="bgm-state-label">BGM // 再生待機</span>
+        <span class="bgm-title" id="bgm-title">君にピエロ - LiSA</span>
+      </div>
+
+      <div class="bgm-controls">
+        <button type="button" class="bgm-btn" id="btn-bgm-toggle" aria-pressed="false" aria-label="Phát hoặc tạm dừng nhạc nền">
+          <i class="fa-solid fa-play" id="bgm-toggle-icon" aria-hidden="true"></i>
         </button>
-        <a href="https://github.com/mahiru7229" target="_blank" rel="noreferrer" class="icon-btn" aria-label="GitHub của mahiru7229" title="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        <button type="button" class="icon-btn mobile-menu-toggle" id="btn-mobile-menu" aria-label="Mở menu điều hướng" aria-expanded="false">
-          <i class="fa-solid fa-bars"></i>
+        <button type="button" class="bgm-btn" id="btn-bgm-mute" aria-pressed="false" aria-label="Tắt hoặc bật tiếng nhạc nền">
+          <i class="fa-solid fa-volume-high" id="bgm-mute-icon" aria-hidden="true"></i>
         </button>
+        <input type="range" class="bgm-volume" id="bgm-volume" min="0" max="100" value="45" aria-label="Âm lượng nhạc nền">
+        <a href="https://youtu.be/Hr2XKDeHHIY" target="_blank" rel="noreferrer" class="bgm-yt-link" aria-label="Mở bài hát trên YouTube">YT ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       FULL-BLEED EXPERIMENTAL CANVAS
+       ================================================================== -->
+  <main id="main-content" class="anti-canvas">
+    <!-- STAGE 1: FRACTURED ANIME POSTER + TYPEWRITER + GIANT PORTALS -->
+    <section class="stage-hero" id="stage-hero" aria-label="Trang chủ">
+      <div class="poster-art-frame" aria-hidden="true">
+        <div class="poster-art-slice">
+          <div class="hero-artwork" id="hero-artwork"></div>
+          <div class="poster-art-scrim"></div>
+        </div>
+        <div class="poster-seam-line">
+          <span class="seam-pulse"></span>
+        </div>
+      </div>
+
+      <div class="poster-ghost-num" aria-hidden="true">7229</div>
+      <div class="poster-ghost-jp" aria-hidden="true">電子回路</div>
+
+      <div class="poster-foreground">
+        <h1 class="poster-name">
+          <span class="name-line">HUỲNH NGỌC</span>
+          <span class="name-line name-shift">HOÀNG TÙNG</span>
+        </h1>
+
+        <div class="typewriter-strip" aria-live="polite">
+          <span class="tw-prefix" aria-hidden="true">&gt;&gt;</span>
+          <span class="tw-text" id="typewriter-text">Mình thích làm mạch điện tử</span>
+          <span class="tw-cursor" aria-hidden="true"></span>
+        </div>
+
+        <div class="poster-manifesto">
+          <p class="manifesto-kicker">@mahiru7229 // 電子工学 // KHOA ĐTVT - BÁCH KHOA ĐÀ NẴNG</p>
+          <p class="manifesto-copy">
+            Sinh viên ngành Điện tử tại Đại học Bách khoa Đà Nẵng. Yêu thích thiết kế và làm mạch điện tử, mày mò phần cứng, viết phần mềm đi kèm, rồi thư giãn cùng game, nhạc và anime.
+          </p>
+        </div>
+
+        <!-- Giant Typographic Portal Slashes -->
+        <nav class="portal-slashes" aria-label="Cổng điều hướng chính">
+          <a class="portal-slash slash-a" href="./wiki/">
+            <span class="slash-idx">01</span>
+            <span class="slash-title" data-scramble="WIKI">WIKI</span>
+            <span class="slash-jp" aria-hidden="true">記録</span>
+            <span class="slash-desc">Thư viện ghi chép</span>
+            <span class="slash-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="portal-slash slash-b" href="#works">
+            <span class="slash-idx">02</span>
+            <span class="slash-title" data-scramble="WORKS">WORKS</span>
+            <span class="slash-jp" aria-hidden="true">作品</span>
+            <span class="slash-desc">Cuộn ngang xem dự án</span>
+            <span class="slash-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="portal-slash slash-c" href="./mcwmcc/">
+            <span class="slash-idx">03</span>
+            <span class="slash-title" data-scramble="MCW '27">MCW '27</span>
+            <span class="slash-jp" aria-hidden="true">大会</span>
+            <span class="slash-desc">Bách khoa giải đấu EN/VI</span>
+            <span class="slash-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="portal-slash slash-d" href="#signal">
+            <span class="slash-idx">04</span>
+            <span class="slash-title" data-scramble="SIGNAL">SIGNAL</span>
+            <span class="slash-jp" aria-hidden="true">信号</span>
+            <span class="slash-desc">Thông tin &amp; Discord</span>
+            <span class="slash-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <button type="button" class="portal-slash slash-e" id="btn-open-void">
+            <span class="slash-idx">05</span>
+            <span class="slash-title" data-scramble="VOID">VOID</span>
+            <span class="slash-jp" aria-hidden="true">虚無</span>
+            <span class="slash-desc">Kho lưu trữ</span>
+            <span class="slash-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- KINETIC DIAGONAL SEAM TICKER -->
+    <div class="ticker-band-wrap" aria-hidden="true">
+      <div class="ticker-band">
+        <div class="ticker-track">
+          <span>// 作品一覧 // SELECTED WORKS // 横スクロール対応 // DRAG OR SCROLL SIDEWAYS // 04 INDEXED MODULES // 電脳領域</span>
+          <span>// 作品一覧 // SELECTED WORKS // 横スクロール対応 // DRAG OR SCROLL SIDEWAYS // 04 INDEXED MODULES // 電脳領域</span>
+          <span>// 作品一覧 // SELECTED WORKS // 横スクロール対応 // DRAG OR SCROLL SIDEWAYS // 04 INDEXED MODULES // 電脳領域</span>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav class="mobile-nav-drawer" id="mobile-nav" aria-label="Menu di động">
-      <button type="button" class="nav-tab-btn active" data-tab="profile">Hồ sơ</button>
-      <button type="button" class="nav-tab-btn" data-tab="wiki">Wiki</button>
-      <button type="button" class="nav-tab-btn" data-tab="projects">Dự án</button>
-      <button type="button" class="nav-tab-btn" data-tab="storage">Kho lưu trữ</button>
-    </nav>
-  </header>
+    <!-- STAGE 2: FULL-BLEED HORIZONTAL SPATIAL WORKS STRIP (04 WORKS) -->
+    <section class="stage-works" id="works" aria-labelledby="works-heading">
+      <header class="works-head reveal-el">
+        <div class="works-head-left">
+          <span class="stage-code">02 // 作品アーカイブ</span>
+          <h2 id="works-heading" class="works-title">PHẦN MỀM &amp; DỰ ÁN</h2>
+        </div>
 
-  <div class="page-shell">
-    <!-- ==================================================================
-         VIEW 1: PROFILE
-         ================================================================== -->
-    <main class="view-section active" id="view-profile">
-      <div class="editorial-container">
-        <section class="profile-hero" aria-label="Giới thiệu cá nhân">
-          <div class="hero-artwork-frame">
-            <div class="hero-artwork" id="hero-artwork" aria-hidden="true"></div>
-            <img class="hero-avatar" src="./assets/img/avatar/user_avatar.png" alt="Huỳnh Ngọc Hoàng Tùng">
+        <div class="works-controls">
+          <span class="works-counter" id="works-counter" aria-live="polite">01 / 04</span>
+          <button type="button" class="works-nav-btn" id="btn-works-prev" aria-label="Cuộn sang trái">←</button>
+          <button type="button" class="works-nav-btn" id="btn-works-next" aria-label="Cuộn sang phải">→</button>
+        </div>
+      </header>
+
+      <div class="works-track" id="works-track" tabindex="0" aria-label="Danh sách dự án cuộn ngang">
+        <article class="work-monolith mono-a reveal-el" data-slot="01">
+          <span class="mono-ghost" aria-hidden="true">01</span>
+          <span class="mono-tag">RELEASE // v1.4.0</span>
+          <h3>MCW Launcher: Rust Edition</h3>
+          <p>Trình khởi chạy Minecraft viết thuần Rust (~45-70 MB RAM khi nghỉ), giao diện UI v2.0 Library Grid, hỗ trợ Vanilla cùng 8 mod loader (Fabric, Quilt, Forge, NeoForge, OptiFine, Babric, OrnitheMC, Legacy Fabric), Prism OneSixPatch/JarMods, 5 nguồn modpack, tải Zero-copy HTTP/2, Skin/Cape 3D, bảo mật 2 lớp Minecraft2Shell và tự cấp phát Java Temurin.</p>
+          <div class="mono-stack">Rust / egui / Tokio / 8 Loaders / v1.4.0</div>
+          <div class="mono-links">
+            <a href="https://mcwlauncher.pages.dev/" target="_blank" rel="noreferrer">Mở cổng tải ↗</a>
+            <a href="https://github.com/mahiru7229/mcw-launcher-rust" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
+        </article>
 
-          <div class="hero-identity">
-            <h1 class="profile-name">Huỳnh Ngọc Hoàng Tùng</h1>
-            <div class="profile-byline">
-              <span>@mahiru7229</span>
-              <span>Đà Nẵng, Việt Nam</span>
-              <span>Đại học Bách khoa Đà Nẵng</span>
-            </div>
-            <p class="profile-summary">
-              Sinh viên kỹ thuật tại Đại học Bách khoa Đà Nẵng, phát triển phần mềm desktop bằng Rust và Python, hạ tầng web trên Cloudflare Pages và hệ sinh thái Minecraft. Tác giả của MCW Launcher: Rust Edition, Track21 và dự án máy chủ Beyond the Horizon.
-            </p>
-            <div class="hero-actions">
-              <button type="button" class="btn-solid" id="hero-open-wiki">Đọc Wiki</button>
-              <a class="btn-outline" href="https://mcwlauncher.pages.dev/" target="_blank" rel="noreferrer">Mở MCW Launcher</a>
-              <a class="btn-outline" href="https://github.com/mahiru7229" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
+        <article class="work-monolith mono-b reveal-el" data-slot="02">
+          <span class="mono-ghost" aria-hidden="true">02</span>
+          <span class="mono-tag">CDN // v1.4.0</span>
+          <h3>MCW Web Portal &amp; Edge CDN</h3>
+          <p>Cổng tải xuống (mcw-web) và máy chủ phân phối bản phát hành (mcw-download.pages.dev) dùng Cloudflare Edge Cache, kiểm tra SHA-256, hỗ trợ HTTP Range resume và dự phòng tự động về GitHub Releases.</p>
+          <div class="mono-stack">React / Vite / Cloudflare Pages</div>
+          <div class="mono-links">
+            <a href="https://github.com/mahiru7229/mcw-web" target="_blank" rel="noreferrer">mcw-web ↗</a>
+            <a href="https://github.com/mahiru7229/mcw-download" target="_blank" rel="noreferrer">mcw-download ↗</a>
           </div>
-        </section>
+        </article>
 
-        <div class="editorial-sections">
-          <!-- Row 1: Main Projects -->
-          <section class="editorial-row">
-            <div class="editorial-label">
-              <h2>Dự án chính</h2>
-            </div>
-            <div class="editorial-content">
-              <div class="index-list">
-                <article class="index-item">
-                  <div class="index-item-head">
-                    <h3>MCW Launcher: Rust Edition</h3>
-                    <div class="index-item-actions">
-                      <a class="text-link" href="https://mcwlauncher.pages.dev/" target="_blank" rel="noreferrer">Mở MCW Launcher</a>
-                      <a class="text-link" href="https://github.com/mahiru7229/mcw-launcher-rust" target="_blank" rel="noreferrer">Mã nguồn Rust</a>
-                    </div>
-                  </div>
-                  <p>Thế hệ mới của MCW Launcher viết thuần Rust (egui/eframe, tokio), quản lý đa instance, 5 nguồn modpack, xem Skin/Cape 3D và tự động cập nhật qua Cloudflare Edge CDN.</p>
-                </article>
+        <article class="work-monolith mono-c reveal-el" data-slot="03">
+          <span class="mono-ghost" aria-hidden="true">03</span>
+          <span class="mono-tag">SERVER // JAVA 25</span>
+          <h3>Beyond the Horizon</h3>
+          <p>Máy chủ sự kiện sinh tồn phiêu lưu Minecraft trên PaperMC gồm plugin module 6 vai trò (Guardian, Hunter, Sniper, Arcanist, Medic, Engineer), nhiệm vụ, boss, datapack địa hình và mod client tùy biến.</p>
+          <div class="mono-stack">Java 25 / PaperMC / Gradle Kotlin DSL</div>
+          <div class="mono-links">
+            <span class="mono-pill">EVENT // PAPERMC</span>
+          </div>
+        </article>
 
-                <article class="index-item">
-                  <div class="index-item-head">
-                    <h3>Track21</h3>
-                    <button type="button" class="text-link" onclick="openWikiDoc('02-du-an/track21.md');">Xem chi tiết trên Wiki</button>
-                  </div>
-                  <p>Công cụ desktop bằng Rust để trích xuất, trộn và đóng gói lại nhiều luồng âm thanh tách biệt (game, micro, Discord) từ bản ghi OBS theo hàng đợi.</p>
-                </article>
+        <article class="work-monolith mono-a reveal-el" data-slot="04">
+          <span class="mono-ghost" aria-hidden="true">04</span>
+          <span class="mono-tag">WIKI // EN / VI</span>
+          <h3>The MCW '27 Wiki</h3>
+          <p>Trang bách khoa gameplay và luật thi đấu song ngữ EN/VI độc lập tại /mcwmcc/ cho giải đấu Minecraft 26.4.1 với 13 minigame, 10 đội thi đấu, cơ chế Decision Dome và bảng tính điểm.</p>
+          <div class="mono-stack">Minecraft 26.4.1 / Fabric / Static Wiki</div>
+          <div class="mono-links">
+            <a href="./mcwmcc/">Mở MCW '27 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-                <article class="index-item">
-                  <div class="index-item-head">
-                    <h3>Beyond the Horizon</h3>
-                    <button type="button" class="text-link" onclick="openWikiDoc('02-du-an/beyond-the-horizon.md');">Xem chi tiết trên Wiki</button>
-                  </div>
-                  <p>Dự án máy chủ sự kiện sinh tồn phiêu lưu Minecraft trên PaperMC (Java 25) gồm plugin 6 vai trò nhân vật, hệ thống nhiệm vụ, boss và datapack địa hình.</p>
-                </article>
+    <!-- STAGE 3: RAW ASYMMETRIC TELEMETRY & GIANT SIGNAL WALL -->
+    <section class="stage-signal" id="signal" aria-labelledby="signal-heading">
+      <div class="signal-specs reveal-el">
+        <span class="stage-code">03 // 通信・プロフィール</span>
+        <h2 id="signal-heading" class="signal-heading">THÔNG TIN &amp; LIÊN HỆ</h2>
 
-                <article class="index-item">
-                  <div class="index-item-head">
-                    <h3>The MCW '27: MC Championship Wiki</h3>
-                    <a class="text-link" href="./mcwmcc/">Mở Wiki MCW '27</a>
-                  </div>
-                  <p>Trang bách khoa gameplay độc lập cho giải đấu The MCW '27 gồm 13 minigame, 10 đội thi đấu, cơ chế Decision Dome và bảng tính điểm.</p>
-                </article>
-
-                <article class="index-item">
-                  <div class="index-item-head">
-                    <h3>Thư viện Wiki</h3>
-                    <button type="button" class="text-link" onclick="switchToTab('wiki');">Mở Wiki</button>
-                  </div>
-                  <p>Kho ghi chép học tập, tài liệu dự án, hướng dẫn lập trình và ôn tập PBL đồng bộ từ thư mục mã nguồn.</p>
-                </article>
-              </div>
-            </div>
-          </section>
-
-          <!-- Row 2: Education & Tools -->
-          <section class="editorial-row">
-            <div class="editorial-label">
-              <h2>Học vấn và công cụ</h2>
-            </div>
-            <div class="editorial-content">
-              <div class="spec-list">
-                <div class="spec-item">
-                  <h3>Trường Đại học Bách khoa — Đại học Đà Nẵng</h3>
-                  <p>Sinh viên khối ngành Kỹ thuật, niên khóa 2026 đến nay. Nghiên cứu lập trình hệ thống, công cụ desktop và phát triển phần mềm thực tế.</p>
-                </div>
-                <div class="spec-item">
-                  <h3>Ngôn ngữ và nền tảng</h3>
-                  <p>Rust (egui/eframe, tokio, rayon, rusqlite), Python (CLI, JSON-RPC 2.0, tự động hóa), Java 25 (PaperMC plugin, Gradle Kotlin DSL), C++, cùng React/Vite và Cloudflare Pages Functions.</p>
-                </div>
-                <div class="spec-item">
-                  <h3>Trò chơi và hệ sinh thái</h3>
-                  <p>Modding Minecraft (Fabric, Forge, PaperMC, Datapacks), tối ưu tham số JVM; giải trí cùng VALORANT, Genshin Impact, osu! và Terraria.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Row 3: Contact -->
-          <section class="editorial-row">
-            <div class="editorial-label">
-              <h2>Liên hệ</h2>
-            </div>
-            <div class="editorial-content">
-              <div class="contact-links">
-                <a class="text-link" href="https://github.com/mahiru7229" target="_blank" rel="noreferrer">GitHub</a>
-                <a class="text-link" href="https://www.youtube.com/@mahiru7229" target="_blank" rel="noreferrer">YouTube</a>
-                <a class="text-link" href="https://www.facebook.com/mahiru7229/" target="_blank" rel="noreferrer">Facebook</a>
-                <a class="text-link" href="https://twitter.com/mahiru7229" target="_blank" rel="noreferrer">X (Twitter)</a>
-                <button type="button" class="btn-outline btn-sm" id="copy-discord">Sao chép Discord</button>
-                <span class="copy-feedback" id="discord-copy-status" aria-live="polite"></span>
-              </div>
-            </div>
-          </section>
+        <div class="raw-spec-list">
+          <div class="raw-spec-row">
+            <span class="raw-key">EDU // ĐTVT 2026+</span>
+            <span class="raw-val">Ngành Điện tử - Trường Đại học Bách khoa, Đại học Đà Nẵng</span>
+          </div>
+          <div class="raw-spec-row">
+            <span class="raw-key">ELECTRONICS // 電子</span>
+            <span class="raw-val">Thiết kế &amp; lắp ráp mạch điện tử, phần cứng nhúng, đo kiểm &amp; xử lý tín hiệu</span>
+          </div>
+          <div class="raw-spec-row">
+            <span class="raw-key">SOFTWARE // STACK</span>
+            <span class="raw-val">Rust, C/C++, Python, Java 25, React/Vite, Cloudflare Pages</span>
+          </div>
+          <div class="raw-spec-row">
+            <span class="raw-key">VIBES // 趣味</span>
+            <span class="raw-val">Mạch điện tử, Minecraft, VALORANT, Genshin Impact, osu!, Terraria, nhạc &amp; anime</span>
+          </div>
+          <div class="raw-spec-row">
+            <span class="raw-key">DISCORD // LIVE ID</span>
+            <a href="https://discord.com/users/748439531761434676" target="_blank" rel="noreferrer" class="raw-val raw-link">748439531761434676 ↗</a>
+          </div>
         </div>
       </div>
-    </main>
 
-    <!-- ==================================================================
-         VIEW 2: WIKI
-         ================================================================== -->
-    <main class="view-section" id="view-wiki">
-      <div class="wiki-workspace" id="wiki-container">
-        <!-- Mobile Quick Bar -->
-        <div class="wiki-mobile-bar">
-          <button type="button" class="btn-mobile-wiki" id="btn-open-mobile-tree">
-            <i class="fa-solid fa-folder-tree"></i>
-            <span>Danh mục</span>
-            <span class="mobile-doc-count" id="mobile-doc-count">13</span>
-          </button>
-          <button type="button" class="btn-mobile-wiki" id="btn-open-mobile-toc">
-            <i class="fa-solid fa-list-ul"></i>
-            <span>Mục lục</span>
-          </button>
-        </div>
+      <div class="signal-wall" aria-label="Kênh liên hệ">
+        <a class="signal-slab reveal-el" href="https://github.com/mahiru7229" target="_blank" rel="noreferrer">
+          <span class="slab-label">GITHUB</span>
+          <span class="slab-sub">@mahiru7229</span>
+          <span class="slab-arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <div class="wiki-drawer-backdrop" id="wiki-mobile-backdrop"></div>
+        <a class="signal-slab reveal-el" href="https://www.youtube.com/@mahiru7229" target="_blank" rel="noreferrer">
+          <span class="slab-label">YOUTUBE</span>
+          <span class="slab-sub">@mahiru7229</span>
+          <span class="slab-arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <div class="wiki-layout-grid" id="wiki-layout-grid">
-          <!-- Left Sidebar: Folder Tree -->
-          <aside class="wiki-sidebar" id="wiki-sidebar-tree" aria-label="Danh mục tài liệu Wiki">
-            <div class="sidebar-header">
-              <div class="sidebar-title-row">
-                <h2>Danh mục</h2>
-                <div class="sidebar-head-actions">
-                  <span class="doc-count-text" id="wiki-doc-count">13 tài liệu</span>
-                  <button type="button" class="icon-btn mobile-only" id="btn-close-mobile-tree" aria-label="Đóng danh mục">
-                    <i class="fa-solid fa-xmark"></i>
-                  </button>
-                </div>
-              </div>
-              <div class="wiki-search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="search" class="wiki-search-input" id="wiki-search-input" placeholder="Tìm tài liệu…" aria-label="Tìm tài liệu trong Wiki">
-              </div>
-            </div>
+        <a class="signal-slab reveal-el" href="https://www.facebook.com/mahiru7229/" target="_blank" rel="noreferrer">
+          <span class="slab-label">FACEBOOK</span>
+          <span class="slab-sub">/mahiru7229</span>
+          <span class="slab-arrow" aria-hidden="true">↗</span>
+        </a>
 
-            <div class="wiki-tree-list" id="wiki-tree-container">
-              <!-- Populated by wiki.js -->
-            </div>
+        <a class="signal-slab reveal-el" href="https://twitter.com/mahiru7229" target="_blank" rel="noreferrer">
+          <span class="slab-label">X / TWITTER</span>
+          <span class="slab-sub">@mahiru7229</span>
+          <span class="slab-arrow" aria-hidden="true">↗</span>
+        </a>
 
-            <div class="sidebar-footer">
-              <span class="wiki-footer-source">Đồng bộ từ thư mục wiki</span>
-              <a href="https://github.com/mahiru7229/mahiru7229.github.io/tree/main/wiki" target="_blank" rel="noreferrer" class="text-link">GitHub</a>
-            </div>
-          </aside>
-
-          <!-- Center Reader -->
-          <article class="wiki-reader-panel" id="wiki-reader-wrapper">
-            <div class="reader-topbar">
-              <nav class="wiki-breadcrumbs" aria-label="Đường dẫn bài viết">
-                <button type="button" class="crumb-root" onclick="switchToTab('wiki');">Wiki</button>
-                <span class="crumb-sep" aria-hidden="true">/</span>
-                <span class="crumb-cat" id="wiki-view-crumb-cat">Chuyên mục</span>
-                <span class="crumb-sep" aria-hidden="true">/</span>
-                <span class="crumb-doc" id="wiki-view-crumb-doc">Tài liệu</span>
-              </nav>
-
-              <div class="reader-controls">
-                <button type="button" class="tool-btn desktop-only" id="btn-toggle-sidebar" title="Ẩn hoặc hiện danh mục">
-                  <i class="fa-solid fa-bars-staggered"></i>
-                </button>
-
-                <div class="in-doc-search-wrap">
-                  <i class="fa-solid fa-magnifying-glass"></i>
-                  <input type="search" class="in-doc-search-input" id="wiki-in-doc-search" placeholder="Tìm trong bài…" aria-label="Tìm trong bài viết">
-                  <span class="match-count" id="in-doc-match-count"></span>
-                </div>
-
-                <button type="button" class="tool-btn" id="btn-font-smaller" title="Giảm cỡ chữ">A-</button>
-                <button type="button" class="tool-btn" id="btn-font-larger" title="Tăng cỡ chữ">A+</button>
-
-                <button type="button" class="tool-btn" id="btn-copy-raw" title="Sao chép mã nguồn Markdown">
-                  <i class="fa-regular fa-copy"></i>
-                  <span class="btn-label-desktop">Sao chép Markdown</span>
-                </button>
-
-                <button type="button" class="tool-btn" id="btn-print-doc" title="In trang">
-                  <i class="fa-solid fa-print"></i>
-                  <span class="btn-label-desktop">In trang</span>
-                </button>
-
-                <button type="button" class="tool-btn desktop-only" id="btn-toggle-toc" title="Ẩn hoặc hiện mục lục">
-                  <i class="fa-solid fa-table-list"></i>
-                </button>
-              </div>
-            </div>
-
-            <header class="doc-article-header">
-              <h1 class="doc-article-title" id="wiki-view-title">Đang tải tài liệu…</h1>
-              <div class="doc-article-meta">
-                <span class="doc-meta-cat" id="wiki-view-category">Giới thiệu</span>
-                <span id="wiki-view-readtime">3 phút đọc</span>
-                <span id="wiki-view-words">0 từ</span>
-              </div>
-            </header>
-
-            <div class="wiki-markdown-body" id="wiki-reader-content">
-              <div class="wiki-loading-state">Đang tải nội dung bài viết…</div>
-            </div>
-
-            <footer class="wiki-prev-next" id="wiki-prev-next" aria-label="Điều hướng bài viết kế tiếp">
-              <!-- Populated by wiki.js -->
-            </footer>
-          </article>
-
-          <!-- Right TOC -->
-          <aside class="wiki-toc-sidebar" id="wiki-toc-sidebar" aria-label="Mục lục trên trang này">
-            <div class="toc-header">
-              <span class="toc-title">Trên trang này</span>
-              <button type="button" class="icon-btn mobile-only" id="btn-close-mobile-toc" aria-label="Đóng mục lục">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <nav class="wiki-toc-list" id="wiki-toc-list">
-              <!-- Populated by wiki.js -->
-            </nav>
-          </aside>
-        </div>
+        <button type="button" class="signal-slab signal-copy reveal-el" id="copy-discord">
+          <span class="slab-label">DISCORD</span>
+          <span class="slab-sub" id="discord-copy-label">OFFLINE - @mahiru7229 [COPY]</span>
+          <span class="slab-arrow" aria-hidden="true">⎘</span>
+        </button>
+        <span class="sr-only" id="discord-copy-status" aria-live="polite"></span>
       </div>
-    </main>
+    </section>
 
-    <!-- ==================================================================
-         VIEW 3: PROJECTS
-         ================================================================== -->
-    <main class="view-section" id="view-projects">
-      <div class="editorial-container">
-        <header class="page-intro">
-          <h1>Dự án và phần mềm</h1>
-          <p>Các công cụ mã nguồn mở, thư viện xử lý và thử nghiệm lập trình mình đang xây dựng.</p>
-        </header>
+    <footer class="anti-colophon">
+      <span>MAHIRU7229 // マヒル</span>
+      <a href="#stage-hero" class="colophon-top">↑ TOP</a>
+    </footer>
+  </main>
 
-        <div class="projects-editorial-list">
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">Rust, egui/eframe, Tokio, Windows &amp; Linux</span>
-            </div>
-            <div class="project-row-body">
-              <h2>MCW Launcher: Rust Edition (v1.3.3)</h2>
-              <p>Trình khởi chạy Minecraft viết thuần Rust (~45–70 MB RAM khi nghỉ), hỗ trợ Vanilla, Fabric, Quilt, Forge, NeoForge, OptiFine; tích hợp 5 nguồn modpack (Modrinth, CurseForge, FTB, ATLauncher, Technic), trình xem Skin/Cape 3D, bảo mật Minecraft2Shell và tự động cấp phát Java Temurin.</p>
-              <div class="project-actions">
-                <a class="btn-outline btn-sm" href="https://mcwlauncher.pages.dev/" target="_blank" rel="noreferrer">Mở cổng tải xuống</a>
-                <a class="btn-outline btn-sm" href="https://github.com/mahiru7229/mcw-launcher-rust" target="_blank" rel="noreferrer">Mã nguồn GitHub</a>
-              </div>
-            </div>
-          </article>
+  <!-- ==================================================================
+       VOID OVERLAY: EMPTY STORAGE (KEEP #view-storage EMPTY!)
+       ================================================================== -->
+  <div class="void-overlay" id="void-overlay" hidden role="dialog" aria-modal="true" aria-label="Kho lưu trữ trống">
+    <button type="button" class="void-exit-btn" id="btn-close-void">← QUAY LẠI [ESC]</button>
+    <section id="view-storage"></section>
+  </div>
 
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">React, Vite, Tailwind CSS, Cloudflare Pages Functions</span>
-            </div>
-            <div class="project-row-body">
-              <h2>MCW Web Portal &amp; Edge CDN</h2>
-              <p>Cổng giới thiệu tải xuống (mcw-web) và máy chủ phân phối bản phát hành (mcw-download.pages.dev) dùng Cloudflare Edge Cache, hỗ trợ kiểm tra SHA-256, HTTP Range resume và dự phòng tự động về GitHub Releases.</p>
-              <div class="project-actions">
-                <a class="btn-outline btn-sm" href="https://github.com/mahiru7229/mcw-web" target="_blank" rel="noreferrer">Xem mcw-web</a>
-                <a class="btn-outline btn-sm" href="https://github.com/mahiru7229/mcw-download" target="_blank" rel="noreferrer">Xem mcw-download</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">Rust, egui, Xử lý âm thanh OBS (Nội bộ)</span>
-            </div>
-            <div class="project-row-body">
-              <h2>Track21</h2>
-              <p>Ứng dụng desktop tối giản xử lý hàng loạt tệp ghi hình gameplay nhiều luồng âm thanh (trích xuất từng track, trộn mix hoặc giữ riêng luồng kèm video gốc qua hàng đợi tác vụ).</p>
-              <div class="project-actions">
-                <button type="button" class="btn-outline btn-sm" onclick="openWikiDoc('02-du-an/track21.md');">Đọc tài liệu trên Wiki</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">Java 25, PaperMC, Gradle Kotlin DSL, Datapacks</span>
-            </div>
-            <div class="project-row-body">
-              <h2>Beyond the Horizon</h2>
-              <p>Dự án máy chủ sự kiện Minecraft kết hợp plugin Paper dạng module (BeyondHorizon) với 6 vai trò (Guardian, Hunter, Sniper, Arcanist, Medic, Engineer), nhiệm vụ, boss, datapack địa hình và mod client tùy biến.</p>
-              <div class="project-actions">
-                <button type="button" class="btn-outline btn-sm" onclick="openWikiDoc('02-du-an/beyond-the-horizon.md');">Đọc tổng quan trên Wiki</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">Minecraft 26.4.1, PaperMC, Fabric (mcc_hud), Static Wiki</span>
-            </div>
-            <div class="project-row-body">
-              <h2>The MCW '27: MC Championship Wiki</h2>
-              <p>Cổng tra cứu gameplay và luật thi đấu độc lập tại /mcwmcc/ với 18 tài liệu Markdown cho 13 minigame (PvP, Team, Movement, Finale), hỗ trợ ảnh Lightbox và video.</p>
-              <div class="project-actions">
-                <a class="btn-outline btn-sm" href="./mcwmcc/">Mở trang MCW '27</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">Python 3, PySide6, JSON-RPC 2.0 (Đã lưu trữ)</span>
-            </div>
-            <div class="project-row-body">
-              <h2>MCW Launcher (Python) &amp; MCW Core</h2>
-              <p>Phiên bản tiền nhiệm của MCW Launcher và nhân xử lý headless mcw_core, hiện đã chuyển sang lưu trữ sau khi hoàn thiện bản Rust Edition; vẫn giữ tài liệu tham khảo và hỗ trợ di chuyển dữ liệu sang bản mới.</p>
-              <div class="project-actions">
-                <a class="btn-outline btn-sm" href="./mcw_core/index.html">Xem tài liệu MCW Core</a>
-                <a class="btn-outline btn-sm" href="https://github.com/mahiru7229/mcw-launcher" target="_blank" rel="noreferrer">Kho Python Legacy</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-row-meta">
-              <span class="project-stack">C++, Python, Minecraft Modpack</span>
-            </div>
-            <div class="project-row-body">
-              <h2>Các thử nghiệm khác trên GitHub</h2>
-              <p>Dự án game 2D Sandbox (game), các bài giải thuật C++ (solve-cpp), bot Discord, công cụ Python nhỏ và gói modpack Minecraft tùy chỉnh.</p>
-              <div class="project-actions">
-                <a class="btn-outline btn-sm" href="https://github.com/mahiru7229" target="_blank" rel="noreferrer">Xem tất cả trên GitHub</a>
-                <a class="btn-outline btn-sm" href="./mod_pack/index.html">Trang Modpack</a>
-              </div>
-            </div>
-          </article>
-        </div>
+  <!-- ==================================================================
+       COMMAND HUD MODAL (Ctrl+K)
+       ================================================================== -->
+  <div class="cmd-hud-backdrop" id="cmd-hud-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-hud-title">
+    <div class="cmd-hud-panel">
+      <div class="cmd-hud-header">
+        <span class="cmd-hud-title" id="cmd-hud-title">COMMAND HUD // コマンド検索</span>
+        <button type="button" class="cmd-close-btn" id="btn-close-cmd" aria-label="Đóng bảng lệnh">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
       </div>
-    </main>
 
-    <!-- ==================================================================
-         VIEW 4: STORAGE (EMPTY)
-         ================================================================== -->
-    <main class="view-section" id="view-storage"></main>
+      <div class="cmd-input-wrap">
+        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+        <input type="search" id="cmd-hud-input" class="cmd-hud-input" placeholder="Tìm cổng, dự án hoặc thao tác..." autocomplete="off" aria-label="Tìm kiếm nhanh trong bảng lệnh">
+      </div>
+
+      <div class="cmd-results-list" id="cmd-hud-results" role="listbox" aria-label="Kết quả lệnh nhanh"></div>
+
+      <div class="cmd-hud-footer" aria-hidden="true">
+        <span><kbd>↑↓</kbd> chọn</span>
+        <span><kbd>Enter</kbd> mở</span>
+        <span><kbd>Esc</kbd> đóng</span>
+      </div>
+    </div>
   </div>
 </body>
 </html>
