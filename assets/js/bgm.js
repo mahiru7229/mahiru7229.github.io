@@ -173,6 +173,13 @@
     const tenderMemBtn = document.getElementById('btn-tender-memory');
     const btnCloseTender = document.getElementById('btn-close-tender');
 
+    // Entry Gate & Water-Ripple Canvas
+    const entryGate = document.getElementById('entry-gate');
+    const gateTrackEl = document.getElementById('gate-track-name');
+    const gateMuteBtn = document.getElementById('btn-gate-mute');
+    const rippleCanvas = document.getElementById('entry-ripple-canvas');
+    const rippleCtx = rippleCanvas ? rippleCanvas.getContext('2d') : null;
+
     const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
     function isFxActive() {
@@ -229,7 +236,136 @@
     let userInteracted = false;
     let userPaused = false;
     let awaitingUnlock = false;
+    let gateDismissed = !entryGate;
+    let gateTriggered = false;
+    let gateMuted = false;
     let trackStartEpoch = performance.now();
+
+    function playWaterRipple(originX, originY) {
+        if (!rippleCanvas || !rippleCtx || (reducedMotionQuery && reducedMotionQuery.matches)) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        rippleCanvas.width = w;
+        rippleCanvas.height = h;
+        const maxR = Math.hypot(Math.max(originX, w - originX), Math.max(originY, h - originY)) + 60;
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim() || '#22D3EE';
+        const violet = getComputedStyle(document.documentElement).getPropertyValue('--violet-hi').trim() || '#C084FC';
+        const rings = [
+            { delay: 0, dur: 820, lw: 4.5, color: '#FFFFFF' },
+            { delay: 95, dur: 860, lw: 3.5, color: accent },
+            { delay: 195, dur: 900, lw: 2.5, color: violet },
+            { delay: 300, dur: 920, lw: 1.6, color: accent }
+        ];
+        const start = performance.now();
+
+        function frame(now) {
+            const elapsed = now - start;
+            rippleCtx.clearRect(0, 0, w, h);
+
+            // Brief soft glow flash at click point
+            if (elapsed < 340) {
+                const p = elapsed / 340;
+                const gr = 12 + p * 120;
+                const grad = rippleCtx.createRadialGradient(originX, originY, 0, originX, originY, gr);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${(1 - p) * 0.42})`);
+                grad.addColorStop(0.45, `rgba(34, 211, 238, ${(1 - p) * 0.25})`);
+                grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+                rippleCtx.fillStyle = grad;
+                rippleCtx.beginPath();
+                rippleCtx.arc(originX, originY, gr, 0, Math.PI * 2);
+                rippleCtx.fill();
+            }
+
+            let active = false;
+            rings.forEach(ring => {
+                const t = (elapsed - ring.delay) / ring.dur;
+                if (t < 0) { active = true; return; }
+                if (t >= 1) return;
+                active = true;
+                const eased = 1 - Math.pow(1 - t, 3);
+                const r = 10 + eased * maxR;
+                rippleCtx.save();
+                rippleCtx.globalAlpha = Math.max(0, (1 - t) * 0.9);
+                rippleCtx.strokeStyle = ring.color;
+                rippleCtx.lineWidth = ring.lw * (1 - t * 0.65);
+                rippleCtx.beginPath();
+                rippleCtx.arc(originX, originY, r, 0, Math.PI * 2);
+                rippleCtx.stroke();
+                rippleCtx.restore();
+            });
+
+            if (active) {
+                requestAnimationFrame(frame);
+            } else {
+                rippleCtx.clearRect(0, 0, w, h);
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function enterSite(originX, originY, muted = false) {
+        if (gateDismissed) return;
+        gateDismissed = true;
+        gateTriggered = true;
+        gateMuted = Boolean(muted);
+        userInteracted = true;
+
+        playWaterRipple(originX, originY);
+        document.documentElement.classList.remove('gate-locked');
+        document.body.classList.remove('gate-locked');
+        if (entryGate) {
+            entryGate.classList.add('is-opening');
+            setTimeout(() => { entryGate.hidden = true; }, 760);
+        }
+
+        if (gateMuted) {
+            bgmMuted = true;
+            userPaused = true;
+            setUnlockPrompt(false);
+            if (muteBtn) muteBtn.setAttribute('aria-pressed', 'true');
+            if (muteIcon) muteIcon.className = 'fa-solid fa-volume-xmark';
+            if (ytReady && ytPlayer) {
+                try { ytPlayer.mute(); } catch (e) {}
+            }
+            syncUiState('BGM // ĐÃ TẮT TIẾNG', false);
+            return;
+        }
+
+        // Trigger unmuted playback at 30% synchronously inside the click gesture
+        bgmMuted = false;
+        userPaused = false;
+        setUnlockPrompt(false);
+        if (ytReady && ytPlayer) {
+            try { ytPlayer.unMute(); } catch (e) {}
+            try { ytPlayer.setVolume(savedVolume); } catch (e) {}
+            try { ytPlayer.playVideo(); } catch (e) {}
+            syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
+        } else {
+            syncUiState(`BGM // 読込中 ${savedVolume}%`, false);
+            ensureYouTubeApi();
+        }
+    }
+
+    if (entryGate) {
+        entryGate.addEventListener('click', e => {
+            if (e.target && e.target.closest && e.target.closest('#btn-gate-mute')) return;
+            const x = typeof e.clientX === 'number' && e.clientX > 0 ? e.clientX : window.innerWidth / 2;
+            const y = typeof e.clientY === 'number' && e.clientY > 0 ? e.clientY : window.innerHeight / 2;
+            enterSite(x, y, false);
+        });
+        entryGate.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                enterSite(window.innerWidth / 2, window.innerHeight / 2, false);
+            }
+        });
+    }
+    gateMuteBtn?.addEventListener('click', e => {
+        e.stopPropagation();
+        const x = typeof e.clientX === 'number' && e.clientX > 0 ? e.clientX : window.innerWidth - 90;
+        const y = typeof e.clientY === 'number' && e.clientY > 0 ? e.clientY : window.innerHeight - 40;
+        enterSite(x, y, true);
+    });
 
     function setUnlockPrompt(needed) {
         awaitingUnlock = Boolean(needed);
@@ -256,10 +392,11 @@
         syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
     }
 
-    // Attach immediate capture-phase gesture listeners at boot (no race after onReady)
+    // Attach immediate capture-phase gesture listeners at boot (after gate dismissal)
     const onGlobalGesture = e => {
+        if (!gateDismissed) return;
         userInteracted = true;
-        if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle, #btn-bgm-mute')) return;
+        if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle, #btn-bgm-mute, #entry-gate, #btn-gate-mute')) return;
         if (ytReady && ytPlayer && (awaitingUnlock || (!bgmPlaying && !userPaused))) {
             unlockAndPlayUnmuted();
         }
@@ -962,6 +1099,7 @@
     // =========================================================================
     function displayTrackMeta(track) {
         if (titleEl) titleEl.textContent = track.title;
+        if (gateTrackEl) gateTrackEl.textContent = `♪ ${track.title} [${track.tag}]`;
         if (modeTagEl) modeTagEl.textContent = track.tag;
         const url = buildWatchUrl(track);
         if (ytLinkEl) ytLinkEl.href = url;
@@ -1032,11 +1170,11 @@
     function createYtPlayer() {
         if (ytFallbackTimer) { clearTimeout(ytFallbackTimer); ytFallbackTimer = null; }
         const config = {
-            height: '135',
-            width: '240',
+            height: '2',
+            width: '2',
             videoId: currentTrack.id,
             playerVars: {
-                autoplay: 1,
+                autoplay: 0,
                 mute: 0,
                 controls: 0,
                 playsinline: 1,
@@ -1049,35 +1187,24 @@
                     ytReady = true;
                     ytLoading = false;
                     setIframeAllowAttr(event.target);
-
-                    // Stage 1: attempt immediate unmuted playback at 30%
                     event.target.setVolume(savedVolume);
-                    if (bgmMuted) event.target.mute();
-                    else event.target.unMute();
-                    event.target.playVideo();
 
-                    // Stage 2: if cold browser policy blocks unmuted autoplay,
-                    // pre-buffer muted so first gesture unmutes instantly with 0ms lag.
-                    if (autoplayCheckTimer) clearTimeout(autoplayCheckTimer);
-                    autoplayCheckTimer = setTimeout(() => {
-                        if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function' || userPaused) return;
-                        const st = ytPlayer.getPlayerState();
-                        if (st !== window.YT.PlayerState.PLAYING && st !== window.YT.PlayerState.BUFFERING) {
-                            if (userInteracted) {
-                                unlockAndPlayUnmuted();
-                                return;
-                            }
-                            setUnlockPrompt(true);
-                            try {
-                                ytPlayer.mute();
-                                ytPlayer.playVideo();
-                            } catch (e) {}
-                            syncUiState(`BGM // BẤM ĐỂ BẬT TIẾNG (${savedVolume}%)`, false);
-                        } else if (!bgmMuted && ytPlayer.isMuted && ytPlayer.isMuted()) {
-                            setUnlockPrompt(true);
-                            syncUiState(`BGM // BẤM ĐỂ BẬT TIẾNG (${savedVolume}%)`, false);
+                    // If user already clicked the Entry Gate before YouTube finished booting
+                    if (gateTriggered) {
+                        if (gateMuted) {
+                            event.target.mute();
+                            syncUiState('BGM // ĐÃ TẮT TIẾNG', false);
+                        } else {
+                            event.target.unMute();
+                            event.target.playVideo();
+                            syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
                         }
-                    }, 550);
+                    } else if (!entryGate) {
+                        event.target.unMute();
+                        event.target.playVideo();
+                    } else {
+                        syncUiState(`BGM // 接続待機 (${savedVolume}%)`, false);
+                    }
                 },
                 onStateChange: event => {
                     if (!window.YT || !window.YT.PlayerState) return;

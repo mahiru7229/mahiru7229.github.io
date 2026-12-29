@@ -230,6 +230,56 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   border: 0;
 }
 
+html.gate-locked,
+body.gate-locked {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   BLACK WATER-RIPPLE ENTRY GATE (Unlocks YouTube BGM @ 30%)
+   ========================================================================== */
+.entry-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #04030A;
+  color: #F4F0FF;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entry-gate.is-opening {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  color: #F4F0FF;
+  text-align: center;
+}
+
+.entry-ripple-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 520;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .skip-link {
   position: fixed;
   top: -100px;
@@ -832,13 +882,13 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
    ========================================================================== */
 .yt-hidden-mount {
   position: fixed;
-  right: 20px;
-  bottom: 16px;
-  width: 240px;
-  height: 135px;
-  opacity: 0.001;
+  left: -9999px;
+  top: -9999px;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  clip-path: inset(100%);
   pointer-events: none;
-  z-index: -1;
   overflow: hidden;
 }
 
@@ -2374,6 +2424,9 @@ kbd {
   .stage-crosshair-y,
   .seam-pulse {
     display: none;
+  }
+  .entry-gate {
+    transition-duration: 0.2s !important;
   }
   .ticker-track { animation: none; }
   .reveal-el.pending-reveal {
