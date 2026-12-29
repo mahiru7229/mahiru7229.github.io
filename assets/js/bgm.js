@@ -143,6 +143,7 @@
     const muteIcon = document.getElementById('bgm-mute-icon');
     const volumeInput = document.getElementById('bgm-volume');
     const eqEl = document.getElementById('bgm-eq');
+    const bgmBarEl = document.querySelector('.bgm-bar');
     const stateEl = document.getElementById('bgm-state-label');
     const modeTagEl = document.getElementById('bgm-mode-tag');
     const titleEl = document.getElementById('bgm-title');
@@ -222,10 +223,18 @@
     let ytReady = false;
     let ytLoading = false;
     let ytFallbackTimer = null;
+    let autoplayCheckTimer = null;
     let bgmPlaying = false;
     let bgmMuted = false;
-    let pendingAutoUnlock = false;
+    let userInteracted = false;
+    let userPaused = false;
+    let awaitingUnlock = false;
     let trackStartEpoch = performance.now();
+
+    function setUnlockPrompt(needed) {
+        awaitingUnlock = Boolean(needed);
+        if (bgmBarEl) bgmBarEl.classList.toggle('needs-unlock', awaitingUnlock);
+    }
 
     function syncUiState(label, playing) {
         bgmPlaying = Boolean(playing);
@@ -234,6 +243,31 @@
         if (toggleIcon) toggleIcon.className = bgmPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
         if (eqEl) eqEl.classList.toggle('is-playing', bgmPlaying);
     }
+
+    function unlockAndPlayUnmuted() {
+        if (!ytReady || !ytPlayer) return;
+        userPaused = false;
+        setUnlockPrompt(false);
+        if (!bgmMuted) {
+            try { ytPlayer.unMute(); } catch (e) {}
+            try { ytPlayer.setVolume(savedVolume); } catch (e) {}
+        }
+        try { ytPlayer.playVideo(); } catch (e) {}
+        syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
+    }
+
+    // Attach immediate capture-phase gesture listeners at boot (no race after onReady)
+    const onGlobalGesture = e => {
+        userInteracted = true;
+        if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle, #btn-bgm-mute')) return;
+        if (ytReady && ytPlayer && (awaitingUnlock || (!bgmPlaying && !userPaused))) {
+            unlockAndPlayUnmuted();
+        }
+    };
+    window.addEventListener('pointerdown', onGlobalGesture, { capture: true, passive: true });
+    window.addEventListener('click', onGlobalGesture, { capture: true });
+    window.addEventListener('keydown', onGlobalGesture, { capture: true });
+    window.addEventListener('touchstart', onGlobalGesture, { capture: true, passive: true });
 
     function renderDrawer() {
         if (!drawerListEl) return;
@@ -936,31 +970,20 @@
         applyEasterEggs(track);
     }
 
-    function bindUnlockGesture() {
-        if (pendingAutoUnlock) return;
-        pendingAutoUnlock = true;
-        const unlock = () => {
-            pendingAutoUnlock = false;
-            window.removeEventListener('pointerdown', unlock);
-            window.removeEventListener('keydown', unlock);
-            window.removeEventListener('touchstart', unlock);
-            if (ytReady && ytPlayer && !bgmPlaying) {
-                if (!bgmMuted) ytPlayer.unMute();
-                ytPlayer.setVolume(savedVolume);
-                ytPlayer.playVideo();
-            }
-        };
-        window.addEventListener('pointerdown', unlock, { passive: true });
-        window.addEventListener('keydown', unlock);
-        window.addEventListener('touchstart', unlock, { passive: true });
-    }
-
     function loadTrackIntoPlayer(track, autoPlay = true) {
         if (!ytReady || !ytPlayer) return;
         const payload = { videoId: track.id, startSeconds: track.startSeconds || 0 };
         ytPlayer.setVolume(savedVolume);
-        if (autoPlay) ytPlayer.loadVideoById(payload);
-        else ytPlayer.cueVideoById(payload);
+        if (autoPlay) {
+            userPaused = false;
+            if (!bgmMuted) {
+                try { ytPlayer.unMute(); } catch (e) {}
+            }
+            setUnlockPrompt(false);
+            ytPlayer.loadVideoById(payload);
+        } else {
+            ytPlayer.cueVideoById(payload);
+        }
     }
 
     function selectTrack(track, playNow = true) {
@@ -980,28 +1003,44 @@
 
     function togglePlay() {
         if (ytReady && ytPlayer) {
-            if (bgmPlaying) ytPlayer.pauseVideo();
-            else {
-                if (!bgmMuted) ytPlayer.unMute();
-                ytPlayer.setVolume(savedVolume);
-                ytPlayer.playVideo();
+            if (awaitingUnlock) {
+                unlockAndPlayUnmuted();
+                return;
+            }
+            if (bgmPlaying) {
+                userPaused = true;
+                ytPlayer.pauseVideo();
+            } else {
+                unlockAndPlayUnmuted();
             }
             return;
         }
+        userPaused = false;
         syncUiState('BGM // 読込中', false);
         ensureYouTubeApi();
+    }
+
+    function setIframeAllowAttr(player) {
+        try {
+            const iframe = player && typeof player.getIframe === 'function' ? player.getIframe() : null;
+            if (iframe) {
+                iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+            }
+        } catch (e) {}
     }
 
     function createYtPlayer() {
         if (ytFallbackTimer) { clearTimeout(ytFallbackTimer); ytFallbackTimer = null; }
         const config = {
-            height: '1',
-            width: '1',
+            height: '135',
+            width: '240',
             videoId: currentTrack.id,
             playerVars: {
                 autoplay: 1,
+                mute: 0,
                 controls: 0,
                 playsinline: 1,
+                enablejsapi: 1,
                 rel: 0,
                 start: currentTrack.startSeconds || 0
             },
@@ -1009,35 +1048,60 @@
                 onReady: event => {
                     ytReady = true;
                     ytLoading = false;
+                    setIframeAllowAttr(event.target);
+
+                    // Stage 1: attempt immediate unmuted playback at 30%
                     event.target.setVolume(savedVolume);
                     if (bgmMuted) event.target.mute();
                     else event.target.unMute();
                     event.target.playVideo();
 
-                    setTimeout(() => {
-                        if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function') return;
+                    // Stage 2: if cold browser policy blocks unmuted autoplay,
+                    // pre-buffer muted so first gesture unmutes instantly with 0ms lag.
+                    if (autoplayCheckTimer) clearTimeout(autoplayCheckTimer);
+                    autoplayCheckTimer = setTimeout(() => {
+                        if (!ytPlayer || typeof ytPlayer.getPlayerState !== 'function' || userPaused) return;
                         const st = ytPlayer.getPlayerState();
                         if (st !== window.YT.PlayerState.PLAYING && st !== window.YT.PlayerState.BUFFERING) {
-                            syncUiState(`BGM // クリック (${savedVolume}%)`, false);
-                            bindUnlockGesture();
+                            if (userInteracted) {
+                                unlockAndPlayUnmuted();
+                                return;
+                            }
+                            setUnlockPrompt(true);
+                            try {
+                                ytPlayer.mute();
+                                ytPlayer.playVideo();
+                            } catch (e) {}
+                            syncUiState(`BGM // BẤM ĐỂ BẬT TIẾNG (${savedVolume}%)`, false);
+                        } else if (!bgmMuted && ytPlayer.isMuted && ytPlayer.isMuted()) {
+                            setUnlockPrompt(true);
+                            syncUiState(`BGM // BẤM ĐỂ BẬT TIẾNG (${savedVolume}%)`, false);
                         }
-                    }, 900);
+                    }, 550);
                 },
                 onStateChange: event => {
                     if (!window.YT || !window.YT.PlayerState) return;
                     const st = event.data;
                     if (st === window.YT.PlayerState.PLAYING) {
-                        syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
+                        const playerMuted = typeof event.target.isMuted === 'function' && event.target.isMuted();
+                        if (awaitingUnlock || (playerMuted && !bgmMuted && !userInteracted)) {
+                            setUnlockPrompt(true);
+                            syncUiState(`BGM // BẤM ĐỂ BẬT TIẾNG (${savedVolume}%)`, false);
+                        } else {
+                            setUnlockPrompt(false);
+                            syncUiState(`BGM // 再生中 ${savedVolume}%`, true);
+                        }
                     } else if (st === window.YT.PlayerState.PAUSED) {
-                        syncUiState('BGM // 一時停止', false);
+                        if (!awaitingUnlock) syncUiState('BGM // 一時停止', false);
                     } else if (st === window.YT.PlayerState.BUFFERING) {
-                        syncUiState('BGM // 読込中', true);
+                        if (!awaitingUnlock) syncUiState('BGM // 読込中', true);
                     } else if (st === window.YT.PlayerState.ENDED) {
                         nextRandomTrack();
                     }
                 },
                 onError: () => {
                     ytLoading = false;
+                    setUnlockPrompt(false);
                     syncUiState('BGM // YTで再生 ↗', false);
                 }
             }
@@ -1046,6 +1110,7 @@
             config.playerVars.origin = window.location.origin;
         }
         ytPlayer = new window.YT.Player('yt-bgm-mount', config);
+        setIframeAllowAttr(ytPlayer);
     }
 
     function ensureYouTubeApi() {

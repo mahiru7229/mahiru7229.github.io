@@ -832,12 +832,29 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
    ========================================================================== */
 .yt-hidden-mount {
   position: fixed;
-  width: 1px;
-  height: 1px;
-  left: -10px;
-  bottom: 0;
-  opacity: 0.01;
+  right: 20px;
+  bottom: 16px;
+  width: 240px;
+  height: 135px;
+  opacity: 0.001;
   pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bgm-bar.needs-unlock {
+  border-color: var(--gold);
+  border-left-color: var(--gold);
+  cursor: pointer;
+}
+
+[data-fx="on"] .bgm-bar.needs-unlock {
+  animation: unlockPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes unlockPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 184, 65, 0); }
 }
 
 .bgm-dock {
