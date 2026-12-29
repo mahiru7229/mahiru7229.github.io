@@ -317,6 +317,7 @@
             entryGate.classList.add('is-opening');
             setTimeout(() => { entryGate.hidden = true; }, 760);
         }
+        ensureFxLoop();
 
         if (gateMuted) {
             bgmMuted = true;
@@ -467,28 +468,35 @@
     });
 
     // =========================================================================
-    // EASTER EGG VISUAL ENGINE (Canvas + Per-Track Mood FX)
+    // EASTER EGG VISUAL ENGINE (Optimized: 0.75x scale, 30 FPS throttle, batched)
     // =========================================================================
+    const CANVAS_SCALE = 0.75;
+    const AMBIENT_FRAME_MS = 33;
     let particles = [];
+    let pixelBursts = [];
     let ripples = [];
     let comets = [];
     let wishMeteors = [];
     let clouds = [];
     let rafId = null;
+    let lastDrawTime = 0;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let lastCometTime = 0;
     let vinylAngle = 0;
+    let cachedSongTime = 0;
+    let lastSongPoll = 0;
 
     function resizeCanvas() {
-        if (!canvas) return;
+        if (!canvas || !ctx) return;
         width = window.innerWidth;
         height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = Math.max(1, Math.round(width * CANVAS_SCALE));
+        canvas.height = Math.max(1, Math.round(height * CANVAS_SCALE));
+        ctx.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0);
     }
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', resizeCanvas, { passive: true });
 
     function seedParticles(mode) {
         particles = [];
@@ -497,65 +505,59 @@
         clouds = [];
 
         if (mode === 'winter') {
-            for (let i = 0; i < 65; i++) {
+            for (let i = 0; i < 38; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1.2 + Math.random() * 2.8,
-                    vx: -0.35 + Math.random() * 0.7,
-                    vy: 0.65 + Math.random() * 1.4,
-                    alpha: 0.35 + Math.random() * 0.55,
-                    warm: Math.random() < 0.18
+                    r: 1.2 + Math.random() * 2.6,
+                    vx: -0.3 + Math.random() * 0.6,
+                    vy: 0.7 + Math.random() * 1.3,
+                    warm: Math.random() < 0.2
                 });
             }
         } else if (mode === 'summer') {
-            for (let i = 0; i < 34; i++) {
+            for (let i = 0; i < 22; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 2 + Math.random() * 5,
+                    r: 2.5 + Math.random() * 4.5,
                     vx: -0.2 + Math.random() * 0.4,
-                    vy: -0.3 - Math.random() * 0.5,
-                    alpha: 0.16 + Math.random() * 0.36
+                    vy: -0.3 - Math.random() * 0.45
                 });
             }
         } else if (mode === 'suzume') {
-            for (let i = 0; i < 42; i++) {
+            for (let i = 0; i < 26; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1 + Math.random() * 2.4,
+                    r: 1.2 + Math.random() * 2.2,
                     vx: -0.15 + Math.random() * 0.3,
-                    vy: -0.25 - Math.random() * 0.45,
-                    alpha: 0.25 + Math.random() * 0.55,
+                    vy: -0.25 - Math.random() * 0.4,
                     pink: Math.random() < 0.5
                 });
             }
         } else if (mode === 'genshin') {
-            for (let i = 0; i < 48; i++) {
+            for (let i = 0; i < 28; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1 + Math.random() * 2.4,
+                    r: 1.2 + Math.random() * 2.2,
                     phase: Math.random() * Math.PI * 2,
                     gold: Math.random() < 0.55
                 });
             }
         } else if (mode === 'tender') {
-            // Slanted melancholic rain streaks + sepia dust
-            for (let i = 0; i < 72; i++) {
+            for (let i = 0; i < 42; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    len: 12 + Math.random() * 18,
-                    vy: 5.5 + Math.random() * 4.5,
-                    vx: -1.1 - Math.random() * 0.8,
-                    alpha: 0.14 + Math.random() * 0.26
+                    len: 12 + Math.random() * 16,
+                    vy: 5.5 + Math.random() * 4.0,
+                    vx: -1.1 - Math.random() * 0.7
                 });
             }
         } else if (mode === 'mice-venus') {
-            // Drifting retro pixelated Minecraft clouds + fireflies
-            for (let i = 0; i < 6; i++) {
+            for (let i = 0; i < 5; i++) {
                 clouds.push({
                     x: Math.random() * width,
                     y: 44 + Math.random() * (height * 0.36),
@@ -564,67 +566,60 @@
                     vx: 0.25 + Math.random() * 0.25
                 });
             }
-            for (let i = 0; i < 24; i++) {
+            for (let i = 0; i < 18; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
                     size: 4,
                     vx: -0.2 + Math.random() * 0.4,
-                    vy: -0.15 - Math.random() * 0.25,
-                    alpha: 0.25 + Math.random() * 0.4
+                    vy: -0.15 - Math.random() * 0.25
                 });
             }
         } else if (mode === 'sakana') {
-            // Rising bioluminescent ocean bubbles
-            for (let i = 0; i < 32; i++) {
+            for (let i = 0; i < 20; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 3 + Math.random() * 8,
-                    vy: -0.55 - Math.random() * 0.9,
-                    wobble: Math.random() * Math.PI * 2,
-                    alpha: 0.14 + Math.random() * 0.28
+                    r: 3 + Math.random() * 7,
+                    vy: -0.55 - Math.random() * 0.85,
+                    wobble: Math.random() * Math.PI * 2
                 });
             }
         } else if (mode === 'odoriko') {
-            // Warm late-night dust motes
-            for (let i = 0; i < 28; i++) {
+            for (let i = 0; i < 20; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1.5 + Math.random() * 3,
+                    r: 1.5 + Math.random() * 2.8,
                     vx: -0.15 + Math.random() * 0.3,
-                    vy: -0.1 - Math.random() * 0.25,
-                    alpha: 0.18 + Math.random() * 0.32
+                    vy: -0.1 - Math.random() * 0.25
                 });
             }
         } else if (mode === 'piero') {
-            // Subtle ascending neon magenta/cyan sparks
-            for (let i = 0; i < 22; i++) {
+            for (let i = 0; i < 18; i++) {
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1 + Math.random() * 2,
+                    r: 1.2 + Math.random() * 2,
                     vy: -0.45 - Math.random() * 0.6,
-                    pink: Math.random() < 0.5,
-                    alpha: 0.18 + Math.random() * 0.36
+                    pink: Math.random() < 0.5
                 });
             }
         }
     }
 
     function spawnRipple(x, y, maxR = 110, warm = false) {
+        if (ripples.length >= 6) ripples.shift();
         ripples.push({ x, y, r: 4, maxR, alpha: 0.55, warm });
         ensureFxLoop();
     }
 
     function spawnPixelBurst(originX, originY, color) {
         if (!isFxActive()) return;
-        for (let i = 0; i < 18; i++) {
+        for (let i = 0; i < 14; i++) {
             const angle = Math.random() * Math.PI * 2;
-            const speed = 2.2 + Math.random() * 5.2;
-            particles.push({
-                pixel: true,
+            const speed = 2.2 + Math.random() * 5.0;
+            pixelBursts.push({
                 x: originX,
                 y: originY,
                 vx: Math.cos(angle) * speed,
@@ -634,6 +629,7 @@
                 color
             });
         }
+        ensureFxLoop();
     }
 
     function spawnWishMeteor(isFiveStar) {
@@ -660,28 +656,53 @@
         });
     }
 
-    function getSongElapsedSeconds() {
-        if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
-            try {
-                const t = ytPlayer.getCurrentTime();
-                if (t > 0) return t;
-            } catch (e) {}
+    function getSongElapsedSeconds(now) {
+        if (now - lastSongPoll > 500) {
+            lastSongPoll = now;
+            if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                try {
+                    const t = ytPlayer.getCurrentTime();
+                    if (t > 0) {
+                        cachedSongTime = t;
+                        return cachedSongTime;
+                    }
+                } catch (e) {}
+            }
+            cachedSongTime = (now - trackStartEpoch) / 1000;
+            return cachedSongTime;
         }
-        return (performance.now() - trackStartEpoch) / 1000;
+        return cachedSongTime + (now - lastSongPoll) / 1000;
     }
 
     function drawEasterFrame(now) {
         rafId = null;
-        if (!ctx || !canvas) return;
-        ctx.clearRect(0, 0, width, height);
-        if (!isFxActive()) return;
+        if (!ctx || !canvas || document.hidden || !gateDismissed || !isFxActive()) return;
 
+        const hasBursts = wishMeteors.length > 0 || pixelBursts.length > 0;
+        const elapsedMs = now - lastDrawTime;
+        if (!hasBursts && lastDrawTime > 0 && elapsedMs < AMBIENT_FRAME_MS) {
+            rafId = requestAnimationFrame(drawEasterFrame);
+            return;
+        }
+        const dt = lastDrawTime > 0 ? Math.min(3, elapsedMs / 16.67) : 1;
+        lastDrawTime = now;
+
+        ctx.clearRect(0, 0, width, height);
         const mode = currentTrack.mode;
         let keepRunning = false;
 
+        // Drive 3D Minecraft cube rotation inside unified rAF loop (zero setInterval)
+        if (mcWidget && !mcWidget.hidden) {
+            keepRunning = true;
+            if (!mcDragging) {
+                mcRotY += 0.65 * dt;
+                updateMcTransform();
+            }
+        }
+
         if (mode === 'suzume') {
             keepRunning = true;
-            const elapsed = getSongElapsedSeconds();
+            const elapsed = getSongElapsedSeconds(now);
             const bpm = currentTrack.bpm || 78;
             const beatDur = 60 / bpm;
             const beatFrac = (elapsed % beatDur) / beatDur;
@@ -692,223 +713,243 @@
             const doorY = height * 0.48;
             const doorW = Math.min(92, width * 0.14);
             const doorH = doorW * 1.85;
-            const glowR = 110 + beatPulse * (isChorus ? 130 : 75);
 
-            const rad = ctx.createRadialGradient(doorX, doorY, 10, doorX, doorY, glowR);
-            rad.addColorStop(0, `rgba(255, 196, 130, ${0.28 + beatPulse * 0.34})`);
-            rad.addColorStop(0.5, `rgba(244, 114, 182, ${0.14 + beatPulse * 0.18})`);
-            rad.addColorStop(1, 'rgba(8, 7, 18, 0)');
-            ctx.fillStyle = rad;
+            // Fast concentric glow circles (zero per-frame gradient allocation)
+            ctx.fillStyle = `rgba(244, 114, 182, ${0.08 + beatPulse * 0.11})`;
             ctx.beginPath();
-            ctx.arc(doorX, doorY, glowR, 0, Math.PI * 2);
+            ctx.arc(doorX, doorY, 105 + beatPulse * (isChorus ? 105 : 60), 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = `rgba(255, 196, 130, ${0.14 + beatPulse * 0.18})`;
+            ctx.beginPath();
+            ctx.arc(doorX, doorY, 58 + beatPulse * 38, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = `rgba(255, 224, 178, ${0.42 + beatPulse * 0.5})`;
             ctx.lineWidth = 2 + beatPulse * 2;
             ctx.strokeRect(doorX - doorW / 2, doorY - doorH / 2, doorW, doorH);
 
-            if (now - lastCometTime > (isChorus ? 2400 : 4800)) {
+            if (now - lastCometTime > (isChorus ? 2600 : 5000)) {
                 spawnComet();
                 lastCometTime = now;
             }
             comets = comets.filter(c => c.life > 0 && c.x < width + c.len);
             comets.forEach(c => {
-                c.x += c.vx; c.y += c.vy; c.life -= 0.006;
-                const grad = ctx.createLinearGradient(c.x, c.y, c.x - c.len, c.y - c.len * (c.vy / c.vx));
-                grad.addColorStop(0, c.pink ? `rgba(255, 168, 210, ${c.life})` : `rgba(125, 232, 255, ${c.life})`);
-                grad.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.strokeStyle = grad;
-                ctx.lineWidth = 2.6;
+                c.x += c.vx * dt; c.y += c.vy * dt; c.life -= 0.006 * dt;
+                ctx.strokeStyle = c.pink ? `rgba(255, 168, 210, ${c.life})` : `rgba(125, 232, 255, ${c.life})`;
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
                 ctx.moveTo(c.x, c.y);
                 ctx.lineTo(c.x - c.len, c.y - c.len * (c.vy / c.vx));
                 ctx.stroke();
             });
 
+            // Batched Suzume motes (2 fill calls total)
+            ctx.fillStyle = `rgba(255, 168, 210, ${0.42 + beatPulse * 0.25})`;
+            ctx.beginPath();
             particles.forEach(p => {
-                if (p.pixel) return;
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-                ctx.fillStyle = p.pink
-                    ? `rgba(255, 168, 210, ${Math.min(1, p.alpha + beatPulse * 0.25)})`
-                    : `rgba(245, 184, 65, ${Math.min(1, p.alpha + beatPulse * 0.25)})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r * (1 + beatPulse * 0.35), 0, Math.PI * 2);
-                ctx.fill();
+                if (p.pink) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
             });
+            ctx.fill();
+
+            ctx.fillStyle = `rgba(245, 184, 65, ${0.42 + beatPulse * 0.25})`;
+            ctx.beginPath();
+            particles.forEach(p => {
+                if (!p.pink) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+            });
+            ctx.fill();
         } else if (mode === 'tender') {
             keepRunning = true;
-            // Rain streaks
+            // Single batched stroke() for ALL rain streaks
+            ctx.strokeStyle = 'rgba(147, 181, 211, 0.24)';
             ctx.lineWidth = 1.1;
+            ctx.beginPath();
             particles.forEach(p => {
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y > height + 20) {
-                    if (Math.random() < 0.08) spawnRipple(p.x, height - 20 - Math.random() * 140, 68, false);
+                    if (Math.random() < 0.06) spawnRipple(p.x, height - 20 - Math.random() * 140, 68, false);
                     p.y = -20; p.x = Math.random() * (width + 120);
                 }
                 if (p.x < -30) p.x = width + 30;
-                ctx.strokeStyle = `rgba(147, 181, 211, ${p.alpha})`;
-                ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(p.x + p.vx * 2.2, p.y + p.len);
-                ctx.stroke();
             });
-            // Expanding memory / rain ripples
-            ripples = ripples.filter(r => r.alpha > 0.01);
-            ripples.forEach(r => {
-                r.r += 1.4;
-                r.alpha *= 0.965;
-                ctx.strokeStyle = r.warm
-                    ? `rgba(217, 182, 140, ${r.alpha})`
-                    : `rgba(147, 181, 211, ${r.alpha})`;
+            ctx.stroke();
+
+            if (ripples.length > 0) {
+                ripples = ripples.filter(r => r.alpha > 0.02);
                 ctx.lineWidth = 1.4;
-                ctx.beginPath();
-                ctx.ellipse(r.x, r.y, r.r, r.r * 0.42, 0, 0, Math.PI * 2);
-                ctx.stroke();
-            });
+                ripples.forEach(r => {
+                    r.r += 1.4 * dt;
+                    r.alpha *= Math.pow(0.965, dt);
+                    ctx.strokeStyle = r.warm
+                        ? `rgba(217, 182, 140, ${r.alpha})`
+                        : `rgba(147, 181, 211, ${r.alpha})`;
+                    ctx.beginPath();
+                    ctx.ellipse(r.x, r.y, r.r, r.r * 0.42, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+            }
         } else if (mode === 'mice-venus') {
             keepRunning = true;
-            // Retro pixel clouds
+            ctx.fillStyle = 'rgba(242, 240, 230, 0.08)';
             clouds.forEach(c => {
-                c.x += c.vx;
+                c.x += c.vx * dt;
                 if (c.x > width + 20) c.x = -c.w - 20;
-                ctx.fillStyle = 'rgba(242, 240, 230, 0.08)';
-                ctx.fillRect(Math.round(c.x), Math.round(c.y), c.w, c.h);
-                ctx.fillRect(Math.round(c.x + 18), Math.round(c.y - 10), Math.round(c.w * 0.6), 10);
+                const cx = Math.round(c.x), cy = Math.round(c.y);
+                ctx.fillRect(cx, cy, c.w, c.h);
+                ctx.fillRect(cx + 18, cy - 10, Math.round(c.w * 0.6), 10);
             });
-            // Nostalgic square fireflies
+            ctx.fillStyle = 'rgba(255, 255, 85, 0.45)';
             particles.forEach(p => {
-                if (p.pixel) return;
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-                ctx.fillStyle = `rgba(255, 255, 85, ${p.alpha})`;
                 ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
             });
         } else if (mode === 'winter') {
             keepRunning = true;
-            const bloom = ctx.createRadialGradient(width * 0.5, height * 0.92, 20, width * 0.5, height * 0.92, width * 0.55);
-            bloom.addColorStop(0, 'rgba(255, 158, 66, 0.16)');
-            bloom.addColorStop(1, 'rgba(255, 158, 66, 0)');
-            ctx.fillStyle = bloom;
-            ctx.fillRect(0, 0, width, height);
-
+            // Bloom moved to static CSS [data-bgm-theme="winter"] body::after; only 2 batched fills here
+            ctx.fillStyle = 'rgba(235, 244, 255, 0.62)';
+            ctx.beginPath();
             particles.forEach(p => {
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y > height + 8) { p.y = -8; p.x = Math.random() * width; }
                 if (p.x < -8) p.x = width + 8;
                 if (p.x > width + 8) p.x = -8;
-                ctx.fillStyle = p.warm ? `rgba(255, 184, 92, ${p.alpha})` : `rgba(235, 244, 255, ${p.alpha})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
+                if (!p.warm) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
             });
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255, 184, 92, 0.62)';
+            ctx.beginPath();
+            particles.forEach(p => {
+                if (p.warm) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+            });
+            ctx.fill();
         } else if (mode === 'summer') {
             keepRunning = true;
+            ctx.fillStyle = 'rgba(251, 146, 60, 0.28)';
+            ctx.beginPath();
             particles.forEach(p => {
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y < -12) { p.y = height + 12; p.x = Math.random() * width; }
-                ctx.fillStyle = `rgba(251, 146, 60, ${p.alpha})`;
-                ctx.beginPath();
+                ctx.moveTo(p.x + p.r, p.y);
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
             });
+            ctx.fill();
         } else if (mode === 'genshin') {
             keepRunning = true;
+            const pulseA = 0.45 + 0.35 * Math.sin(now * 0.0024);
+            const pulseB = 0.45 + 0.35 * Math.cos(now * 0.002);
+            ctx.fillStyle = `rgba(245, 184, 65, ${pulseA})`;
+            ctx.beginPath();
             particles.forEach(p => {
-                p.phase += 0.03;
-                const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(p.phase));
-                ctx.fillStyle = p.gold ? `rgba(245, 184, 65, ${alpha})` : `rgba(192, 132, 252, ${alpha})`;
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
+                if (p.gold) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
             });
+            ctx.fill();
+            ctx.fillStyle = `rgba(192, 132, 252, ${pulseB})`;
+            ctx.beginPath();
+            particles.forEach(p => {
+                if (!p.gold) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+            });
+            ctx.fill();
         } else if (mode === 'sakana') {
             keepRunning = true;
+            ctx.strokeStyle = 'rgba(56, 248, 226, 0.24)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
             particles.forEach(p => {
-                p.wobble += 0.025;
-                p.y += p.vy;
+                p.wobble += 0.025 * dt;
+                p.y += p.vy * dt;
                 const bx = p.x + Math.sin(p.wobble) * 14;
                 if (p.y < -16) { p.y = height + 16; p.x = Math.random() * width; }
-                ctx.strokeStyle = `rgba(56, 248, 226, ${p.alpha})`;
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
+                ctx.moveTo(bx + p.r, p.y);
                 ctx.arc(bx, p.y, p.r, 0, Math.PI * 2);
-                ctx.stroke();
             });
+            ctx.stroke();
         } else if (mode === 'odoriko') {
             keepRunning = true;
-            vinylAngle += 0.008;
-            // Subtle vinyl record rings on far right
+            vinylAngle += 0.008 * dt;
             const vx = width * 0.88;
             const vy = height * 0.24;
             ctx.save();
             ctx.translate(vx, vy);
             ctx.rotate(vinylAngle);
-            [56, 78, 102].forEach((r, idx) => {
-                ctx.strokeStyle = idx === 1 ? 'rgba(255, 107, 107, 0.16)' : 'rgba(244, 211, 94, 0.12)';
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                ctx.arc(0, 0, r, 0, Math.PI * 1.65);
-                ctx.stroke();
-            });
+            ctx.strokeStyle = 'rgba(244, 211, 94, 0.14)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 56, 0, Math.PI * 1.65);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 107, 107, 0.18)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 78, 0, Math.PI * 1.65);
+            ctx.stroke();
             ctx.restore();
+
+            ctx.fillStyle = 'rgba(244, 211, 94, 0.28)';
+            ctx.beginPath();
             particles.forEach(p => {
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * dt; p.y += p.vy * dt;
                 if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
-                ctx.fillStyle = `rgba(244, 211, 94, ${p.alpha})`;
-                ctx.beginPath();
+                ctx.moveTo(p.x + p.r, p.y);
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fill();
             });
+            ctx.fill();
         } else if (mode === 'piero') {
             keepRunning = true;
+            ctx.fillStyle = 'rgba(255, 77, 141, 0.32)';
+            ctx.beginPath();
             particles.forEach(p => {
-                p.y += p.vy;
+                p.y += p.vy * dt;
                 if (p.y < -8) { p.y = height + 8; p.x = Math.random() * width; }
-                ctx.fillStyle = p.pink ? `rgba(255, 77, 141, ${p.alpha})` : `rgba(34, 211, 238, ${p.alpha})`;
+                if (p.pink) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+            });
+            ctx.fill();
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.32)';
+            ctx.beginPath();
+            particles.forEach(p => {
+                if (!p.pink) { ctx.moveTo(p.x + p.r, p.y); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); }
+            });
+            ctx.fill();
+        }
+
+        // Separate pixel burst array (zero GC when empty)
+        if (pixelBursts.length > 0) {
+            keepRunning = true;
+            pixelBursts = pixelBursts.filter(p => {
+                p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.16 * dt; p.life -= 0.035 * dt;
+                if (p.life > 0) {
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    return true;
+                }
+                return false;
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        // Genshin Wish Meteors
+        if (wishMeteors.length > 0) {
+            keepRunning = true;
+            wishMeteors = wishMeteors.filter(m => m.life > 0 && m.x < width + 220);
+            wishMeteors.forEach(m => {
+                m.x += m.vx * dt; m.y += m.vy * dt; m.life -= 0.018 * dt;
+                const tail = 220;
+                ctx.strokeStyle = m.gold ? '#F5B841' : '#A855F7';
+                ctx.lineWidth = 5;
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.moveTo(m.x, m.y);
+                ctx.lineTo(m.x - tail, m.y - tail * (m.vy / m.vx));
+                ctx.stroke();
+                ctx.fillStyle = m.gold ? '#FFF5C2' : '#E9D5FF';
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, 7, 0, Math.PI * 2);
                 ctx.fill();
             });
         }
-
-        // Pixel burst particles (Minecraft cube click)
-        const remaining = [];
-        particles.forEach(p => {
-            if (!p.pixel) { remaining.push(p); return; }
-            p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.035;
-            if (p.life > 0) {
-                ctx.globalAlpha = p.life;
-                ctx.fillStyle = p.color;
-                ctx.fillRect(p.x, p.y, p.size, p.size);
-                ctx.globalAlpha = 1;
-                remaining.push(p);
-                keepRunning = true;
-            }
-        });
-        particles = remaining;
-
-        // Genshin Wish Meteors
-        wishMeteors = wishMeteors.filter(m => m.life > 0 && m.x < width + 220);
-        wishMeteors.forEach(m => {
-            keepRunning = true;
-            m.x += m.vx; m.y += m.vy; m.life -= 0.018;
-            const tail = 220;
-            const grad = ctx.createLinearGradient(m.x, m.y, m.x - tail, m.y - tail * (m.vy / m.vx));
-            grad.addColorStop(0, m.gold ? '#FFF5C2' : '#E9D5FF');
-            grad.addColorStop(0.35, m.gold ? '#F5B841' : '#A855F7');
-            grad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 6;
-            ctx.beginPath();
-            ctx.moveTo(m.x, m.y);
-            ctx.lineTo(m.x - tail, m.y - tail * (m.vy / m.vx));
-            ctx.stroke();
-            ctx.fillStyle = m.gold ? '#FFF5C2' : '#E9D5FF';
-            ctx.beginPath();
-            ctx.arc(m.x, m.y, 7, 0, Math.PI * 2);
-            ctx.fill();
-        });
 
         if (keepRunning) {
             rafId = requestAnimationFrame(drawEasterFrame);
@@ -916,10 +957,15 @@
     }
 
     function ensureFxLoop() {
-        if (!rafId && isFxActive()) {
+        if (!rafId && isFxActive() && gateDismissed && !document.hidden) {
+            lastDrawTime = 0;
             rafId = requestAnimationFrame(drawEasterFrame);
         }
     }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) ensureFxLoop();
+    });
 
     function applyEasterEggs(track) {
         trackStartEpoch = performance.now();
@@ -1055,12 +1101,6 @@
         mcSplashIdx = (mcSplashIdx + 1) % MC_SPLASHES.length;
         mcSplashBtn.textContent = MC_SPLASHES[mcSplashIdx];
     });
-    setInterval(() => {
-        if (mcWidget && !mcWidget.hidden && !mcDragging && isFxActive()) {
-            mcRotY += 0.65;
-            updateMcTransform();
-        }
-    }, 32);
     btnCloseMc?.addEventListener('click', () => {
         if (mcWidget) mcWidget.hidden = true;
     });

@@ -22,7 +22,7 @@
 
   --line: #2F2855;
   --line-hi: #5D4A9E;
-  --pin-bg: rgba(8, 7, 18, 0.88);
+  --pin-bg: rgba(8, 7, 18, 0.94);
   --art-scrim: linear-gradient(
     to right,
     #080712 0%,
@@ -58,7 +58,7 @@
 
   --line: #C7BEE0;
   --line-hi: #7F6FB3;
-  --pin-bg: rgba(255, 255, 255, 0.92);
+  --pin-bg: rgba(255, 255, 255, 0.95);
   --art-scrim: linear-gradient(
     to right,
     #F4F2FA 0%,
@@ -117,7 +117,7 @@ body {
 }
 [data-color-scheme="dark"][data-bgm-theme="odoriko"] {
   --bg: #0E090B; --bg-alt: #1A1014; --cyan: #FF6B6B; --violet: #D946EF; --violet-hi: #F472B6; --gold: #F4D35E;
-  --line: #3E222A; --line-hi: #7F3F50; --pin-bg: rgba(14, 9, 11, 0.9);
+  --line: #3E222A; --line-hi: #7F3F50; --pin-bg: rgba(14, 9, 11, 0.94);
   --art-scrim: linear-gradient(to right, #0E090B 0%, rgba(14, 9, 11, 0.86) 28%, rgba(28, 12, 16, 0.28) 66%, rgba(14, 9, 11, 0.58) 100%);
 }
 [data-color-scheme="dark"][data-bgm-theme="sakana"] {
@@ -133,13 +133,13 @@ body {
 [data-color-scheme="dark"][data-bgm-theme="mice-venus"] {
   --bg: #13110F; --bg-alt: #1F1C18; --ink: #F2F0E6; --ink-muted: #C6C0B0; --ink-dim: #A6A092;
   --cyan: #7CBD6B; --violet: #8B8B8B; --violet-hi: #A8A8A8; --gold: #FFFF55;
-  --line: #3C3832; --line-hi: #6F6A62; --pin-bg: rgba(24, 22, 19, 0.92);
+  --line: #3C3832; --line-hi: #6F6A62; --pin-bg: rgba(24, 22, 19, 0.95);
   --font-display: 'JetBrains Mono', 'Noto Sans JP', monospace;
   --art-scrim: linear-gradient(to right, #13110F 0%, rgba(19, 17, 15, 0.86) 28%, rgba(30, 25, 19, 0.34) 66%, rgba(19, 17, 15, 0.62) 100%);
 }
 [data-color-scheme="dark"][data-bgm-theme="suzume"] {
   --bg: #0D0A1E; --bg-alt: #171230; --cyan: #7DD3FC; --violet: #EC4899; --violet-hi: #F472B6; --gold: #FBBF24;
-  --line: #332550; --line-hi: #6D4696; --pin-bg: rgba(13, 10, 30, 0.86);
+  --line: #332550; --line-hi: #6D4696; --pin-bg: rgba(13, 10, 30, 0.93);
 }
 [data-color-scheme="dark"][data-bgm-theme="genshin"] {
   --bg: #0B0A1A; --bg-alt: #14122D; --cyan: #5EEAD4; --violet: #8B5CF6; --violet-hi: #A78BFA; --gold: #F5B841;
@@ -148,7 +148,7 @@ body {
 [data-color-scheme="dark"][data-bgm-theme="tender"] {
   --bg: #0B0D14; --bg-alt: #131722; --ink: #E8E6E1; --ink-muted: #B6BCC7; --ink-dim: #969FAE;
   --cyan: #93B5D3; --violet: #9B899C; --violet-hi: #C4A7B8; --gold: #D9B68C;
-  --line: #283040; --line-hi: #4B5A73; --pin-bg: rgba(11, 13, 20, 0.9);
+  --line: #283040; --line-hi: #4B5A73; --pin-bg: rgba(11, 13, 20, 0.94);
   --art-scrim: linear-gradient(to right, #0B0D14 0%, rgba(11, 13, 20, 0.88) 30%, rgba(16, 20, 30, 0.44) 68%, rgba(11, 13, 20, 0.68) 100%);
 }
 [data-color-scheme="dark"][data-bgm-theme="summer"] {
@@ -189,6 +189,16 @@ body {
   z-index: 2;
   pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 10, 16, 0.56) 100%);
+}
+
+/* Zero-cost static Snow Halation bottom bloom (replaces per-frame JS gradient) */
+[data-bgm-theme="winter"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 42% at 50% 100%, rgba(255, 158, 66, 0.16), transparent 72%);
 }
 
 /* Classic Retro Minecraft Beta 1.7.3 Beveled Stone Borders */
@@ -412,7 +422,6 @@ body.gate-locked {
   background: var(--pin-bg);
   border: 1px solid var(--line-hi);
   border-top: 2px solid var(--cyan);
-  backdrop-filter: blur(10px);
 }
 
 .mc-cube-widget .egg-close-btn {
@@ -445,7 +454,7 @@ body.gate-locked {
   height: var(--cube-size);
   transform-style: preserve-3d;
   transform: rotateX(-22deg) rotateY(34deg);
-  transition: transform 0.08s linear;
+  will-change: transform;
 }
 
 .mc-cube.is-popping {
@@ -567,7 +576,6 @@ body.gate-locked {
   background: var(--pin-bg);
   border: 1px solid var(--gold);
   border-top: 2px solid var(--violet-hi);
-  backdrop-filter: blur(10px);
 }
 
 .genshin-egg-head {
@@ -664,7 +672,6 @@ body.gate-locked {
   background: var(--pin-bg);
   border: 1px solid var(--line-hi);
   border-top: 2px solid var(--gold);
-  backdrop-filter: blur(10px);
 }
 
 .tender-egg-head {
@@ -729,7 +736,6 @@ body.gate-locked {
   background: var(--pin-bg);
   text-decoration: none;
   border-left: 2px solid var(--cyan);
-  backdrop-filter: blur(8px);
 }
 
 .pin-avatar-wrap {
@@ -774,8 +780,8 @@ body.gate-locked {
 }
 
 @keyframes statusBeacon {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
 }
 
 .pin-identity-copy {
@@ -851,7 +857,6 @@ body.gate-locked {
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--ink);
-  backdrop-filter: blur(8px);
   transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
 }
 
@@ -903,8 +908,8 @@ body.gate-locked {
 }
 
 @keyframes unlockPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 65, 0.5); }
-  50% { box-shadow: 0 0 0 6px rgba(245, 184, 65, 0); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
 }
 
 .bgm-dock {
@@ -936,7 +941,6 @@ body.gate-locked {
   background: var(--pin-bg);
   border: 1px solid var(--line-hi);
   border-left: 3px solid var(--cyan);
-  backdrop-filter: blur(10px);
 }
 
 .bgm-eq {
@@ -950,9 +954,12 @@ body.gate-locked {
 .bgm-eq span {
   display: block;
   width: 3px;
-  height: 5px;
+  height: 20px;
   background: var(--cyan);
-  transition: height 0.2s ease;
+  transform-origin: bottom;
+  transform: scaleY(0.25);
+  transition: transform 0.2s ease;
+  will-change: transform;
 }
 
 .bgm-eq.is-playing span {
@@ -966,8 +973,8 @@ body.gate-locked {
 [data-fx="on"] .bgm-eq.is-playing span:nth-child(5) { animation: eqBar 0.78s ease-in-out 0.15s infinite; }
 
 @keyframes eqBar {
-  0%, 100% { height: 5px; }
-  50% { height: 20px; }
+  0%, 100% { transform: scaleY(0.22); }
+  50% { transform: scaleY(1); }
 }
 
 .bgm-meta {
@@ -1022,7 +1029,6 @@ body.gate-locked {
   flex-direction: column;
   background: var(--bg-alt);
   border: 1px solid var(--cyan);
-  backdrop-filter: blur(12px);
 }
 
 .bgm-drawer-head {
@@ -1233,10 +1239,12 @@ body.gate-locked {
   position: absolute;
   left: 0;
   right: 0;
-  top: -25%;
+  top: 0;
   height: 25%;
   background: linear-gradient(to bottom, transparent, #FFFFFF, transparent);
   opacity: 0;
+  transform: translateY(-100%);
+  will-change: transform;
 }
 
 [data-fx="on"] .seam-pulse {
@@ -1245,8 +1253,8 @@ body.gate-locked {
 }
 
 @keyframes seamTravel {
-  0% { top: -25%; }
-  100% { top: 110%; }
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(440%); }
 }
 
 .poster-ghost-num {
