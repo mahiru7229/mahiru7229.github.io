@@ -105,6 +105,107 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.55s ease, color 0.35s ease;
+}
+
+/* ==========================================================================
+   PER-TRACK SITE-WIDE ATMOSPHERE THEMES (10 SONGS)
+   ========================================================================== */
+[data-color-scheme="dark"][data-bgm-theme="piero"] {
+  --bg: #080712; --bg-alt: #100C22; --cyan: #22D3EE; --violet: #A855F7; --violet-hi: #C084FC; --gold: #FF4D8D;
+  --line: #2F2855; --line-hi: #644BA8; --pin-bg: rgba(8, 7, 18, 0.88);
+}
+[data-color-scheme="dark"][data-bgm-theme="odoriko"] {
+  --bg: #0E090B; --bg-alt: #1A1014; --cyan: #FF6B6B; --violet: #D946EF; --violet-hi: #F472B6; --gold: #F4D35E;
+  --line: #3E222A; --line-hi: #7F3F50; --pin-bg: rgba(14, 9, 11, 0.9);
+  --art-scrim: linear-gradient(to right, #0E090B 0%, rgba(14, 9, 11, 0.86) 28%, rgba(28, 12, 16, 0.28) 66%, rgba(14, 9, 11, 0.58) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="sakana"] {
+  --bg: #051018; --bg-alt: #0A1D2B; --cyan: #38F8E2; --violet: #3B82F6; --violet-hi: #60A5FA; --gold: #FDE047;
+  --line: #17364A; --line-hi: #2B6282; --pin-bg: rgba(5, 16, 24, 0.88);
+  --art-scrim: linear-gradient(to right, #051018 0%, rgba(5, 16, 24, 0.86) 28%, rgba(5, 22, 36, 0.26) 66%, rgba(5, 16, 24, 0.56) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="dreiton"] {
+  --bg: #09110E; --bg-alt: #101D18; --cyan: #4ADE80; --violet: #A855F7; --violet-hi: #C084FC; --gold: #FACC15;
+  --line: #1F3A2F; --line-hi: #396B55; --pin-bg: rgba(9, 17, 14, 0.88);
+  --art-scrim: linear-gradient(to right, #09110E 0%, rgba(9, 17, 14, 0.86) 28%, rgba(10, 24, 18, 0.26) 66%, rgba(9, 17, 14, 0.56) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="mice-venus"] {
+  --bg: #13110F; --bg-alt: #1F1C18; --ink: #F2F0E6; --ink-muted: #C6C0B0; --ink-dim: #A6A092;
+  --cyan: #7CBD6B; --violet: #8B8B8B; --violet-hi: #A8A8A8; --gold: #FFFF55;
+  --line: #3C3832; --line-hi: #6F6A62; --pin-bg: rgba(24, 22, 19, 0.92);
+  --font-display: 'JetBrains Mono', 'Noto Sans JP', monospace;
+  --art-scrim: linear-gradient(to right, #13110F 0%, rgba(19, 17, 15, 0.86) 28%, rgba(30, 25, 19, 0.34) 66%, rgba(19, 17, 15, 0.62) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="suzume"] {
+  --bg: #0D0A1E; --bg-alt: #171230; --cyan: #7DD3FC; --violet: #EC4899; --violet-hi: #F472B6; --gold: #FBBF24;
+  --line: #332550; --line-hi: #6D4696; --pin-bg: rgba(13, 10, 30, 0.86);
+}
+[data-color-scheme="dark"][data-bgm-theme="genshin"] {
+  --bg: #0B0A1A; --bg-alt: #14122D; --cyan: #5EEAD4; --violet: #8B5CF6; --violet-hi: #A78BFA; --gold: #F5B841;
+  --line: #2E295A; --line-hi: #5E50A8; --pin-bg: rgba(11, 10, 26, 0.88);
+}
+[data-color-scheme="dark"][data-bgm-theme="tender"] {
+  --bg: #0B0D14; --bg-alt: #131722; --ink: #E8E6E1; --ink-muted: #B6BCC7; --ink-dim: #969FAE;
+  --cyan: #93B5D3; --violet: #9B899C; --violet-hi: #C4A7B8; --gold: #D9B68C;
+  --line: #283040; --line-hi: #4B5A73; --pin-bg: rgba(11, 13, 20, 0.9);
+  --art-scrim: linear-gradient(to right, #0B0D14 0%, rgba(11, 13, 20, 0.88) 30%, rgba(16, 20, 30, 0.44) 68%, rgba(11, 13, 20, 0.68) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="summer"] {
+  --bg: #140B09; --bg-alt: #221310; --cyan: #38BDF8; --violet: #F97316; --violet-hi: #FB923C; --gold: #FDE047;
+  --line: #42251E; --line-hi: #804838; --pin-bg: rgba(20, 11, 9, 0.88);
+  --art-scrim: linear-gradient(to right, #140B09 0%, rgba(20, 11, 9, 0.86) 28%, rgba(36, 18, 12, 0.28) 66%, rgba(20, 11, 9, 0.56) 100%);
+}
+[data-color-scheme="dark"][data-bgm-theme="winter"] {
+  --bg: #090E1B; --bg-alt: #101A2F; --cyan: #7DD3FC; --violet: #F97316; --violet-hi: #FB923C; --gold: #FDE68A;
+  --line: #223254; --line-hi: #415F96; --pin-bg: rgba(9, 14, 27, 0.88);
+  --art-scrim: linear-gradient(to right, #090E1B 0%, rgba(9, 14, 27, 0.86) 28%, rgba(14, 24, 44, 0.28) 66%, rgba(9, 14, 27, 0.58) 100%);
+}
+
+/* Light Mode Theme Accent Overrides (WCAG AA >= 4.5:1) */
+[data-color-scheme="light"][data-bgm-theme="odoriko"] { --cyan: #B91C1C; --violet-hi: #9D174D; --gold: #9A4807; }
+[data-color-scheme="light"][data-bgm-theme="sakana"] { --cyan: #0F766E; --violet-hi: #1D4ED8; --gold: #92400E; }
+[data-color-scheme="light"][data-bgm-theme="dreiton"] { --cyan: #166534; --violet-hi: #6D28D9; --gold: #92400E; }
+[data-color-scheme="light"][data-bgm-theme="mice-venus"] { --bg: #EAE6DC; --bg-alt: #DDD7C9; --cyan: #2D6A23; --violet-hi: #4A4A4A; --gold: #7A5C00; --font-display: 'JetBrains Mono', 'Noto Sans JP', monospace; }
+[data-color-scheme="light"][data-bgm-theme="suzume"] { --cyan: #0369A1; --violet-hi: #BE185D; --gold: #9A4807; }
+[data-color-scheme="light"][data-bgm-theme="tender"] { --bg: #EBEEF3; --bg-alt: #DCE2EB; --cyan: #335370; --violet-hi: #6B4D61; --gold: #7A532A; }
+[data-color-scheme="light"][data-bgm-theme="summer"] { --cyan: #0369A1; --violet-hi: #C2410C; --gold: #92400E; }
+[data-color-scheme="light"][data-bgm-theme="winter"] { --cyan: #0369A1; --violet-hi: #C2410C; --gold: #92400E; }
+
+/* Hero Artwork Filters per Mood */
+[data-bgm-theme="odoriko"] .hero-artwork { filter: saturate(1.1) contrast(1.06) sepia(0.14); }
+[data-bgm-theme="sakana"] .hero-artwork { filter: hue-rotate(-14deg) saturate(1.12); }
+[data-bgm-theme="dreiton"] .hero-artwork { filter: saturate(0.95) contrast(1.04); }
+[data-bgm-theme="mice-venus"] .hero-artwork { filter: sepia(0.32) saturate(0.86) contrast(0.96) brightness(0.94); }
+[data-bgm-theme="tender"] .hero-artwork { filter: saturate(0.56) sepia(0.24) brightness(0.84) contrast(0.94); }
+[data-bgm-theme="summer"] .hero-artwork { filter: saturate(1.18) brightness(1.04) sepia(0.1); }
+[data-bgm-theme="winter"] .hero-artwork { filter: hue-rotate(8deg) brightness(0.96) saturate(0.95); }
+
+/* Nostalgic Rain Vignette for Tender Strength */
+[data-bgm-theme="tender"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 10, 16, 0.56) 100%);
+}
+
+/* Classic Retro Minecraft Beta 1.7.3 Beveled Stone Borders */
+[data-bgm-theme="mice-venus"] .portal-slash,
+[data-bgm-theme="mice-venus"] .bgm-bar,
+[data-bgm-theme="mice-venus"] .pin-switch,
+[data-bgm-theme="mice-venus"] .works-nav-btn,
+[data-bgm-theme="mice-venus"] .mc-cube-widget {
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2), inset -2px -2px 0 rgba(0, 0, 0, 0.58);
+}
+
+[data-bgm-theme="mice-venus"] .poster-name {
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.72);
+}
+
+[data-bgm-theme="mice-venus"] .portal-slash:hover {
+  transform: none;
 }
 
 [hidden] { display: none !important; }
@@ -184,10 +285,380 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   background: rgba(168, 85, 247, 0.24);
 }
 
+/* Suzume Movie Backdrop & Global Easter Egg Canvas */
+.suzume-movie-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.85s ease;
+}
+
+.suzume-movie-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at 75% 42%, rgba(255, 130, 172, 0.22), transparent 72%),
+    linear-gradient(135deg, rgba(8, 7, 18, 0.88) 0%, rgba(18, 22, 52, 0.62) 52%, rgba(56, 22, 68, 0.72) 100%);
+}
+
+.suzume-movie-backdrop.active {
+  opacity: 0.52;
+}
+
+.easter-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 [data-fx="off"] .stage-ambient,
 [data-fx="off"] .stage-crosshair-x,
-[data-fx="off"] .stage-crosshair-y {
+[data-fx="off"] .stage-crosshair-y,
+[data-fx="off"] .suzume-movie-backdrop,
+[data-fx="off"] .easter-canvas {
   display: none;
+}
+
+/* ==========================================================================
+   EASTER EGG WIDGETS: 3D MINECRAFT BLOCK & GENSHIN WISH
+   ========================================================================== */
+.egg-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  background: var(--pin-bg);
+  border: 1px solid var(--line-hi);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+}
+
+.egg-close-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+/* 3D Minecraft Cube (Dreiton - C418) */
+.mc-cube-widget {
+  position: fixed;
+  right: 26px;
+  top: 76px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 12px;
+  background: var(--pin-bg);
+  border: 1px solid var(--line-hi);
+  border-top: 2px solid var(--cyan);
+  backdrop-filter: blur(10px);
+}
+
+.mc-cube-widget .egg-close-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
+}
+
+.mc-scene {
+  --cube-size: 74px;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 420px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.mc-scene:active {
+  cursor: grabbing;
+}
+
+.mc-cube {
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(34deg);
+  transition: transform 0.08s linear;
+}
+
+.mc-cube.is-popping {
+  animation: mcPop 0.22s ease;
+}
+
+@keyframes mcPop {
+  0% { scale: 1; }
+  45% { scale: 1.16; }
+  100% { scale: 1; }
+}
+
+.mc-face {
+  position: absolute;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  image-rendering: pixelated;
+  backface-visibility: visible;
+}
+
+.mc-front  { transform: translateZ(calc(var(--cube-size) / 2)); }
+.mc-back   { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+.mc-right  { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.mc-left   { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.mc-top    { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.mc-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+
+/* Grass Block */
+.mc-cube[data-block="grass"] .mc-top {
+  background:
+    repeating-linear-gradient(90deg, rgba(126, 211, 74, 0.45) 0 12.5%, transparent 12.5% 25%),
+    repeating-linear-gradient(0deg, rgba(72, 138, 40, 0.45) 0 12.5%, rgba(98, 178, 56, 0.65) 12.5% 25%),
+    #5CB338;
+}
+.mc-cube[data-block="grass"] .mc-front,
+.mc-cube[data-block="grass"] .mc-back,
+.mc-cube[data-block="grass"] .mc-right,
+.mc-cube[data-block="grass"] .mc-left {
+  background:
+    linear-gradient(to bottom, #5CB338 0 22%, #3D7A22 22% 28%, transparent 28%),
+    repeating-linear-gradient(90deg, rgba(94, 58, 32, 0.45) 0 16.6%, rgba(134, 88, 52, 0.45) 16.6% 33.3%),
+    repeating-linear-gradient(0deg, rgba(72, 42, 22, 0.35) 0 16.6%, transparent 16.6% 33.3%),
+    #7B5233;
+}
+.mc-cube[data-block="grass"] .mc-bottom {
+  background:
+    repeating-linear-gradient(90deg, rgba(94, 58, 32, 0.5) 0 16.6%, rgba(134, 88, 52, 0.5) 16.6% 33.3%),
+    #6B4429;
+}
+
+/* Diamond Ore */
+.mc-cube[data-block="diamond"] .mc-face {
+  background:
+    radial-gradient(circle at 25% 30%, #22D3EE 0 11%, transparent 12%),
+    linear-gradient(135deg, transparent 0 24%, #22D3EE 24% 34%, transparent 34% 62%, #67E8F9 62% 72%, transparent 72%),
+    linear-gradient(45deg, transparent 0 42%, #06B6D4 42% 52%, transparent 52%),
+    repeating-linear-gradient(90deg, rgba(90, 96, 108, 0.5) 0 16.6%, rgba(138, 146, 160, 0.4) 16.6% 33.3%),
+    #7D8590;
+}
+
+/* Redstone Ore */
+.mc-cube[data-block="redstone"] .mc-face {
+  background:
+    linear-gradient(125deg, transparent 0 20%, #EF4444 20% 31%, transparent 31% 58%, #F87171 58% 69%, transparent 69%),
+    linear-gradient(35deg, transparent 0 45%, #DC2626 45% 55%, transparent 55%),
+    repeating-linear-gradient(90deg, rgba(84, 88, 96, 0.55) 0 16.6%, rgba(128, 134, 144, 0.4) 16.6% 33.3%),
+    #737A85;
+}
+
+/* Amethyst Block */
+.mc-cube[data-block="amethyst"] .mc-face {
+  background:
+    linear-gradient(135deg, #E9D5FF 0 18%, transparent 18% 55%, #C084FC 55% 74%, transparent 74%),
+    repeating-linear-gradient(90deg, rgba(109, 40, 217, 0.45) 0 16.6%, rgba(168, 85, 247, 0.45) 16.6% 33.3%),
+    repeating-linear-gradient(0deg, rgba(88, 28, 135, 0.45) 0 16.6%, transparent 16.6% 33.3%),
+    #7E22CE;
+}
+
+/* Crying Obsidian */
+.mc-cube[data-block="obsidian"] .mc-face {
+  background:
+    linear-gradient(115deg, transparent 0 28%, #A855F7 28% 36%, transparent 36% 64%, #C084FC 64% 71%, transparent 71%),
+    repeating-linear-gradient(90deg, rgba(30, 16, 56, 0.6) 0 16.6%, rgba(10, 6, 20, 0.6) 16.6% 33.3%),
+    #1A0F30;
+}
+
+.mc-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.mc-label-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.mc-label-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: var(--cyan);
+}
+
+/* Genshin Impact Wish Easter Egg */
+.genshin-egg {
+  position: fixed;
+  right: 26px;
+  top: 76px;
+  z-index: 75;
+  width: 264px;
+  padding: 12px 14px 14px;
+  background: var(--pin-bg);
+  border: 1px solid var(--gold);
+  border-top: 2px solid var(--violet-hi);
+  backdrop-filter: blur(10px);
+}
+
+.genshin-egg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.genshin-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.genshin-wish-result {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+  min-height: 36px;
+}
+
+.genshin-wish-result.is-5star {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.genshin-wish-result.is-4star {
+  color: var(--violet-hi);
+  font-weight: 600;
+}
+
+.genshin-wish-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: var(--gold);
+  border: 0;
+  color: #080712;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+
+.genshin-wish-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Classic Minecraft Bouncing Splash Text (Mice on Venus) */
+.mc-splash-btn {
+  position: fixed;
+  top: 98px;
+  right: 196px;
+  z-index: 76;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0;
+  color: #FFFF55;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 #3F3F00, -1px -1px 0 rgba(0, 0, 0, 0.65);
+  transform: rotate(-14deg);
+  max-width: 240px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+[data-fx="on"] .mc-splash-btn {
+  animation: mcSplashBounce 1.15s ease-in-out infinite alternate;
+}
+
+@keyframes mcSplashBounce {
+  0% { transform: rotate(-14deg) scale(1); }
+  100% { transform: rotate(-14deg) scale(1.09); }
+}
+
+/* Tender Strength Rainy Nostalgic Memory Widget */
+.tender-egg {
+  position: fixed;
+  right: 26px;
+  top: 76px;
+  z-index: 75;
+  width: 276px;
+  padding: 13px 15px 14px;
+  background: var(--pin-bg);
+  border: 1px solid var(--line-hi);
+  border-top: 2px solid var(--gold);
+  backdrop-filter: blur(10px);
+}
+
+.tender-egg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tender-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.tender-quote {
+  margin: 0 0 11px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink);
+  font-style: italic;
+  min-height: 44px;
+}
+
+.tender-mem-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.tender-mem-btn:hover {
+  background: var(--gold);
+  color: #0B0D14;
 }
 
 /* ==========================================================================
@@ -437,15 +908,33 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   flex-direction: column;
   line-height: 1.2;
   min-width: 0;
-  max-width: 168px;
+  max-width: 232px;
+}
+
+.bgm-state-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .bgm-state {
   font-family: var(--font-mono);
   font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   color: var(--gold);
   white-space: nowrap;
+}
+
+.bgm-mode-tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  padding: 0 4px;
+  border: 1px solid var(--line-hi);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .bgm-title {
@@ -456,6 +945,99 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Track Picker Popover Drawer */
+.bgm-drawer {
+  width: min(410px, calc(100vw - 24px));
+  max-height: 472px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-alt);
+  border: 1px solid var(--cyan);
+  backdrop-filter: blur(12px);
+}
+
+.bgm-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-hi);
+}
+
+.bgm-drawer-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+
+.bgm-drawer-yt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.bgm-drawer-yt:hover {
+  text-decoration: underline;
+}
+
+.bgm-drawer-list {
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bgm-track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--font-jp);
+  font-size: 0.8rem;
+}
+
+.bgm-track-item:hover {
+  background: var(--bg);
+  border-left-color: var(--violet-hi);
+}
+
+.bgm-track-item.active {
+  background: var(--cyan);
+  color: var(--ink-inv);
+  border-left-color: var(--ink);
+  font-weight: 700;
+}
+
+.bgm-track-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bgm-track-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+  opacity: 0.88;
 }
 
 .bgm-controls {
@@ -550,14 +1132,14 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   clip-path: polygon(22% 0, 100% 0, 100% 100%, 2% 100%);
 }
 
-.hero-artwork {
+  .hero-artwork {
   position: absolute;
   inset: -18px;
   background-image: url('../img/bg/user_bg.webp');
   background-size: cover;
   background-position: 62% 20%;
   transform: translate3d(0, 0, 0);
-  transition: transform 0.2s ease-out;
+  transition: transform 0.2s ease-out, filter 0.7s ease;
   will-change: transform;
 }
 
@@ -739,7 +1321,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 700px;
+  max-width: 635px;
 }
 
 .portal-slash {
@@ -1638,9 +2220,22 @@ kbd {
     align-items: stretch;
   }
 
+  .bgm-drawer {
+    width: 100%;
+    max-height: 54vh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .bgm-track-item {
+    min-height: 45px;
+  }
+
   .bgm-bar {
     height: 54px;
-    padding: 0 8px 0 10px;
+    padding: 0 6px 0 8px;
+    gap: 6px;
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
@@ -1653,20 +2248,92 @@ kbd {
     max-width: none;
   }
 
-  .bgm-btn {
-    min-width: 45px;
-    min-height: 45px;
-    touch-action: manipulation;
-  }
-
-  .bgm-volume {
+  .bgm-mode-tag {
     display: none;
   }
 
-  .bgm-yt-link {
+  .bgm-controls {
+    gap: 3px;
+  }
+
+  .bgm-btn {
+    min-width: 44px;
     min-height: 45px;
-    padding: 0 8px;
     touch-action: manipulation;
+  }
+
+  .bgm-volume,
+  .bgm-yt-link {
+    display: none;
+  }
+
+  /* Mobile Easter Egg Positioning (compact horizontal chip above H1) */
+  .mc-cube-widget {
+    right: 10px;
+    top: 64px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 10px;
+  }
+
+  .mc-cube-widget .egg-close-btn {
+    position: static;
+    order: 3;
+  }
+
+  .mc-label {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mc-scene {
+    --cube-size: 38px;
+    width: 60px;
+    height: 60px;
+    order: 1;
+  }
+
+  .mc-label {
+    order: 2;
+  }
+
+  .tender-egg {
+    left: 10px;
+    right: 10px;
+    top: 62px;
+    width: auto;
+    padding: 8px 10px;
+  }
+
+  .tender-quote {
+    margin: 0 0 6px;
+    font-size: 0.76rem;
+    line-height: 1.38;
+    min-height: 0;
+  }
+
+  .tender-mem-btn {
+    min-height: 44px;
+    font-size: 0.72rem;
+  }
+
+  .genshin-egg {
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    width: auto;
+  }
+
+  .mc-splash-btn {
+    display: none !important;
+  }
+
+  .genshin-wish-btn,
+  .tender-mem-btn,
+  .egg-close-btn {
+    min-height: 44px;
+    min-width: 44px;
   }
 
   .cmd-close-btn {

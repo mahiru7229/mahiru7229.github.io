@@ -49,15 +49,66 @@
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="icon" href="./assets/img/avatar/user_avatar.webp" type="image/webp">
 
+  <script defer src="./assets/js/bgm.js"></script>
   <script defer src="./assets/js/main.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Bỏ qua tới nội dung</a>
 
-  <!-- Ambient Grid & Cursor Crosshair (FX ON + desktop only) -->
+  <!-- Ambient Grid, Suzume Backdrop, Easter Egg Canvas & Cursor Crosshair -->
   <div class="stage-ambient" aria-hidden="true"></div>
+  <div class="suzume-movie-backdrop" id="suzume-backdrop" aria-hidden="true"></div>
+  <canvas class="easter-canvas" id="easter-canvas" aria-hidden="true"></canvas>
   <div class="stage-crosshair-x" id="crosshair-x" aria-hidden="true"></div>
   <div class="stage-crosshair-y" id="crosshair-y" aria-hidden="true"></div>
+
+  <!-- Interactive 3D Minecraft Block Easter Egg (Dreiton - C418) -->
+  <div class="mc-cube-widget" id="mc-cube-widget" hidden role="region" aria-label="Khối Minecraft tương tác">
+    <button type="button" class="egg-close-btn" id="btn-close-mc" aria-label="Ẩn khối Minecraft">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="mc-scene" id="mc-scene" tabindex="0" role="button" aria-label="Kéo để xoay hoặc bấm để đổi khối Minecraft">
+      <div class="mc-cube" id="mc-cube" data-block="grass">
+        <div class="mc-face mc-front"></div>
+        <div class="mc-face mc-back"></div>
+        <div class="mc-face mc-right"></div>
+        <div class="mc-face mc-left"></div>
+        <div class="mc-face mc-top"></div>
+        <div class="mc-face mc-bottom"></div>
+      </div>
+    </div>
+    <div class="mc-label">
+      <span class="mc-label-kicker" id="mc-label-kicker">DREITON // 4:00+</span>
+      <span class="mc-label-name" id="mc-block-name">GRASS BLOCK</span>
+    </div>
+  </div>
+
+  <!-- Classic Minecraft Bouncing Splash Text (Mice on Venus) -->
+  <button type="button" class="mc-splash-btn" id="mc-splash-btn" hidden aria-label="Đổi dòng chữ Minecraft Splash">Minecraft Beta 1.7.3!</button>
+
+  <!-- Nostalgic Rainy Memory Easter Egg (Tender Strength - HOYO-MiX) -->
+  <div class="tender-egg" id="tender-egg" hidden role="region" aria-label="Tender Strength Easter Egg">
+    <div class="tender-egg-head">
+      <span class="tender-kicker">◌ RARE // 追憶・TENDER STRENGTH</span>
+      <button type="button" class="egg-close-btn" id="btn-close-tender" aria-label="Ẩn hộp ký ức">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="tender-quote" id="tender-quote" aria-live="polite">Có những buổi chiều mưa cũ, chỉ cần một khúc nhạc vang lên là ký ức lại quay về.</p>
+    <button type="button" class="tender-mem-btn" id="btn-tender-memory">◌ LẮNG NGHE KÝ ỨC</button>
+  </div>
+
+  <!-- Interactive Genshin Impact Easter Egg (Happy Journey) -->
+  <div class="genshin-egg" id="genshin-egg" hidden role="region" aria-label="Genshin Impact Easter Egg">
+    <div class="genshin-egg-head">
+      <span class="genshin-kicker">✦ RARE // TEYVAT JOURNEY</span>
+      <button type="button" class="egg-close-btn" id="btn-close-genshin" aria-label="Ẩn Easter Egg Genshin">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="genshin-wish-result" id="genshin-wish-result" aria-live="polite">Chúc mừng bạn bắt gặp bài hiếm! Thử cầu nguyện 1 lần nhé.</p>
+    <button type="button" class="genshin-wish-btn" id="btn-genshin-wish">★ WISH ×1</button>
+  </div>
 
   <!-- ==================================================================
        TOP-LEFT VIEWFINDER PIN: LIVE DISCORD PRESENCE (748439531761434676)
@@ -96,11 +147,19 @@
   <div class="pin-bl" aria-hidden="true">電子回路設計 // 電脳領域 // マヒル７２２９ // ダナン工科大</div>
 
   <!-- ==================================================================
-       BOTTOM-RIGHT AUDIO DECK (YouTube: Hr2XKDeHHIY) + CURSOR TELEMETRY
+       BOTTOM-RIGHT AUDIO DECK (Weighted Seasonal Random, 30% Default)
        ================================================================== -->
   <div class="bgm-dock" id="bgm-dock" aria-label="Trình phát nhạc nền">
     <div class="pin-br" id="cursor-telemetry" aria-hidden="true">X:0000 Y:0000 // 観測中</div>
     <div id="yt-bgm-mount" class="yt-hidden-mount" aria-hidden="true"></div>
+
+    <div class="bgm-drawer" id="bgm-drawer" hidden role="region" aria-label="Danh sách bài nhạc nền">
+      <div class="bgm-drawer-head">
+        <span class="bgm-drawer-title" id="bgm-season-label">PLAYLIST // RANDOM</span>
+        <a href="https://youtu.be/Hr2XKDeHHIY" target="_blank" rel="noreferrer" class="bgm-drawer-yt" id="bgm-drawer-yt">Mở YouTube ↗</a>
+      </div>
+      <div class="bgm-drawer-list" id="bgm-drawer-list"></div>
+    </div>
 
     <div class="bgm-bar">
       <div class="bgm-eq" id="bgm-eq" aria-hidden="true">
@@ -108,19 +167,28 @@
       </div>
 
       <div class="bgm-meta">
-        <span class="bgm-state" id="bgm-state-label">BGM // 再生待機</span>
-        <span class="bgm-title" id="bgm-title">君にピエロ - LiSA</span>
+        <span class="bgm-state-row">
+          <span class="bgm-state" id="bgm-state-label">BGM // 30%</span>
+          <span class="bgm-mode-tag" id="bgm-mode-tag">RANDOM</span>
+        </span>
+        <span class="bgm-title" id="bgm-title">Đang chọn bài...</span>
       </div>
 
       <div class="bgm-controls">
         <button type="button" class="bgm-btn" id="btn-bgm-toggle" aria-pressed="false" aria-label="Phát hoặc tạm dừng nhạc nền">
           <i class="fa-solid fa-play" id="bgm-toggle-icon" aria-hidden="true"></i>
         </button>
+        <button type="button" class="bgm-btn" id="btn-bgm-next" aria-label="Đổi bài nhạc ngẫu nhiên tiếp theo" title="Bài ngẫu nhiên tiếp theo">
+          <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="bgm-btn" id="btn-bgm-list" aria-expanded="false" aria-controls="bgm-drawer" aria-label="Mở danh sách nhạc nền" title="Danh sách nhạc">
+          <i class="fa-solid fa-list" aria-hidden="true"></i>
+        </button>
         <button type="button" class="bgm-btn" id="btn-bgm-mute" aria-pressed="false" aria-label="Tắt hoặc bật tiếng nhạc nền">
           <i class="fa-solid fa-volume-high" id="bgm-mute-icon" aria-hidden="true"></i>
         </button>
-        <input type="range" class="bgm-volume" id="bgm-volume" min="0" max="100" value="45" aria-label="Âm lượng nhạc nền">
-        <a href="https://youtu.be/Hr2XKDeHHIY" target="_blank" rel="noreferrer" class="bgm-yt-link" aria-label="Mở bài hát trên YouTube">YT ↗</a>
+        <input type="range" class="bgm-volume" id="bgm-volume" min="0" max="100" value="30" aria-label="Âm lượng nhạc nền">
+        <a href="https://youtu.be/Hr2XKDeHHIY" target="_blank" rel="noreferrer" class="bgm-yt-link" id="bgm-yt-link" aria-label="Mở bài hát trên YouTube">YT ↗</a>
       </div>
     </div>
   </div>
@@ -305,10 +373,6 @@
           <div class="raw-spec-row">
             <span class="raw-key">VIBES // 趣味</span>
             <span class="raw-val">Mạch điện tử, Minecraft, VALORANT, Genshin Impact, osu!, Terraria, nhạc &amp; anime</span>
-          </div>
-          <div class="raw-spec-row">
-            <span class="raw-key">DISCORD // LIVE ID</span>
-            <a href="https://discord.com/users/748439531761434676" target="_blank" rel="noreferrer" class="raw-val raw-link">748439531761434676 ↗</a>
           </div>
         </div>
       </div>

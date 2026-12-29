@@ -1,15 +1,13 @@
 /**
  * Mahiru7229 // Experimental Anti-Design Stage Controller
- * Live Discord Presence (Lanyard), YouTube BGM Player (Hr2XKDeHHIY),
- * Typewriter cycling text, Katakana hover scramble, Scroll reveal,
- * Spatial Works Strip (4 items), Void overlay, Discord copy, Command HUD.
+ * Live Discord Presence (Lanyard), Typewriter cycling text, Katakana hover scramble,
+ * Scroll reveal, Spatial Works Strip (4 items), Void overlay, Discord copy, Command HUD.
  */
 
 (() => {
     const COLOR_SCHEME_KEY = 'mahiru_color_scheme';
     const HUD_FX_KEY = 'mahiru_hud_fx';
     const DISCORD_ID = '748439531761434676';
-    const YT_VIDEO_ID = 'Hr2XKDeHHIY';
     const KATAKANA_GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノマミムメモラリルレロ729';
 
     const TYPEWRITER_PHRASES = [
@@ -104,6 +102,7 @@
         if (persist) {
             try { localStorage.setItem(HUD_FX_KEY, normalized); } catch (e) {}
         }
+        window.dispatchEvent(new CustomEvent('mahiru-fx-change', { detail: { fx: normalized } }));
     }
 
     function toggleFxMode() {
@@ -364,166 +363,7 @@
         if (heroArtwork) heroArtwork.style.transform = '';
     });
 
-    // 9. YouTube BGM Player (Hr2XKDeHHIY - Lazy loads IFrame API on first Play click)
-    const bgmToggleBtn = document.getElementById('btn-bgm-toggle');
-    const bgmToggleIcon = document.getElementById('bgm-toggle-icon');
-    const bgmMuteBtn = document.getElementById('btn-bgm-mute');
-    const bgmMuteIcon = document.getElementById('bgm-mute-icon');
-    const bgmVolumeInput = document.getElementById('bgm-volume');
-    const bgmEqEl = document.getElementById('bgm-eq');
-    const bgmStateEl = document.getElementById('bgm-state-label');
-    const bgmTitleEl = document.getElementById('bgm-title');
-
-    let ytPlayer = null;
-    let ytReady = false;
-    let ytLoading = false;
-    let ytFallbackTimeout = null;
-    let bgmPlaying = false;
-    let bgmMuted = false;
-
-    function syncBgmUi(stateLabel, playing) {
-        bgmPlaying = Boolean(playing);
-        if (bgmStateEl) bgmStateEl.textContent = stateLabel;
-        if (bgmToggleBtn) bgmToggleBtn.setAttribute('aria-pressed', bgmPlaying ? 'true' : 'false');
-        if (bgmToggleIcon) bgmToggleIcon.className = bgmPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
-        if (bgmEqEl) bgmEqEl.classList.toggle('is-playing', bgmPlaying);
-    }
-
-    function createYtPlayer() {
-        if (ytFallbackTimeout) {
-            clearTimeout(ytFallbackTimeout);
-            ytFallbackTimeout = null;
-        }
-        const config = {
-            height: '1',
-            width: '1',
-            videoId: YT_VIDEO_ID,
-            playerVars: {
-                autoplay: 1,
-                controls: 0,
-                loop: 1,
-                playlist: YT_VIDEO_ID,
-                playsinline: 1,
-                rel: 0
-            },
-            events: {
-                onReady: event => {
-                    ytReady = true;
-                    ytLoading = false;
-                    const vol = bgmVolumeInput ? Number(bgmVolumeInput.value) : 45;
-                    event.target.setVolume(vol);
-                    if (bgmMuted) event.target.mute();
-                    event.target.playVideo();
-                    syncBgmUi('BGM // 再生中', true);
-                },
-                onStateChange: event => {
-                    if (!window.YT || !window.YT.PlayerState) return;
-                    const st = event.data;
-                    if (st === window.YT.PlayerState.PLAYING) {
-                        syncBgmUi('BGM // 再生中', true);
-                        try {
-                            const info = event.target.getVideoData && event.target.getVideoData();
-                            if (info && info.title && bgmTitleEl) {
-                                bgmTitleEl.textContent = info.title;
-                            }
-                        } catch (e) {}
-                    } else if (st === window.YT.PlayerState.PAUSED) {
-                        syncBgmUi('BGM // 一時停止', false);
-                    } else if (st === window.YT.PlayerState.BUFFERING) {
-                        syncBgmUi('BGM // 読込中', true);
-                    } else if (st === window.YT.PlayerState.ENDED) {
-                        event.target.playVideo();
-                    }
-                },
-                onError: () => {
-                    ytLoading = false;
-                    syncBgmUi('BGM // YTで再生 ↗', false);
-                }
-            }
-        };
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-            config.playerVars.origin = window.location.origin;
-        }
-        ytPlayer = new window.YT.Player('yt-bgm-mount', config);
-    }
-
-    function toggleBgmPlay() {
-        if (ytReady && ytPlayer) {
-            if (bgmPlaying) {
-                ytPlayer.pauseVideo();
-            } else {
-                ytPlayer.playVideo();
-            }
-            return;
-        }
-        if (ytLoading) return;
-        ytLoading = true;
-        syncBgmUi('BGM // 読込中', false);
-
-        if (window.YT && window.YT.Player) {
-            createYtPlayer();
-            return;
-        }
-
-        const prevReady = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => {
-            if (typeof prevReady === 'function') prevReady();
-            createYtPlayer();
-        };
-
-        ytFallbackTimeout = setTimeout(() => {
-            if (!ytReady && ytLoading) {
-                ytLoading = false;
-                syncBgmUi('BGM // YTで再生 ↗', false);
-            }
-        }, 6000);
-
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        tag.async = true;
-        tag.onerror = () => {
-            if (ytFallbackTimeout) {
-                clearTimeout(ytFallbackTimeout);
-                ytFallbackTimeout = null;
-            }
-            ytLoading = false;
-            syncBgmUi('BGM // YTで再生 ↗', false);
-        };
-        document.head.appendChild(tag);
-    }
-
-    bgmToggleBtn?.addEventListener('click', toggleBgmPlay);
-
-    bgmMuteBtn?.addEventListener('click', () => {
-        bgmMuted = !bgmMuted;
-        bgmMuteBtn.setAttribute('aria-pressed', bgmMuted ? 'true' : 'false');
-        if (bgmMuteIcon) {
-            bgmMuteIcon.className = bgmMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
-        }
-        if (ytReady && ytPlayer) {
-            if (bgmMuted) ytPlayer.mute();
-            else ytPlayer.unMute();
-        }
-    });
-
-    bgmVolumeInput?.addEventListener('input', e => {
-        const vol = Number(e.target.value);
-        if (ytReady && ytPlayer) {
-            ytPlayer.setVolume(vol);
-            if (vol === 0 && !bgmMuted) {
-                bgmMuted = true;
-                bgmMuteBtn?.setAttribute('aria-pressed', 'true');
-                if (bgmMuteIcon) bgmMuteIcon.className = 'fa-solid fa-volume-xmark';
-            } else if (vol > 0 && bgmMuted) {
-                bgmMuted = false;
-                ytPlayer.unMute();
-                bgmMuteBtn?.setAttribute('aria-pressed', 'false');
-                if (bgmMuteIcon) bgmMuteIcon.className = 'fa-solid fa-volume-high';
-            }
-        }
-    });
-
-    // 10. Horizontal Spatial Works Track (04 monoliths)
+    // 9. Horizontal Spatial Works Track (04 monoliths) - BGM engine moved to assets/js/bgm.js
     const worksTrack = document.getElementById('works-track');
     const worksCounter = document.getElementById('works-counter');
     const btnPrev = document.getElementById('btn-works-prev');
@@ -676,8 +516,9 @@
         });
 
         items.push(
-            { title: 'Phát / Tạm dừng nhạc nền', sub: '君にピエロ - LiSA (YouTube)', kind: 'BGM', run: toggleBgmPlay },
-            { title: 'Bật / tắt hiệu ứng (FX)', sub: 'Crosshair, typewriter, scramble', kind: 'ACTION', run: toggleFxMode },
+            { title: 'Phát / Tạm dừng nhạc nền', sub: 'Weighted Random Playlist (30%)', kind: 'BGM', run: () => window.mahiruBgm?.togglePlay() },
+            { title: 'Đổi bài nhạc ngẫu nhiên (Next Track)', sub: '8 bài (Theo mùa + Rare Easter Egg)', kind: 'BGM', run: () => window.mahiruBgm?.nextRandom() },
+            { title: 'Bật / tắt hiệu ứng (FX)', sub: 'Crosshair, typewriter, scramble, Easter Egg FX', kind: 'ACTION', run: toggleFxMode },
             { title: 'Chuyển giao diện Sáng / Tối', sub: 'Dark / Light scheme', kind: 'ACTION', run: toggleColorScheme },
             { title: `Sao chép Discord ${lastDiscordHandle}`, sub: 'Copy vào clipboard', kind: 'ACTION', run: copyDiscord }
         );
